@@ -38,6 +38,7 @@ import { LOCKER_DATA_DATE } from "../_lib/stationLockers";
 import { stationKeys, stationName, t, type Locale, type Localized, type StationOption } from "../_lib/stations";
 import { useAutoTranslation } from "../_lib/translate";
 import { LOCATION_ISSUE_COPY, useStationTracker } from "../_lib/useStationTracker";
+import FunStationCard from "../_components/FunStationCard";
 import { LUGGAGE_TITLE, LuggageIcon } from "./header";
 
 const HOUR_CHOICES = [2, 4, 6, 8, 12] as const;
@@ -520,6 +521,7 @@ export default function LuggageScreen({
                 {storage ? (
                   <span className="rounded-full bg-white/90 px-2 py-0.5 text-[#6d28d9]">📦 {t(COPY.storageHere, locale)}</span>
                 ) : null}
+                <FunStationCard stationKo={current.name.ko} locale={locale} variant="badge" className="bg-[#fff6dc] text-honey-strong" />
               </div>
             </section>
           ) : (
@@ -582,6 +584,7 @@ export default function LuggageScreen({
 
           {current ? (
             <Section emoji="🔐" title={fill(COPY.lockersTitle, locale, { station: t(current.name, locale) })}>
+              <FunStationCard stationKo={current.name.ko} locale={locale} className="mt-2" />
               {late ? (
                 <p className="mt-2 rounded-xl bg-[#fff3c4] px-2.5 py-2 text-[12px] font-bold leading-snug text-[#92400e]">
                   🌙 {fill(COPY.lateWarning, locale, { open: LOCKER_HOURS.open, close: LOCKER_HOURS.close })}

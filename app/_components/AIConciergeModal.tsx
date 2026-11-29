@@ -177,7 +177,11 @@ export default function AIConciergeModal({
       const response = await fetch("/api/ai-concierge", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ query, locale }),
+        body: JSON.stringify({
+          query,
+          locale,
+          ...(stationHint.trim() ? { stationHint: stationHint.trim() } : {}),
+        }),
       });
       const data = (await response.json()) as {
         answer?: string;

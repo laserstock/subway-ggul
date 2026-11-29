@@ -5,6 +5,7 @@
 
 import { createHash } from "node:crypto";
 import { getAdminSupabase } from "./db/admin";
+import { funStationByKo, funStationContextLines } from "./funStations";
 import { STATION_INDEX } from "./stationIndex";
 import { STATION_TOILETS } from "./stationToilets";
 import { STATION_TRANSFERS } from "./stationTransfers";
@@ -63,6 +64,7 @@ function staticFacts(stationKo: string): string[] {
       lines.push(`- step-free note: ${note.text.ko}`);
     }
   }
+  lines.push(...funStationContextLines(stationKo));
   return lines;
 }
 
@@ -113,8 +115,31 @@ async function supabaseFacts(stationKo: string): Promise<string[]> {
   return lines;
 }
 
-export async function buildStationContext(query: string): Promise<{ stations: string[]; context: string }> {
-  const stations = extractStationNames(query);
+function mergeStationHints(query: string, stationHint?: string | null): string[] {
+  const fromQuery = extractStationNames(query);
+  const fromHint = stationHint ? extractStationNames(stationHint) : [];
+  // Localized hint like "Yeouinaru" won't match Korean extractors — try Fun Station / 역 suffix.
+  const hintKo =
+    stationHint && !fromHint.length
+      ? (() => {
+          const trimmed = stationHint.trim();
+          const withYeok = /역$/.test(trimmed) ? trimmed : `${trimmed}역`;
+          const found = funStationByKo(trimmed) ?? funStationByKo(withYeok);
+          return found ? [found.ko] : [];
+        })()
+      : [];
+  const merged: string[] = [];
+  for (const name of [...fromQuery, ...fromHint, ...hintKo]) {
+    if (!merged.includes(name)) merged.push(name);
+  }
+  return merged.slice(0, 4);
+}
+
+export async function buildStationContext(
+  query: string,
+  stationHint?: string | null,
+): Promise<{ stations: string[]; context: string }> {
+  const stations = mergeStationHints(query, stationHint);
   if (!stations.length) {
     return {
       stations: [],

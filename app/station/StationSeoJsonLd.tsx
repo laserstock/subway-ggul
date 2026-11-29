@@ -1,5 +1,6 @@
 import type { GuideDetail, GuideStation } from "../_lib/guide";
 import { exitName, listJoin, lockerSpot, minutes, quickestTransfer } from "../_lib/guideCopy";
+import { funStationSeoBlurb } from "../_lib/funStations";
 import { t } from "../_lib/i18n";
 import { stationSpotsFor } from "../_lib/planner";
 import { SITE_BRAND_DISPLAY, SITE_URL } from "../_lib/site";
@@ -41,6 +42,7 @@ export default function StationSeoJsonLd({
   const elevatorSummary = elevators.length
     ? `Elevator exits: ${listJoin(elevators, "en")}.`
     : "Elevator exits not verified yet — follow elevator pictograms on exit boards.";
+  const funBlurb = funStationSeoBlurb(station.ko, "en");
   const lockerSummary = lockerBanks
     ? `${lockerBanks} T-Locker bank${lockerBanks === 1 ? "" : "s"}${lockerSlots ? ` (~${lockerSlots} lockers)` : ""}${
         lockerPlaces.length ? ` at ${listJoin(lockerPlaces, "en")}` : ""
@@ -48,6 +50,7 @@ export default function StationSeoJsonLd({
     : detail.luggageDesk
       ? `Staffed luggage desk: ${t(detail.luggageDesk, "en")}.`
       : "No T-Locker banks listed yet.";
+  const lockerWithFun = funBlurb ? `${lockerSummary} ${funBlurb}` : lockerSummary;
   const nearby = spots.length
     ? spots.map((spot) => `${spot.name}${spot.exit ? ` (Exit ${spot.exit})` : ""}`).join("; ")
     : "";
@@ -59,7 +62,7 @@ export default function StationSeoJsonLd({
     `Seoul Subway facility guide for ${title} (${station.lines.join(" · ")}).`,
     toiletSummary,
     elevatorSummary,
-    lockerSummary,
+    lockerWithFun,
     nearby ? `Nearby: ${nearby}.` : "",
     transferNote,
     `Official site: ${SITE_URL.replace(/^https?:\/\//, "")}.`,
@@ -81,7 +84,7 @@ export default function StationSeoJsonLd({
     {
       "@type": "Question",
       name: `Are there luggage lockers at ${title}?`,
-      acceptedAnswer: { "@type": "Answer", text: lockerSummary },
+      acceptedAnswer: { "@type": "Answer", text: lockerWithFun },
     },
   ];
 

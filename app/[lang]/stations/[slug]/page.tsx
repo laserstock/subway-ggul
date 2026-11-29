@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Fragment, type ReactNode } from "react";
 import AdSense from "../../../_components/AdSense";
+import FunStationCard from "../../../_components/FunStationCard";
 import ShareButtons from "../../../_components/ShareButtons";
 import StationFaqSchema from "../../../_components/StationFaqSchema";
 import WebOnlyAffiliateBanner from "../../../_components/WebOnlyAffiliateBanner";
@@ -398,6 +399,9 @@ export default async function StationGuide({ params }: PageProps<"/[lang]/statio
         <UtilityChips station={station} detail={detail} locale={lang} />
         {overview.highlights.length ? (
           <ul className="mt-3 flex flex-wrap gap-1.5 lg:mt-4 lg:gap-2" aria-label={tc("localNotes", lang)}>
+            <li className="contents">
+              <FunStationCard stationKo={station.ko} slug={station.slug} locale={lang} variant="badge" />
+            </li>
             {overview.highlights.map((label) => (
               <li
                 key={label}
@@ -407,7 +411,11 @@ export default async function StationGuide({ params }: PageProps<"/[lang]/statio
               </li>
             ))}
           </ul>
-        ) : null}
+        ) : (
+          <div className="mt-3 empty:mt-0 empty:hidden lg:mt-4 lg:empty:mt-0">
+            <FunStationCard stationKo={station.ko} slug={station.slug} locale={lang} variant="badge" />
+          </div>
+        )}
         <div className="mt-4 flex flex-wrap gap-2 lg:mt-6">
           {station.lines.map((line) => (
             <LineLink key={line} line={line} locale={lang} large />
@@ -494,6 +502,7 @@ export default async function StationGuide({ params }: PageProps<"/[lang]/statio
       </Section>
 
       <Section id="lockers" title={tc("lockers", lang)}>
+        <FunStationCard stationKo={station.ko} slug={station.slug} locale={lang} className="mb-3 lg:mb-4" />
         {detail.lockers.length ? (
           <ul className="flex flex-col gap-2 lg:grid lg:grid-cols-2 lg:gap-4">
             {detail.lockers.map((row, index) => (

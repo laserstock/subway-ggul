@@ -33,6 +33,8 @@ type ConciergePayload = {
 type Body = {
   query?: string;
   locale?: string;
+  /** Dashboard / selected station label (any locale) to ground context. */
+  stationHint?: string;
 };
 
 function isLocale(value: unknown): value is ConciergeLocale {
@@ -193,6 +195,10 @@ export async function POST(request: Request) {
     return Response.json({ error: "bad_request" }, { status: 400 });
   }
   const locale: ConciergeLocale = isLocale(body.locale) ? body.locale : "ko";
+  const stationHint =
+    typeof body.stationHint === "string" && body.stationHint.trim().length <= 80
+      ? body.stationHint.trim()
+      : null;
 
   const jar = await cookies();
   const quota = readQuota(jar.get(QUOTA_COOKIE)?.value);
@@ -232,7 +238,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    const { stations, context } = await buildStationContext(query);
+    const { stations, context } = await buildStationContext(query, stationHint);
     const result = await callGemini(query, locale, context);
     const payload = {
       answer: result.answer,

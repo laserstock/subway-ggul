@@ -21,6 +21,7 @@ import { loadUrgent, type StationUrgent } from "../_lib/urgent";
 import AlarmBanner from "./AlarmBanner";
 import ArrivalBoard from "./ArrivalBoard";
 import ExitGuide from "./ExitGuide";
+import FunStationCard from "../_components/FunStationCard";
 import FacilitySearch from "./FacilitySearch";
 import { DASHBOARD_TITLE } from "./header";
 
@@ -118,6 +119,7 @@ export default function StationDashboard({ station }: { station: StationOption |
           {station ? (
             <>
               <FacilitySearch station={station} urgent={urgent} locale={locale} />
+              <FunStationCard stationKo={station.name.ko} locale={locale} className="mt-3" />
 
               <ArrivalBoard station={station} locale={locale} />
 

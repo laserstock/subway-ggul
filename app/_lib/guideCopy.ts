@@ -1,6 +1,7 @@
 import type { GuideDetail, GuideStation } from "./guide";
 import { localLine } from "./guide";
 import { contentLocale, type GuideLocale } from "./guideLocale";
+import { funStationByKo, funStationLabel, funStationSeoBlurb } from "./funStations";
 import { gt, inScript } from "./hant";
 import { lineName } from "./lineNames";
 import type { StationLocker } from "./stationLockers";
@@ -835,6 +836,8 @@ function summaryText(station: GuideStation, detail: GuideDetail, locale: Locale)
       out.push(`물품보관함은 ${detail.lockers.length}곳${lockerSlots ? `(약 ${lockerSlots}칸)` : ""} 있어요.`);
     if (walkRange) out.push(`이 역에서 환승할 때는 도보로 약 ${walkRange}분 걸려요.`);
   }
+  const fun = funStationSeoBlurb(station.ko, locale);
+  if (fun) out.push(fun);
   return out;
 }
 
@@ -1045,8 +1048,11 @@ function travelerFaq(station: GuideStation, detail: GuideDetail, locale: Locale)
                 : `${title}의 지상~승강장 엘리베이터 경로 정보는 아직 없어요. 역 안 출구 안내판의 엘리베이터 표시를 확인하거나 개찰구 근처 역무원에게 물어보세요.`,
             };
 
+  const funBlurb = funStationSeoBlurb(station.ko, locale);
+  const lockerWithFun = funBlurb ? { ...locker, answer: `${locker.answer} ${funBlurb}` } : locker;
+
   // Exactly four citation-ready Q&As for FAQPage + visible accordion.
-  return [restroom, locker, elevator, transfer];
+  return [restroom, lockerWithFun, elevator, transfer];
 }
 
 function transferFaq(station: GuideStation, detail: GuideDetail, locale: Locale): FaqItem {
@@ -1176,16 +1182,30 @@ function metaDescriptionText(station: GuideStation, _detail: GuideDetail, locale
   const enName = englishName(station);
   const lines =
     locale === "ja" ? shortLines(station.lines, "ja", "・") : shortLines(station.lines, locale, " · ");
+  const fun = funStationByKo(station.ko);
+  const funName = fun ? funStationLabel(fun.facilityName, locale) : null;
   if (locale === "en") {
-    return `Complete Seoul Subway guide for ${enName} Station (${lines}). Find luggage lockers, inside/outside gate restrooms, elevator exits, and fastest transfer cars.`;
+    return (
+      `Complete Seoul Subway guide for ${enName} Station (${lines}). Find luggage lockers, inside/outside gate restrooms, elevator exits, and fastest transfer cars.` +
+      (funName ? ` Specialty space: ${funName}.` : "")
+    );
   }
   if (locale === "ja") {
-    return `${name}（${lines}）の改札内外トイレ、コインロッカー、ベビーカー・キャリー向けエレベーター出口、最短乗換車両・ドアをすぐに確認できます。`;
+    return (
+      `${name}（${lines}）の改札内外トイレ、コインロッカー、ベビーカー・キャリー向けエレベーター出口、最短乗換車両・ドアをすぐに確認できます。` +
+      (funName ? `地下鉄特化スペース「${funName}」あり。` : "")
+    );
   }
   if (locale === "zh") {
-    return `${name}（${lines}）闸机内外厕所位置、投币储物柜、婴儿车与行李箱电梯出口、最快换乘车厢/车门，3秒内查清。`;
+    return (
+      `${name}（${lines}）闸机内外厕所位置、投币储物柜、婴儿车与行李箱电梯出口、最快换乘车厢/车门，3秒内查清。` +
+      (funName ? `另有地铁特色空间「${funName}」。` : "")
+    );
   }
-  return `${name}(${lines})의 개찰구 안팎 화장실 위치, 물품보관함(또타라커), 유모차·캐리어 엘리베이터 출구, 최단 시간 빠른 환승 칸/문 정보를 3초 만에 확인하세요.`;
+  return (
+    `${name}(${lines})의 개찰구 안팎 화장실 위치, 물품보관함(또타라커), 유모차·캐리어 엘리베이터 출구, 최단 시간 빠른 환승 칸/문 정보를 3초 만에 확인하세요.` +
+    (funName ? ` 지하철 특화 공간「${funName}」운영 중.` : "")
+  );
 }
 
 /** English name without its "Station" word, for "{name} station" search phrases. */
@@ -1203,6 +1223,9 @@ export function stationKeywords(station: GuideStation, locale: GuideLocale) {
   const base = contentLocale(locale);
   const name = stationName(station, base);
   const enName = englishName(station);
+  const fun = funStationByKo(station.ko);
+  const funKo = fun?.facilityName.ko;
+  const funEn = fun?.facilityName.en;
   if (base === "en") {
     return [
       `${enName} station`,
@@ -1210,6 +1233,7 @@ export function stationKeywords(station: GuideStation, locale: GuideLocale) {
       `${enName} station coin lockers`,
       `${enName} station elevator exit`,
       `${enName} station transfer`,
+      ...(funEn ? [`${enName} ${funEn}`, "Seoul Metro Fun Station"] : []),
       "seoul subway guide",
       "K-SUB",
     ];
@@ -1219,6 +1243,7 @@ export function stationKeywords(station: GuideStation, locale: GuideLocale) {
       `${name} 화장실`,
       `${name} 개찰구 안 화장실`,
       `${name} 코인락커`,
+      ...(funKo ? [`${name} ${funKo}`, "펀스테이션", funKo] : []),
       `${name} 또타라커`,
       `${name} 엘리베이터 출구`,
       `${name} 빠른환승`,
@@ -1256,6 +1281,10 @@ function seoSummaryText(station: GuideStation, detail: GuideDetail, locale: Loca
   const quickest = quickestTransfer(detail);
   const transferMinutes = quickest?.seconds != null ? minutes(quickest.seconds) : null;
   const elevators = listJoin(elevatorExits, locale);
+  const withFun = (text: string) => {
+    const fun = funStationSeoBlurb(station.ko, locale);
+    return fun ? `${text} ${fun}` : text;
+  };
 
   if (locale === "en") {
     const parts = [
@@ -1291,7 +1320,7 @@ function seoSummaryText(station: GuideStation, detail: GuideDetail, locale: Loca
       parts.push(`The quickest verified transfer walk is about ${transferMinutes} minutes — see the Transfers section for car and door numbers.`);
     else if (station.lines.length > 1)
       parts.push("Follow in-station transfer signs for multi-line changes; car/door tips appear when verified.");
-    return parts.join(" ");
+    return withFun(parts.join(" "));
   }
 
   if (locale === "zh") {
@@ -1313,7 +1342,7 @@ function seoSummaryText(station: GuideStation, detail: GuideDetail, locale: Loca
     else parts.push("本站暂未登记投币储物柜，需要寄存时可查看邻近枢纽站。");
     if (transferMinutes !== null) parts.push(`已核实的最快换乘步行约${transferMinutes}分钟，车厢与车门见本页换乘栏。`);
     else if (station.lines.length > 1) parts.push("多线路换乘请跟随站内指示；核实的车厢/车门提示会在有数据时显示。");
-    return parts.join("");
+    return withFun(parts.join(""));
   }
 
   if (locale === "ja") {
@@ -1339,7 +1368,7 @@ function seoSummaryText(station: GuideStation, detail: GuideDetail, locale: Loca
       parts.push(`確認済みの最短乗換徒歩は約${transferMinutes}分です。車両・ドア番号は乗換欄をご覧ください。`);
     else if (station.lines.length > 1)
       parts.push("複数路線の乗換は構内案内に従ってください。車両・ドア情報はデータ追加後に表示されます。");
-    return parts.join("");
+    return withFun(parts.join(""));
   }
 
   const parts = [
@@ -1364,7 +1393,7 @@ function seoSummaryText(station: GuideStation, detail: GuideDetail, locale: Loca
     parts.push(`확인된 최단 환승 도보는 약 ${transferMinutes}분이에요. 칸·문 번호는 아래 환승 정보를 보세요.`);
   else if (station.lines.length > 1)
     parts.push("다노선 환승은 역내 안내를 따르세요. 빠른환승 칸·문 데이터는 추가되는 대로 표시돼요.");
-  return parts.join(" ");
+  return withFun(parts.join(" "));
 }
 
 export function walkMinutesLabel(seconds: number, locale: GuideLocale) {

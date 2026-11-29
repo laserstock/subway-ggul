@@ -10,6 +10,7 @@ import {
   stationTitle,
 } from "./guideCopy";
 import { contentLocale, type GuideLocale } from "./guideLocale";
+import { funStationSeoBlurb } from "./funStations";
 import { inScript } from "./hant";
 import { t, type Locale } from "./i18n";
 import { stationSpotsFor } from "./planner";
@@ -114,32 +115,38 @@ function lockerNarrative(station: GuideStation, detail: GuideDetail, locale: Loc
   const spots = [...new Set(detail.lockers.map((row) => lockerSpot(row, locale)))].slice(0, 3);
   const desk = detail.luggageDesk ? t(detail.luggageDesk, locale) : null;
 
+  let base: string;
   if (locale === "en") {
-    if (banks)
-      return `${title} has ${banks} T-Locker coin bank${banks === 1 ? "" : "s"}${slots ? ` (about ${slots} lockers)` : ""} at ${listJoin(spots, locale)}.` +
-        (desk ? ` A staffed luggage desk is also listed: ${desk}.` : " Store shopping bags or a carry-on before exploring above ground.");
-    if (desk) return `${title} has no coin locker banks listed, but a staffed luggage desk is available: ${desk}.`;
-    return `No T-Locker banks are listed at ${title} yet. If you need storage, open a neighbouring hub station guide from the links below and compare locker counts before you ride.`;
+    base = banks
+      ? `${title} has ${banks} T-Locker coin bank${banks === 1 ? "" : "s"}${slots ? ` (about ${slots} lockers)` : ""} at ${listJoin(spots, locale)}.` +
+        (desk ? ` A staffed luggage desk is also listed: ${desk}.` : " Store shopping bags or a carry-on before exploring above ground.")
+      : desk
+        ? `${title} has no coin locker banks listed, but a staffed luggage desk is available: ${desk}.`
+        : `No T-Locker banks are listed at ${title} yet. If you need storage, open a neighbouring hub station guide from the links below and compare locker counts before you ride.`;
+  } else if (locale === "zh") {
+    base = banks
+      ? `${title}设有投币储物柜（T-Locker）${banks}处${slots ? `（约${slots}格）` : ""}，位置：${listJoin(spots, locale)}。` +
+        (desk ? `另有人工行李柜台：${desk}。` : "逛街或观光前可先寄存手提行李。")
+      : desk
+        ? `${title}暂无投币储物柜登记，但有人工行李柜台：${desk}。`
+        : `${title}暂未登记T-Locker。需要寄物时，可从下方枢纽站链接查看邻近车站的储物柜信息。`;
+  } else if (locale === "ja") {
+    base = banks
+      ? `${title}のコインロッカー（T-Locker）は${banks}か所${slots ? `・約${slots}個` : ""}で、${listJoin(spots, locale)}にあります。` +
+        (desk ? `有人の荷物カウンターもあります：${desk}。` : "観光や買い物の前にキャリーを預けられます。")
+      : desk
+        ? `${title}にコインロッカー登録はありませんが、有人荷物カウンターがあります：${desk}。`
+        : `${title}にはT-Lockerの登録がありません。荷物預かりが必要なら下の人気駅リンクから近隣ハブを確認してください。`;
+  } else {
+    base = banks
+      ? `${title} 물품보관함(또타라커/코인락커)은 ${banks}곳${slots ? `(약 ${slots}칸)` : ""}이며 위치는 ${listJoin(spots, locale)}예요.` +
+        (desk ? ` 유인 수하물 데스크도 있어요: ${desk}.` : " 쇼핑·관광 전에 캐리어를 맡기기 좋아요.")
+      : desk
+        ? `${title}에는 코인락커 등록은 없지만 유인 수하물 데스크가 있어요: ${desk}.`
+        : `${title}에는 등록된 물품보관함이 아직 없어요. 보관이 필요하면 아래 인기 거점역 링크에서 인접 역 보관함 정보를 비교해 보세요.`;
   }
-  if (locale === "zh") {
-    if (banks)
-      return `${title}设有投币储物柜（T-Locker）${banks}处${slots ? `（约${slots}格）` : ""}，位置：${listJoin(spots, locale)}。` +
-        (desk ? `另有人工行李柜台：${desk}。` : "逛街或观光前可先寄存手提行李。");
-    if (desk) return `${title}暂无投币储物柜登记，但有人工行李柜台：${desk}。`;
-    return `${title}暂未登记T-Locker。需要寄物时，可从下方枢纽站链接查看邻近车站的储物柜信息。`;
-  }
-  if (locale === "ja") {
-    if (banks)
-      return `${title}のコインロッカー（T-Locker）は${banks}か所${slots ? `・約${slots}個` : ""}で、${listJoin(spots, locale)}にあります。` +
-        (desk ? `有人の荷物カウンターもあります：${desk}。` : "観光や買い物の前にキャリーを預けられます。");
-    if (desk) return `${title}にコインロッカー登録はありませんが、有人荷物カウンターがあります：${desk}。`;
-    return `${title}にはT-Lockerの登録がありません。荷物預かりが必要なら下の人気駅リンクから近隣ハブを確認してください。`;
-  }
-  if (banks)
-    return `${title} 물품보관함(또타라커/코인락커)은 ${banks}곳${slots ? `(약 ${slots}칸)` : ""}이며 위치는 ${listJoin(spots, locale)}예요.` +
-      (desk ? ` 유인 수하물 데스크도 있어요: ${desk}.` : " 쇼핑·관광 전에 캐리어를 맡기기 좋아요.");
-  if (desk) return `${title}에는 코인락커 등록은 없지만 유인 수하물 데스크가 있어요: ${desk}.`;
-  return `${title}에는 등록된 물품보관함이 아직 없어요. 보관이 필요하면 아래 인기 거점역 링크에서 인접 역 보관함 정보를 비교해 보세요.`;
+  const fun = funStationSeoBlurb(station.ko, locale);
+  return fun ? `${base} ${fun}` : base;
 }
 
 function elevatorNarrative(station: GuideStation, detail: GuideDetail, locale: Locale, title: string) {
