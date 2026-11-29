@@ -49,6 +49,7 @@ import RelatedStations from "../../_guide/RelatedStations";
 import StationFaq from "../../_guide/StationFaq";
 import { OverviewLead, TravelerTips } from "../../_guide/StationOverview";
 import StationSeoSchema from "../../_guide/StationSeoSchema";
+import { popularRoutesFrom, routePath } from "../../../_lib/seoRoutes";
 import {
   adjacentStations,
   hubStations,
@@ -324,6 +325,7 @@ export default async function StationGuide({ params }: PageProps<"/[lang]/statio
     adjacent.map((row) => row.slug),
   );
   const hubs = hubStations(station);
+  const popularRoutes = popularRoutesFrom(station);
   const deepGuide = stationDeepGuide(station, detail, lang);
   const checked = overview.checked
     ? tc("localChecked", lang, {
@@ -648,6 +650,31 @@ export default async function StationGuide({ params }: PageProps<"/[lang]/statio
             {nearby.map((next) => (
               <li key={next.slug}>
                 <StationLink station={next} locale={lang} large />
+              </li>
+            ))}
+          </ul>
+        </Section>
+      ) : null}
+
+      {popularRoutes.length ? (
+        <Section id="popular-routes" title={tc("popularRoutesHeading", lang)} hint={tc("popularRoutesLead", lang)}>
+          <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:gap-3">
+            {popularRoutes.map((dest) => (
+              <li key={dest.slug}>
+                <Link
+                  href={`/${lang}${routePath(station.slug, dest.slug)}`}
+                  className="flex min-h-12 items-center justify-between gap-3 rounded-2xl border border-line bg-surface px-4 py-3 text-[14px] font-bold text-ink transition hover:-translate-y-0.5 hover:border-honey/45 hover:shadow-[0_8px_18px_rgba(15,23,42,0.08)] active:scale-[0.99] lg:text-[15px]"
+                >
+                  <span className="min-w-0 break-words">
+                    {tc("popularRouteCta", lang, {
+                      from: gt(station.name, lang),
+                      to: gt(dest.name, lang),
+                    })}
+                  </span>
+                  <span aria-hidden className="shrink-0 text-honey-strong">
+                    →
+                  </span>
+                </Link>
               </li>
             ))}
           </ul>

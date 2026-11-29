@@ -6,6 +6,7 @@ import { GUIDE_HREFLANGS } from "./_lib/guideLocale";
 import { LEGAL_UPDATED } from "./_lib/legal";
 import { stationSitemapPriority } from "./_lib/seoHubs";
 import { GUIDE_UPDATED, SITE_URL } from "./_lib/site";
+import { routePath, sitemapRoutePairs } from "./_lib/seoRoutes";
 import { SITEMAP_LOCALES, sitemapCoreStations } from "./_lib/sitemapStations";
 import { TRUST_UPDATED } from "./_lib/trustPages";
 
@@ -37,14 +38,16 @@ function guideEntries(path: string, priority: number): MetadataRoute.Sitemap {
 
 /**
  * Built once and kept for 30 days.
- * Station URLs: ~580 core stations × 4 locales ≈ 2,320 — excludes thin outer stops,
- * `/zh-tw` sitemap rows, and legacy singular `/station/[slug]` paths.
- * Planner `/route?from=&to=` URLs stay omitted (ISR cost).
+ * Station URLs: ~580 core stations × 4 locales ≈ 2,320.
+ * Route OD URLs: sitemapRoutePairs() gated by MAX_ROUTE_COMBINATIONS (default 300 → 1,200 URLs).
+ * Raise MAX_ROUTE_COMBINATIONS toward ~2,500 for ~10k route pages after the first index wave.
+ * Planner `/route?from=&to=` stays omitted (ISR cost).
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   "use cache";
   cacheLife("max");
   const coreStations = sitemapCoreStations();
+  const routePairs = sitemapRoutePairs();
   return [
     {
       url: SITE_URL,
@@ -61,6 +64,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...coreStations.flatMap((station) =>
       guideEntries(`/stations/${station.slug}`, stationSitemapPriority(station.slug)),
     ),
+    ...routePairs.flatMap((pair) => guideEntries(routePath(pair.from.slug, pair.to.slug), 0.7)),
     ...guideEntries("/planner", 0.8),
     ...["/about", "/editorial-policy"].flatMap((path) =>
       guideEntries(path, 0.5).map((entry) => ({ ...entry, lastModified: TRUST_UPDATED, changeFrequency: "yearly" as const })),
