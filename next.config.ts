@@ -1,12 +1,48 @@
 import type { NextConfig } from "next";
 
+/** 30 days — keep guide HTML on the CDN so Googlebot refills don't fall through to paid ISR Reads. */
+const THIRTY_DAYS = 60 * 60 * 24 * 30;
+const ONE_YEAR = 60 * 60 * 24 * 365;
+/** Guide routes change only on deploy; CDN may keep them for a month, browsers still revalidate. */
+const GUIDE_CDN_CACHE = `public, s-maxage=${THIRTY_DAYS}, stale-while-revalidate=${ONE_YEAR}`;
+
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
   experimental: {
     // Marks this checkout as the Next.js security agent upgrade path.
     agentUpgrade: "security",
+  },
+  /**
+   * With Cache Components, `export const revalidate` is rejected. Lifetimes come from `cacheLife` inside
+   * `'use cache'`. Station/guide data only changes on deploy, so the default and max profiles both use a
+   * 30-day revalidate (matches the old `revalidate = 2592000` intent) to cut ISR Reads on Vercel Hobby.
+   */
+  cacheLife: {
+    default: {
+      stale: 60 * 60 * 24,
+      revalidate: THIRTY_DAYS,
+      expire: ONE_YEAR,
+    },
+    max: {
+      stale: 60 * 60 * 24 * 7,
+      revalidate: THIRTY_DAYS,
+      expire: ONE_YEAR,
+    },
+  },
+  /**
+   * Legacy singular `/station/:slug` → canonical Korean guide. Skipped when the Capacitor/TWA shell
+   * has set `ksub_platform=app` (BOOT_SCRIPT / proxy). `proxy.ts` also 301s for crawlers without the cookie.
+   */
+  async redirects() {
+    return [
+      {
+        source: "/station/:slug",
+        missing: [{ type: "cookie", key: "ksub_platform", value: "app" }],
+        destination: "/ko/stations/:slug",
+        permanent: true,
+      },
+    ];
   },
   async headers() {
     return [
@@ -20,6 +56,22 @@ const nextConfig: NextConfig = {
       {
         source: "/:dir(station-maps|icons)/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=2592000" }],
+      },
+      {
+        source: "/sitemap.xml",
+        headers: [{ key: "Cache-Control", value: GUIDE_CDN_CACHE }],
+      },
+      {
+        source: "/robots.txt",
+        headers: [{ key: "Cache-Control", value: GUIDE_CDN_CACHE }],
+      },
+      {
+        source: "/:lang(en|ko|ja|zh|zh-tw)",
+        headers: [{ key: "Cache-Control", value: GUIDE_CDN_CACHE }],
+      },
+      {
+        source: "/:lang(en|ko|ja|zh|zh-tw)/:path*",
+        headers: [{ key: "Cache-Control", value: GUIDE_CDN_CACHE }],
       },
     ];
   },

@@ -36,7 +36,7 @@ export const APP_RELEASED = PLAY_STORE_URL.length > 0;
 export const APP_SCREEN_ROBOTS: Metadata["robots"] = { index: false, follow: true };
 
 /** Bump when the guide pages' data or copy change, for the sitemap's lastmod. */
-export const GUIDE_UPDATED = "2026-11-29";
+export const GUIDE_UPDATED = "2026-11-30";
 
 /** Server-rendered, crawlable station guides live under /ko, /en, /zh, /zh-tw and /ja; returns the app locale. */
 export function guideLocale(pathname: string | null): Locale | null {
@@ -69,8 +69,10 @@ export function guideLanguages(path: string) {
   );
 }
 
+/** Canonical + hreflang for guide pages. Strips query strings so crawlers never see `?…` as canonical. */
 export function guideAlternates(path: string, locale: GuideLocale): Metadata["alternates"] {
-  return { canonical: `${SITE_URL}/${locale}${path}`, languages: guideLanguages(path) };
+  const clean = path.split("?")[0] || path;
+  return { canonical: `${SITE_URL}/${locale}${clean}`, languages: guideLanguages(clean) };
 }
 
 export const OG_LOCALES: Record<GuideLocale, string> = {

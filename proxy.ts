@@ -5,13 +5,15 @@ import { localePath } from "./app/_lib/site";
 
 const BOT_AGENT = /bot|crawl|spider|slurp|lighthouse|headless/i;
 /** Android WebViews: the Play app loads the site and must stay on the app home. */
-const WEBVIEW_AGENT = /; wv\)/;
+const WEBVIEW_AGENT = /; wv\)|WebView/i;
 /** Taiwan, Hong Kong, Macau or an explicit Traditional script. */
 const TRADITIONAL_CHINESE = /^zh-(tw|hk|mo|hant)\b/;
 /** Only the public domain sends visitors to the guide; the app's own host always serves the app home. */
 const GUIDE_HOST = /(^|\.)k-sub\.com$/;
 /** Set for the browser session once a visitor opens the web app (`/?lang=…`), so `/` stays the app for them. */
 const WEB_APP_COOKIE = "ksub-webapp";
+/** Set by BOOT_SCRIPT / proxy when the Capacitor or TWA shell is detected — skips legacy /station 301. */
+const APP_PLATFORM_COOKIE = "ksub_platform";
 
 /** The visitor's top Accept-Language entry; anything other than Korean, Japanese or Chinese gets English. */
 function preferredLocale(acceptLanguage: string): GuideLocale {
@@ -39,26 +41,46 @@ function sameSite(request: NextRequest) {
   }
 }
 
+function isAppShell(request: NextRequest, agent: string) {
+  const { searchParams } = request.nextUrl;
+  if (searchParams.get("platform") === "app" || searchParams.get("utm_source") === "app") return true;
+  if (request.cookies.get(APP_PLATFORM_COOKIE)?.value === "app") return true;
+  if (WEBVIEW_AGENT.test(agent)) return true;
+  // Capacitor / custom Android shells often keep Android + Version/ without Chrome Mobile.
+  if (/Android/i.test(agent) && /Version\/[\d.]+/i.test(agent) && !/Chrome\/[\d.]+Mobile/i.test(agent)) return true;
+  return false;
+}
+
+function markAppCookie(response: NextResponse) {
+  response.cookies.set(APP_PLATFORM_COOKIE, "app", {
+    path: "/",
+    maxAge: 60 * 60 * 24 * 365,
+    sameSite: "lax",
+  });
+  return response;
+}
+
 /**
- * 1) Crawlers hitting legacy `/station/[slug]` get a 301 to `/en/stations/[slug]` (canonical guide).
- *    Humans and the Capacitor/WebView app keep the interactive station shell.
+ * 1) Legacy `/station/[slug]` → 301 `/ko/stations/[slug]` for every normal browser and crawler.
+ *    The Capacitor / WebView / TWA app shell is excluded via UA + `ksub_platform=app` cookie.
  * 2) Arriving at www.k-sub.com `/` from outside: non-Korean browsers go to the guide home.
  */
 export function proxy(request: NextRequest) {
   const agent = request.headers.get("user-agent") ?? "";
   const { pathname, searchParams } = request.nextUrl;
 
+  if (searchParams.get("platform") === "app" || searchParams.get("utm_source") === "app") {
+    const response = NextResponse.next();
+    return markAppCookie(response);
+  }
+
   const legacyStation = /^\/station\/([^/]+)\/?$/.exec(pathname);
-  if (
-    legacyStation &&
-    request.method === "GET" &&
-    BOT_AGENT.test(agent) &&
-    !WEBVIEW_AGENT.test(agent) &&
-    searchParams.get("platform") !== "app" &&
-    searchParams.get("utm_source") !== "app"
-  ) {
+  if (legacyStation && request.method === "GET") {
+    if (isAppShell(request, agent)) {
+      return markAppCookie(NextResponse.next());
+    }
     const url = request.nextUrl.clone();
-    url.pathname = `/en/stations/${legacyStation[1]}`;
+    url.pathname = `/ko/stations/${legacyStation[1]}`;
     url.search = "";
     return NextResponse.redirect(url, 301);
   }
@@ -77,7 +99,7 @@ export function proxy(request: NextRequest) {
     request.cookies.has(WEB_APP_COOKIE) ||
     sameSite(request) ||
     BOT_AGENT.test(agent) ||
-    WEBVIEW_AGENT.test(agent)
+    isAppShell(request, agent)
   ) {
     return NextResponse.next();
   }

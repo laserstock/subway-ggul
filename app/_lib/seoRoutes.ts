@@ -14,9 +14,9 @@ import { SEO_TOP15_KOS } from "./seoHubs";
 
 /**
  * Sitemap throttle for programmatic route pages.
- * Raise toward ~2,500 (× 4 locales ≈ 10,000 URLs) after the first crawl wave looks healthy.
+ * ~375 pairs × 4 locales ≈ 1,500 URLs to start; raise toward ~2,500 for ~10,000 URLs later.
  */
-export const MAX_ROUTE_COMBINATIONS = 300;
+export const MAX_ROUTE_COMBINATIONS = 375;
 
 /** Full hub pool size for directed pairs (50 × 49 ≈ 2,450). */
 export const ROUTE_HUB_CAP = 50;
@@ -303,7 +303,7 @@ export function sitemapRoutePairs(): RoutePair[] {
   return allRoutePairs().slice(0, MAX_ROUTE_COMBINATIONS);
 }
 
-const POPULAR_FROM_STATION = 8;
+const POPULAR_FROM_STATION = 6;
 
 /**
  * Destinations shown on a station guide as “popular routes from here”.

@@ -18,7 +18,7 @@ export default function StationSeoJsonLd({
 }) {
   const enName = station.name.en.replace(/\s+station$/i, "");
   const title = `${enName} Station`;
-  const url = `${SITE_URL}/station/${station.slug}`;
+  const url = `${SITE_URL}/ko/stations/${station.slug}`;
   const inside = detail.toilets.filter((row) => row.gate === "inside").length;
   const outside = detail.toilets.length - inside;
   const elevators = [

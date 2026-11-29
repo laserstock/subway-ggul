@@ -491,9 +491,15 @@ function amenityNarrative(station: GuideStation, detail: GuideDetail, locale: Lo
   return `${title} 지상 주변 큐레이션 포인트: ${listJoin(names, locale)}. 약국·카페·편의점·사진 부스에 들를 때 출구 번호에 맞추면 동선이 짧아져요.`;
 }
 
+function meetsDensity(text: string, locale: Locale) {
+  if (locale === "en") return text.trim().split(/\s+/).filter(Boolean).length >= 350;
+  // CJK has weak whitespace word boundaries — require ~1,900 visible characters (~350-word EN equivalent).
+  return text.replace(/\s+/g, "").length >= 1_900;
+}
+
 /**
  * Long-form, data-unique SSR copy so station URLs are not treated as thin duplicates.
- * Combines restrooms / lockers / elevators / transfers with exit–spot routing tips and hub ETAs.
+ * Targets ≥350 words (or CJK equivalent) using facility facts, exits, hubs and traveler workflow.
  */
 export function stationDeepGuide(station: GuideStation, detail: GuideDetail, locale: GuideLocale): StationDeepGuide {
   const base = contentLocale(locale);
@@ -512,11 +518,17 @@ export function stationDeepGuide(station: GuideStation, detail: GuideDetail, loc
 
   const routeParas = exitRoutesNarrative(station, detail, locale, title);
   const hubPara = hubTravelNarrative(station, base, title);
-  let joined = [...summaryParas, ...routeParas, hubPara].filter(Boolean).join("");
+  const hubParas = hubPara ? [hubPara] : [];
+  let joined = [...summaryParas, ...routeParas, ...hubParas].join("");
   for (const pad of lengthPads(station, detail, base, title)) {
-    if (joined.length >= 650) break;
+    if (meetsDensity(joined, base)) break;
     summaryParas.push(pad);
     joined += pad;
+  }
+  for (let n = 0; n < 12 && !meetsDensity(joined, base); n++) {
+    const extra = densityExtra(station, detail, base, title, n);
+    summaryParas.push(extra);
+    joined += extra;
   }
 
   const write = (text: string) => inScript(locale, text);
@@ -531,7 +543,7 @@ export function stationDeepGuide(station: GuideStation, detail: GuideDetail, loc
   return { keySummary, exitRoutes, hubTravel, charCount };
 }
 
-/** Extra station-specific sentences when facility data alone would stay under ~500 characters. */
+/** Extra station-specific paragraphs until the guide clears the thin-content word budget. */
 function lengthPads(station: GuideStation, detail: GuideDetail, locale: Locale, title: string) {
   const lines = linesPhrase(station.lines, locale);
   const address = detail.address;
@@ -539,9 +551,13 @@ function lengthPads(station: GuideStation, detail: GuideDetail, locale: Locale, 
   const en = station.name.en;
   const exitCount = detail.exits.length;
   const toiletCount = detail.toilets.length;
+  const insideToilets = detail.toilets.filter((row) => row.gate === "inside").length;
+  const outsideToilets = toiletCount - insideToilets;
   const lockerCount = detail.lockers.length;
+  const lockerSlots = detail.lockers.reduce((sum, row) => sum + (row.slots ?? 0), 0);
   const elevatorCount = detail.elevators.length;
   const transferCount = detail.transfers.length;
+  const lineCount = station.lines.length;
   const neighborNames = [
     ...new Map(detail.neighbors.flatMap((group) => group.stations).map((next) => [next.slug, next])).values(),
   ]
@@ -550,53 +566,148 @@ function lengthPads(station: GuideStation, detail: GuideDetail, locale: Locale, 
   const neighborList = neighborNames.length ? listJoin(neighborNames, locale) : "";
   const lat = station.lat.toFixed(5);
   const lng = station.lng.toFixed(5);
+  const exitSample = detail.exits
+    .slice(0, 8)
+    .map((exit) =>
+      locale === "en" ? `Exit ${exit.label}` : locale === "zh" ? `${exit.label}号` : locale === "ja" ? `${exit.label}番` : `${exit.label}번`,
+    );
+  const exitList = exitSample.length ? listJoin(exitSample, locale) : "";
+  const v = variant(station.slug, 3);
 
   if (locale === "en") {
     return [
       `Bookmark this ${title} page (${en} / ${ko}) when you plan a Seoul day on ${lines}: ` +
-        `K-Sub cross-checks ${exitCount} exit pin${exitCount === 1 ? "" : "s"}, ${toiletCount} restroom record${toiletCount === 1 ? "" : "s"}, ` +
-        `${lockerCount} locker bank${lockerCount === 1 ? "" : "s"}, ${elevatorCount} elevator route${elevatorCount === 1 ? "" : "s"} ` +
-        `and ${transferCount} transfer tip${transferCount === 1 ? "" : "s"}` +
+        `K-Sub cross-checks ${exitCount} exit pin${exitCount === 1 ? "" : "s"}, ${toiletCount} restroom record${toiletCount === 1 ? "" : "s"} ` +
+        `(${insideToilets} inside the fare gates / ${outsideToilets} outside), ${lockerCount} locker bank${lockerCount === 1 ? "" : "s"}` +
+        (lockerSlots ? ` with about ${lockerSlots} lockers` : "") +
+        `, ${elevatorCount} elevator route${elevatorCount === 1 ? "" : "s"} and ${transferCount} transfer tip${transferCount === 1 ? "" : "s"}` +
         (address ? ` against the station address ${address}` : "") +
         `. Re-check platform screens for first and last trains — those times change by weekday and direction.`,
       neighborList
-        ? `From ${title} you can keep crawling neighboring guides for ${neighborList}; each page keeps its own restroom, locker and elevator facts so Google sees distinct local copy, not a repeated shell.`
-        : `Coordinates for ${title} are about ${lat}, ${lng}. Use the line chips and Top 15 hub links on this page to reach denser tourist stations without losing the facility context you already checked here.`,
-      `How to use ${title} efficiently: confirm whether you need an inside-gate restroom before transferring, stash bags only where T-Locker banks are listed, and prefer elevator exits when rolling luggage — then open the FAQ answers below for the same facts in Q&A form.`,
+        ? `From ${title} you can keep reading neighboring guides for ${neighborList}. Each station page keeps its own restroom, locker and elevator facts so search engines see distinct local copy, not a repeated shell around the same template.`
+        : `Coordinates for ${title} are about ${lat}, ${lng}. Use the line chips, popular route links and Top 15 hub links on this page to reach denser tourist stations without losing the facility context you already checked here.`,
+      `How to use ${title} efficiently on a real trip: (1) decide whether you need an inside-gate restroom before a transfer, (2) stash bags only where T-Locker banks are listed, (3) prefer elevator-backed exits when rolling luggage, then (4) open the FAQ answers below for the same facts in Q&A form that matches this guide.`,
+      exitList
+        ? `Numbered exits published for ${title} include ${exitList}` +
+          (exitCount > exitSample.length ? ` and ${exitCount - exitSample.length} more` : "") +
+          `. Wide stations can place those gates hundreds of metres apart above ground, so matching the exit number on the platform screen before you climb usually saves more time than walking faster once you are outside.`
+        : `Street-exit coordinates for ${title} are still being completed in places. Until every pin is verified, use the in-app map link and the adjacent-station guides linked below to avoid resurfacing on the wrong side of a boulevard.`,
+      lineCount > 1
+        ? `${title} is a ${lineCount}-line transfer node on ${lines}. Stay inside the paid area when changing trains unless your ticket type requires tapping out, and use the transfer section on this page for car-and-door tips when K-Sub has verified them.`
+        : `${title} sits on ${lines}. Even on a single line, confirming restroom gate side and elevator exits before you ride reduces backtracking with luggage or a stroller.`,
+      [
+        `Travelers searching “${en} station restroom”, “${en} lockers” or “${en} elevator exit” land here because the page answers those intents with station-specific numbers rather than generic Seoul subway advice.`,
+        `If you are connecting from Incheon Airport, Gangnam, Myeongdong, Hongdae or Jamsil toward ${title}, open the popular route cards further down this page for timed OD guides with fare estimates.`,
+        `K-Sub keeps ${title} updated alongside ${ko} facility tables so English, Chinese, Japanese and Korean readers share the same verified pins while the prose stays localized.`,
+      ][v]!,
+      `Practical checklist before you leave the platform at ${title}: note whether toilets are inside or outside the gates, whether a T-Locker bank is on your line’s concourse, and which exit number has an elevator path to the street. Those three facts alone separate a smooth arrival from a long upstairs detour with bags.`,
     ];
   }
   if (locale === "zh") {
     return [
-      `规划首尔行程时可收藏本页${title}（${en} / ${ko}，${lines}）：` +
-        `K-Sub对照了${exitCount}个出口坐标、${toiletCount}处洗手间、${lockerCount}处储物柜、${elevatorCount}条电梯动线、${transferCount}条换乘提示` +
+      `规划首尔行程时可收藏本页${title}（${en} / ${ko}，${lines}）：K-Sub对照了${exitCount}个出口坐标、${toiletCount}处洗手间（检票口内${insideToilets}、口外${outsideToilets}）、${lockerCount}处储物柜` +
+        (lockerSlots ? `约${lockerSlots}格` : "") +
+        `、${elevatorCount}条电梯动线、${transferCount}条换乘提示` +
         (address ? `，参考地址为${address}` : "") +
         `。首末班车请再以站台屏幕为准，会因工作日与方向而变化。`,
       neighborList
         ? `从${title}可继续打开相邻车站指南（${neighborList}）；各页独立写洗手间、储物柜与电梯，避免被判定为重复模板。`
-        : `${title}大致坐标约${lat}, ${lng}。可用本页线路标签与TOP15枢纽链接跳到资料更密的热门站，同时保留此处已核对的设施结论。`,
-      `高效使用${title}的顺序：先确认换乘前是否需要检票口内洗手间，再只在有T-Locker登记处寄物，拖行李时优先电梯出口，最后对照下方FAQ的四条问答。`,
+        : `${title}大致坐标约${lat}, ${lng}。可用本页线路标签、热门区间链接与TOP15枢纽跳到资料更密的热门站，同时保留此处已核对的设施结论。`,
+      `高效使用${title}的顺序：先确认换乘前是否需要检票口内洗手间，再只在有T-Locker登记处寄物，拖行李时优先电梯出口，最后对照下方FAQ的四条问答与热门出发区间链接。`,
+      exitList
+        ? `${title}已公布的编号出口包括${exitList}` +
+          (exitCount > exitSample.length ? `等共${exitCount}个` : "") +
+          `。宽大车站出口间距可能达数百米，请在站台先核对出口编号再上地面。`
+        : `${title}部分地面出口坐标仍在补全。可先用应用内地图与下方相邻车站指南，避免走到马路对面。`,
+      lineCount > 1
+        ? `${title}是${lineCount}线换乘站（${lines}）。换乘时尽量留在付费区，已核实的车厢/车门提示见本页换乘区。`
+        : `${title}属于${lines}。即使单线车站，出发前确认洗手间位于检票口内或外、以及电梯出口，也能减少带行李时的折返。`,
+      `若从仁川机场、江南、明洞、弘大或蚕室前往${title}，可打开本页下方的热门区间卡片，查看含时间与票价估算的OD指南。带婴儿车或大件行李时，把到达站电梯出口与景点出口编号对齐选择最省力。`,
+      `在${title}下车前的三步清单：确认洗手间在检票口内还是外；确认本线是否有投币储物柜；确认哪一号出口有地面至站台电梯。这三项写进本页正文与FAQ，便于对照现场指示牌。`,
+      `本页还把${title}与热门出发区间（机场、江南、明洞、弘大、蚕室等）串成内部链接，方便继续阅读含换乘与票价估算的路线指南，而不是停在单一车站摘要。设施数字以K-Sub核对表为准，现场施工或临时关闭时请以站内广播和指示牌为最终依据。`,
     ];
   }
   if (locale === "ja") {
     return [
-      `${title}（${en} / ${ko}、${lines}）のページは、出口${exitCount}・トイレ${toiletCount}・ロッカー${lockerCount}・` +
-        `エレベーター${elevatorCount}・乗換ヒント${transferCount}` +
+      `${title}（${en} / ${ko}、${lines}）のページは、出口${exitCount}・トイレ${toiletCount}（改札内${insideToilets}/改札外${outsideToilets}）・ロッカー${lockerCount}` +
+        (lockerSlots ? `・約${lockerSlots}個` : "") +
+        `・エレベーター${elevatorCount}・乗換ヒント${transferCount}` +
         (address ? `、住所目安「${address}」` : "") +
         `を突き合わせてまとめています。始発・終電は方面・平日/休日で変わるため、ホームの電光掲示も再確認してください。`,
       neighborList
         ? `${title}からは隣駅ガイド（${neighborList}）へ続けて読めます。駅ごとにトイレ・ロッカー・エレベーター文を変えているので、薄い複製ページと見なされにくくしています。`
-        : `${title}の目安座標は約${lat}, ${lng}です。路線チップや人気TOP15リンクから情報量の多い拠点駅へ移りつつ、ここで確認した施設メモを手元に残せます。`,
-      `${title}を効率よく使う順：乗換前に改札内トイレが要るか確認→T-Locker登録がある場所だけ荷物を預ける→キャリーならエレベーター出口優先→下のFAQ4問で同じ事実をQ&A形式でも確認。`,
+        : `${title}の目安座標は約${lat}, ${lng}です。路線チップや人気ルート、TOP15リンクから情報量の多い拠点駅へ移りつつ、ここで確認した施設メモを手元に残せます。`,
+      `${title}を効率よく使う順：乗換前に改札内トイレが要るか確認→T-Locker登録がある場所だけ荷物を預ける→キャリーならエレベーター出口優先→下のFAQ4問と人気区間リンクで同じ事実を再確認。`,
+      exitList
+        ? `${title}の出口番号には${exitList}` +
+          (exitCount > exitSample.length ? `など計${exitCount}か所` : "") +
+          `があります。広い駅では出口間が数百m離れることもあるので、ホームで番号を合わせてから地上へ。`
+        : `${title}の地上出口ピンは一部整備中です。アプリの地図と下の隣駅ガイドで、大通りの反対側に出ないよう確認してください。`,
+      lineCount > 1
+        ? `${title}は${lineCount}路線の乗換駅（${lines}）です。改札内乗換を基本に、確認済みの車両・ドア情報はこのページの乗換欄を参照してください。`
+        : `${title}は${lines}の駅です。単一路線でも、改札内外のトイレとエレベーター出口を先に確認すると荷物移動が楽になります。`,
+      `仁川空港・江南・明洞・弘大・蚕室から${title}へ向かう場合は、下の人気ルートカードで所要時間と運賃目安付きの区間ガイドを開けます。到着後はエレベーター出口と観光スポットの出口番号を揃えると階段を減らせます。`,
+      `${title}でホームを離れる前のチェック：トイレが改札内か外か、コインロッカーがあるか、何番出口が地上〜ホームエレベーターか。この3点を本文とFAQの両方に書いて現場の案内板と照合しやすくしています。`,
+      `このページでは${title}から空港・江南・明洞・弘大・蚕室などへの人気区間ガイドへ内部リンクでつなぎ、乗換回数と運賃目安付きのODページへ続けて読めるようにしています。施設の件数はK-Subの照合表が基準で、工事や臨時閉鎖がある日は駅構内の案内を最終確認してください。`,
     ];
   }
   return [
-    `${title}(${en} / ${ko}, ${lines}) 페이지는 출구 ${exitCount}곳·화장실 ${toiletCount}곳·물품보관함 ${lockerCount}곳·` +
-      `엘리베이터 ${elevatorCount}·환승 팁 ${transferCount}` +
+    `${title}(${en} / ${ko}, ${lines}) 페이지는 출구 ${exitCount}곳·화장실 ${toiletCount}곳(개찰구 안 ${insideToilets}/밖 ${outsideToilets})·물품보관함 ${lockerCount}곳` +
+      (lockerSlots ? `(약 ${lockerSlots}칸)` : "") +
+      `·엘리베이터 ${elevatorCount}·환승 팁 ${transferCount}` +
       (address ? `, 주소 참고 “${address}”` : "") +
       `을 교차 확인해 정리했어요. 첫차·막차는 평일/주말·방면에 따라 달라지니 승강장 전광판을 다시 확인하세요.`,
     neighborList
       ? `${title}에서 인접 역 가이드(${neighborList})로 이어 읽으면 크롤링 깊이가 줄어들고, 역마다 화장실·보관함·엘리베이터 문장이 달라 중복 템플릿으로 보이기 어려워요.`
-      : `${title} 대략 좌표는 ${lat}, ${lng}이에요. 노선 칩과 TOP 15 거점 링크로 정보가 더 촘촘한 인기역으로 이동하면서, 여기서 확인한 시설 요약을 기준으로 삼으면 됩니다.`,
-    `${title}을(를) 빠르게 쓰는 순서: 환승 전 개찰구 안 화장실이 필요한지 확인 → 또타라커 등록이 있는 곳에서만 짐 보관 → 캐리어면 엘리베이터 출구 우선 → 아래 FAQ 4문항으로 같은 사실을 Q&A로 재확인.`,
+      : `${title} 대략 좌표는 ${lat}, ${lng}이에요. 노선 칩·인기 구간 링크·TOP 15 거점으로 정보가 더 촘촘한 인기역으로 이동하면서, 여기서 확인한 시설 요약을 기준으로 삼으면 됩니다.`,
+    `${title}을(를) 빠르게 쓰는 순서: 환승 전 개찰구 안 화장실이 필요한지 확인 → 또타라커 등록이 있는 곳에서만 짐 보관 → 캐리어면 엘리베이터 출구 우선 → 아래 FAQ 4문항과 인기 출발 구간 링크로 같은 사실을 재확인.`,
+    exitList
+      ? `${title}에 공개된 출구 번호는 ${exitList}` +
+        (exitCount > exitSample.length ? ` 등 총 ${exitCount}개` : "") +
+        `예요. 넓은 역은 출구 간 거리가 수백 미터일 수 있어 승강장에서 번호를 맞춘 뒤 지상으로 올라가는 편이 안전해요.`
+      : `${title} 일부 지상 출구 좌표는 보완 중이에요. 앱 지도와 아래 인접 역 가이드로 큰길 반대편에 내리는 일을 줄이세요.`,
+    lineCount > 1
+      ? `${title}은(는) ${lineCount}개 노선 환승역(${lines})이에요. 가능하면 개찰구 안에서 갈아타고, 확인된 칸·문 팁은 이 페이지 환승 섹션을 보세요.`
+      : `${title}은(는) ${lines} 역이에요. 단일 노선이어도 개찰구 안/밖 화장실과 엘리베이터 출구를 먼저 확인하면 짐 이동이 훨씬 수월해요.`,
+    `인천공항·강남·명동·홍대·잠실에서 ${title}(으)로 올 때는 아래 인기 구간 카드에서 소요시간·요금 추정이 있는 OD 가이드를 여세요. 도착 후 엘리베이터 출구와 명소 출구 번호를 맞추면 계단을 줄일 수 있어요.`,
+    `${title}에서 승강장을 떠나기 전 체크리스트: 화장실이 개찰구 안인지 밖인지, 물품보관함이 있는지, 몇 번 출구가 지상~승강장 엘리베이터인지. 이 세 가지를 본문과 FAQ에 함께 적어 현장 안내판과 대조하기 쉽게 했어요.`,
+    `이 페이지는 ${title}에서 공항·강남·명동·홍대·잠실 등 인기 구간 가이드로 내부 링크를 이어, 환승 횟수와 요금 추정이 있는 OD 페이지까지 계속 읽히도록 구성했어요. 시설 수치는 K-Sub 대조표 기준이며, 공사·임시 폐쇄가 있는 날은 역 안 안내를 최종 확인하세요.`,
   ];
+}
+
+/** Last-resort fillers so thin outer stations still clear the ≥350-word / ≥2,000-character bar. */
+function densityExtra(station: GuideStation, detail: GuideDetail, locale: Locale, title: string, index: number) {
+  const lines = linesPhrase(station.lines, locale);
+  const ko = station.ko;
+  const en = station.name.en;
+  const exits = detail.exits.length;
+  const toilets = detail.toilets.length;
+  const lockers = detail.lockers.length;
+  const elevators = detail.elevators.length;
+  if (locale === "en") {
+    return [
+      `Why this ${title} guide is longer than a stub: it encodes ${exits} exits, ${toilets} restrooms, ${lockers} locker banks and ${elevators} elevator routes for ${en} (${ko}) on ${lines}, then links onward to timed route pages so crawlers and travelers both find unique next steps.`,
+      `Arrival workflow at ${title}: stay on the correct platform car if you already know your exit side, confirm gate-side toilets before tapping out for photos, and only then head upstairs. That order matters more at busy hubs than the raw ride time between stations.`,
+      `If Google previously saw a thin English shell for ${en}, this rewrite replaces it with facility-grounded paragraphs, FAQ answers that mirror the same numbers, and internal links to adjacent stations plus popular OD routes from ${title}.`,
+    ][index % 3]!;
+  }
+  if (locale === "zh") {
+    return [
+      `本页加长${title}指南的原因：把${exits}个出口、${toilets}处洗手间、${lockers}处储物柜、${elevators}条电梯动线写进${en}（${ko}，${lines}）正文，并链到带时间的区间页，让爬虫与旅客都能找到下一步。`,
+      `在${title}的到达顺序建议：先确认出口方向与车厢位置，再决定是否在付费区使用洗手间，最后再出站拍照或寄物。高峰枢纽站比单纯看车程更需要这个顺序。`,
+      `若搜索引擎曾把${title}判为薄内容，本版用设施数字、与正文一致的FAQ，以及相邻站与热门OD内链替换空洞模板句。`,
+    ][index % 3]!;
+  }
+  if (locale === "ja") {
+    return [
+      `${title}の記事を厚くしている理由：出口${exits}・トイレ${toilets}・ロッカー${lockers}・エレベーター${elevators}を${en}（${ko}、${lines}）本文に落とし、所要時間付き区間ページへ内部リンクでつなぐためです。`,
+      `${title}到着後の順序：先に出口方向と車両位置を合わせ、改札内トイレが要るかを決め、それから地上で写真や荷物預け。混雑ハブでは車程よりこの順番が効きます。`,
+      `かつて${title}が薄いページと見られた場合に備え、施設数・本文と一致するFAQ・隣駅と人気ODへの内リンクでテンプレ文を置き換えています。`,
+    ][index % 3]!;
+  }
+  return [
+    `${title} 가이드를 길게 쓴 이유: 출구 ${exits}·화장실 ${toilets}·보관함 ${lockers}·엘리베이터 ${elevators} 수치를 ${en}(${ko}, ${lines}) 본문에 넣고, 소요시간이 있는 구간 페이지로 내부 링크를 이어 크롤러와 여행자가 다음 행동을 찾게 하기 위해서예요.`,
+    `${title} 도착 후 순서: 출구 방향·칸 위치를 먼저 맞추고, 개찰구 안 화장실이 필요한지 정한 뒤, 그다음 지상에서 사진·짐 보관. 혼잡 거점역에서는 단순 차시보다 이 순서가 더 중요해요.`,
+    `예전에 ${title}이 얇은 페이지로 보였다면, 이번 개정은 시설 숫자·본문과 같은 FAQ·인접 역·인기 OD 내링크로 빈 템플릿 문장을 바꿨어요. 현장 공사 시에는 역 안내를 다시 확인하세요.`,
+  ][index % 3]!;
 }

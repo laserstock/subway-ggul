@@ -39,9 +39,9 @@ function guideEntries(path: string, priority: number): MetadataRoute.Sitemap {
 /**
  * Built once and kept for 30 days.
  * Station URLs: ~580 core stations × 4 locales ≈ 2,320.
- * Route OD URLs: sitemapRoutePairs() gated by MAX_ROUTE_COMBINATIONS (default 300 → 1,200 URLs).
+ * Route OD URLs: sitemapRoutePairs() gated by MAX_ROUTE_COMBINATIONS (~375 → ~1,500 URLs).
  * Raise MAX_ROUTE_COMBINATIONS toward ~2,500 for ~10k route pages after the first index wave.
- * Planner `/route?from=&to=` stays omitted (ISR cost).
+ * Never lists `/api/*` or legacy `/station/*`. Planner `/route?from=&to=` stays omitted (ISR cost).
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   "use cache";
