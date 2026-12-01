@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { cacheLife } from "next/cache";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { guideByKo, type GuideStation } from "../../../_lib/guide";
@@ -30,6 +31,8 @@ async function resolve(params: PageProps<"/[lang]/guides/[slug]">["params"]) {
 }
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/guides/[slug]">): Promise<Metadata> {
+  "use cache";
+  cacheLife("max");
   const found = await resolve(params);
   if (!found) return {};
   const { lang, article } = found;
@@ -111,6 +114,8 @@ function LuggageBlock({ locale }: { locale: GuideLocale }) {
 }
 
 export default async function GuideArticlePage({ params }: PageProps<"/[lang]/guides/[slug]">) {
+  "use cache";
+  cacheLife("max");
   const found = await resolve(params);
   if (!found) notFound();
   const { lang, article } = found;

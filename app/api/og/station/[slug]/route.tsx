@@ -1,3 +1,4 @@
+import { cacheLife } from "next/cache";
 import { ImageResponse } from "next/og";
 import { guideDetail, guideStation, stationLineColor } from "../../../../_lib/guide";
 import { GUIDE_YEAR, lineLabel, stationTitle, tc } from "../../../../_lib/guideCopy";
@@ -53,7 +54,10 @@ const FACTS: Record<Locale, (exits: number, toilets: number, lockers: number, el
   },
 };
 
+/** Font bytes are keyed by family/weight/glyph set; keep them for 30 days so OG cards don't re-download Noto on every bot hit. */
 async function googleFont(family: string, weight: number, text: string): Promise<ArrayBuffer | null> {
+  "use cache";
+  cacheLife("max");
   try {
     const query = `family=${encodeURIComponent(family)}:wght@${weight}&text=${encodeURIComponent(text)}`;
     const css = await fetch(`https://fonts.googleapis.com/css2?${query}`).then((res) => (res.ok ? res.text() : ""));

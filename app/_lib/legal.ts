@@ -3,7 +3,7 @@ import type { Localized } from "./i18n";
 /** Shown in the privacy policy and terms; null until the operator sets a public contact address. */
 export const CONTACT_EMAIL: string | null = "lukoco1000@gmail.com";
 
-export const LEGAL_UPDATED = "2026-11-04";
+export const LEGAL_UPDATED = "2026-12-01";
 
 export type LegalSection = { title: Localized; body: Localized[] };
 
@@ -244,19 +244,19 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     },
     body: [
       {
-        ko: "Supabase(데이터베이스·익명 인증), Vercel(웹 호스팅), Kakao(지도·장소 검색), 서울시 열린데이터광장(실시간 열차 도착 정보, 역 이름만 전송), 번역 API(번역 버튼을 누른 글만 전송), Google AdSense(웹사이트 광고)를 이용해요. 각 서비스는 해당 기능을 제공하는 데 필요한 범위에서만 정보를 처리해요.",
-        en: "We use Supabase (database and anonymous sign-in), Vercel (hosting), Kakao (maps and place search), Seoul Open Data Plaza (live train arrivals; only the station name is sent), a translation API (only text you choose to translate) and Google AdSense (ads on the website). Each processes data only as needed for its function.",
-        zh: "我们使用 Supabase（数据库和匿名登录）、Vercel（网站托管）、Kakao（地图和地点搜索）、首尔市开放数据广场（实时列车到站信息，仅发送车站名称）、翻译 API（仅发送您点击翻译的内容）以及 Google AdSense（网站广告）。各服务仅在提供相应功能所需的范围内处理信息。",
-        ja: "Supabase（データベース・匿名認証）、Vercel（ウェブホスティング）、Kakao（地図・場所検索）、ソウル市オープンデータ広場（リアルタイム列車到着情報、駅名のみ送信）、翻訳 API（翻訳ボタンを押した内容のみ送信）、Google AdSense（ウェブサイトの広告）を利用しています。各サービスは該当機能の提供に必要な範囲でのみ情報を処理します。",
+        ko: "Supabase(데이터베이스·익명 인증), Vercel(웹 호스팅), Kakao(지도·장소 검색), 서울시 열린데이터광장(실시간 열차 도착 정보, 역 이름만 전송), 번역 API(번역 버튼을 누른 글만 전송), Google AdSense(웹사이트 광고), Google Analytics 4(웹 방문 통계)를 이용해요. 각 서비스는 해당 기능을 제공하는 데 필요한 범위에서만 정보를 처리해요.",
+        en: "We use Supabase (database and anonymous sign-in), Vercel (hosting), Kakao (maps and place search), Seoul Open Data Plaza (live train arrivals; only the station name is sent), a translation API (only text you choose to translate), Google AdSense (ads on the website) and Google Analytics 4 (website traffic statistics). Each processes data only as needed for its function.",
+        zh: "我们使用 Supabase（数据库和匿名登录）、Vercel（网站托管）、Kakao（地图和地点搜索）、首尔市开放数据广场（实时列车到站信息，仅发送车站名称）、翻译 API（仅发送您点击翻译的内容）、Google AdSense（网站广告）以及 Google Analytics 4（网站访问统计）。各服务仅在提供相应功能所需的范围内处理信息。",
+        ja: "Supabase（データベース・匿名認証）、Vercel（ウェブホスティング）、Kakao（地図・場所検索）、ソウル市オープンデータ広場（リアルタイム列車到着情報、駅名のみ送信）、翻訳 API（翻訳ボタンを押した内容のみ送信）、Google AdSense（ウェブサイトの広告）、Google Analytics 4（ウェブ訪問統計）を利用しています。各サービスは該当機能の提供に必要な範囲でのみ情報を処理します。",
       },
     ],
   },
   {
     title: {
-      ko: "6. 쿠키와 광고 (Google AdSense)",
-      en: "6. Cookies and advertising (Google AdSense)",
-      zh: "6. Cookie 与广告（Google AdSense）",
-      ja: "6. Cookie と広告（Google AdSense）",
+      ko: "6. 쿠키와 광고 (Google AdSense)·분석 (GA4)",
+      en: "6. Cookies, advertising (Google AdSense) and analytics (GA4)",
+      zh: "6. Cookie、广告（Google AdSense）与分析（GA4）",
+      ja: "6. Cookie・広告（Google AdSense）と分析（GA4）",
     },
     body: [
       {
@@ -264,6 +264,12 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
         en: "The website (www.k-sub.com) shows ads from Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website and other websites.",
         zh: "网站（www.k-sub.com）会展示 Google AdSense 广告。包括 Google 在内的第三方广告商会使用 Cookie，根据您访问本网站及其他网站的记录投放广告。",
         ja: "ウェブサイト（www.k-sub.com）には Google AdSense の広告が表示されます。Google を含む第三者配信事業者は Cookie を使用して、このサイトや他のウェブサイトへの過去のアクセス情報に基づいて広告を配信します。",
+      },
+      {
+        ko: "또한 웹사이트 이용 현황을 파악하기 위해 Google Analytics 4(GA4)를 사용할 수 있어요. GA4는 쿠키 또는 유사 기술을 통해 페이지 조회, 기기·브라우저 정보, 대략적인 지역 등 비식별 통계를 수집하며, 광고 식별자와 결합될 수 있어요. Google의 데이터 이용 방식은 policies.google.com/privacy 에서 확인할 수 있어요.",
+        en: "We may also use Google Analytics 4 (GA4) to understand how the website is used. GA4 collects non-identifying statistics such as page views, device/browser information and approximate region via cookies or similar technologies, and may combine them with advertising identifiers. See how Google uses data at policies.google.com/privacy.",
+        zh: "我们也可能使用 Google Analytics 4（GA4）了解网站使用情况。GA4 通过 Cookie 或类似技术收集页面浏览、设备/浏览器信息和大致地区等非识别统计数据，并可能与广告标识符结合。Google 如何使用数据请参阅 policies.google.com/privacy。",
+        ja: "また、ウェブサイトの利用状況を把握するために Google Analytics 4（GA4）を使用することがあります。GA4 は Cookie 等によりページビュー、端末・ブラウザ情報、おおよその地域などの非識別統計を収集し、広告識別子と組み合わせることがあります。Google のデータ利用は policies.google.com/privacy で確認できます。",
       },
       {
         ko: "Google은 광고 쿠키를 사용해 이용자와 다른 사이트 방문 기록에 맞춘 광고를 보여 줄 수 있어요. 맞춤 광고는 Google 광고 설정(adssettings.google.com)에서 끌 수 있고, 제3자 광고 쿠키는 www.aboutads.info 에서 거부할 수 있어요. 자세한 내용은 policies.google.com/technologies/ads 를 참고해 주세요.",

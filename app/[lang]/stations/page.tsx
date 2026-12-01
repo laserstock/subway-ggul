@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { cacheLife } from "next/cache";
 import { notFound } from "next/navigation";
 import { ALL_LINES, GUIDE_STATIONS } from "../../_lib/guide";
 import { BRAND, COPY, gt, lineLabel, tc } from "../../_lib/guideCopy";
@@ -9,6 +10,8 @@ import GuideSearch from "../_guide/GuideSearch";
 import { AppPromo, LineLink, searchItems, StationLink } from "../_guide/parts";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/stations">): Promise<Metadata> {
+  "use cache";
+  cacheLife("max");
   const { lang } = await params;
   if (!isGuideLocale(lang)) return {};
   const title = `${gt(COPY.allStationsTitle, lang)} | ${gt(BRAND, lang)}`;
@@ -22,6 +25,8 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/stations">
 }
 
 export default async function StationDirectory({ params }: PageProps<"/[lang]/stations">) {
+  "use cache";
+  cacheLife("max");
   const { lang } = await params;
   if (!isGuideLocale(lang)) notFound();
   const collator = new Intl.Collator(lang);

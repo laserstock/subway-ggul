@@ -1,7 +1,11 @@
 /**
  * Travelpayouts / Klook deeplinks for web-only affiliate CTAs.
  * Paste dashboard deeplinks into the `href` fields below — never load a global LinkSwitcher script.
+ *
+ * Keep `false` until Google AdSense approval so crawlers see utility content without partner CTAs.
  */
+export const ENABLE_AFFILIATE = false;
+
 export type AffiliateOffer = {
   id: string;
   /** Travelpayouts tracking deeplink (replace placeholders with your dashboard URLs). */

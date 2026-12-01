@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { BRAND, fill, gt, tc } from "../../_lib/guideCopy";
-import { contentLocale, GUIDE_LANGUAGES, type GuideLocale } from "../../_lib/guideLocale";
+import { GUIDE_LANGUAGES, type GuideLocale } from "../../_lib/guideLocale";
 import type { Localized } from "../../_lib/i18n";
 import { CONTACT_TITLE, PRIVACY_TITLE, TERMS_TITLE } from "../../_lib/legal";
 import { APP_RELEASED, PLAY_STORE_URL, SITE_URL } from "../../_lib/site";
@@ -86,13 +86,12 @@ export function TrustProse({
 
 /** The other trust and legal pages, so each one leads to the rest. */
 export function TrustRelated({ locale, current }: { locale: GuideLocale; current: "about" | "editorial" }) {
-  const app = contentLocale(locale);
   const links: [string, Localized][] = [
     ...(current === "about" ? [] : ([[`/${locale}/about`, ABOUT_TITLE]] as [string, Localized][])),
     ...(current === "editorial" ? [] : ([[`/${locale}/editorial-policy`, EDITORIAL_TITLE]] as [string, Localized][])),
-    [`/contact?lang=${app}`, CONTACT_TITLE],
-    [`/terms?lang=${app}`, TERMS_TITLE],
-    [`/privacy?lang=${app}`, PRIVACY_TITLE],
+    [`/${locale}/contact`, CONTACT_TITLE],
+    [`/${locale}/terms`, TERMS_TITLE],
+    [`/${locale}/privacy`, PRIVACY_TITLE],
   ];
   return (
     <nav aria-labelledby="trust-related" className="mt-10 rounded-2xl bg-surface-muted px-4 py-4 lg:mt-14 lg:px-6 lg:py-5">

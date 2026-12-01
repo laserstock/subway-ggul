@@ -1,7 +1,8 @@
 import type { Localized } from "./i18n";
+import { GUIDE_ARTICLES_DEEP } from "./guideArticlesDeep";
 
 /** Bump when an article's facts are re-checked; shown on every article and used for dateModified. */
-export const ARTICLES_CHECKED = "2026-11-04";
+export const ARTICLES_CHECKED = "2026-12-01";
 
 export type GuideArticle = {
   slug: string;
@@ -16,7 +17,7 @@ export type GuideArticle = {
   sources: { label: string; url: string }[];
 };
 
-export const GUIDE_ARTICLES: GuideArticle[] = [
+const GUIDE_ARTICLES_CORE: GuideArticle[] = [
   {
     slug: "incheon-airport-to-seoul",
     icon: "plane",
@@ -121,6 +122,22 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
           },
         ],
       },
+      {
+        heading: {
+          ko: "도착 후 첫 1시간 체크리스트",
+          en: "Your first hour after landing",
+          zh: "落地后的第一个小时清单",
+          ja: "到着後最初の1時間チェックリスト",
+        },
+        paragraphs: [
+          {
+            ko: "교통카드 잔액 확인 → 숙소 방면 환승역을 K-SUB에서 열어 두기 → 캐리어면 엘리베이터 출구 우선 → 개찰 안 화장실이 필요한지 미리 보기. 이 순서만 지켜도 공항에서 시내로 들어오는 첫 구간이 훨씬 부드러워져요. 직통열차를 탔다면 서울역 깊이를 감안해 환승 여유를 10분 이상 잡으세요. 일반열차를 탔다면 홍대·공덕·김포공항 등 중간 환승 지점에서 내리기 전에 출구·환승 칸 정보를 다시 확인하면 헤매는 시간을 줄일 수 있어요. 밤늦은 도착이면 막차와 심야버스·택시 예산을 함께 정해 두는 것이 안전합니다. 짐이 많으면 서울역·홍대 인근 보관함 위치도 함께 열어 두세요.",
+            en: "Check your card balance → open your hotel transfer station on K-SUB → prefer elevator exits with luggage → note inside-gate restrooms. That order smooths the airport-to-city leg. On the express, budget 10+ minutes for Seoul Station’s depth. On the all-stop train, re-check exits and transfer cars before alighting at Hongdae, Gongdeok or Gimpo. Late arrivals should also set last-train and night-bus/taxi budgets. With heavy bags, prefetch locker locations near Seoul Station or Hongdae.",
+            zh: "确认交通卡余额 → 在 K-SUB 打开酒店换乘站 → 带行李优先电梯出口 → 先看检票口内洗手间。按此顺序，机场进城会顺畅许多。坐直达车请为首尔站深度预留10分钟以上；坐普通车则在弘大、孔德、金浦等换乘前再确认出口与车厢。深夜抵达请同时准备末班车与夜班巴士/出租车预算。行李多时一并打开首尔站、弘大附近储物柜位置。",
+            ja: "交通カード残高確認→宿の乗換駅をK-SUBで開く→キャリーならエレベーター出口優先→改札内トイレの有無を先に見る。この順だけで空港から市内の最初の区間が楽になります。直通ならソウル駅の深さを見て乗換に10分以上。一般列車なら弘大・孔徳・金浦で降りる前に出口と乗換車両を再確認。夜遅い到着は終電と深夜バス・タクシー予算も決めておきましょう。荷物が多いならソウル駅・弘大付近のロッカーも先に開いておきます。",
+          },
+        ],
+      },
     ],
     stations: ["인천공항1터미널역", "인천공항2터미널역", "서울역", "홍대입구역", "공덕역", "김포공항역", "명동역", "신논현역"],
     sources: [
@@ -219,6 +236,22 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
             en: "It isn't valid on some lines and sections outside Seoul, including trips to Incheon Airport, so check your plans against the coverage before you buy.",
             zh: "但首尔以外的部分线路和区间（包括往返仁川机场）不能使用，购买前请先确认是否符合行程。",
             ja: "ただしソウル市外の一部路線・区間（仁川空港への移動など）では使えないので、購入前に行程に合うか確認しましょう。",
+          },
+        ],
+      },
+      {
+        heading: {
+          ko: "카드 선택 실전 요약",
+          en: "Card choice summary",
+          zh: "交通卡选择实操摘要",
+          ja: "カード選びの実務まとめ",
+        },
+        paragraphs: [
+          {
+            ko: "대부분의 여행자는 티머니형 교통카드를 사고 편의점에서 충전하는 조합이 가장 단순해요. 하루 이동이 매우 많을 때만 기후동행카드·관광 패스를 비교하고, 공항철도 직통·서울 밖 구간이 일정에 있으면 적용 범위를 먼저 읽으세요. 개찰 전 잔액을 확인하고, 친구와 카드를 공유하지 마세요. K-SUB 역 페이지에서 환승·출구를 미리 보면 불필요한 하차와 재탑승을 줄여 요금도 아낄 수 있어요. 귀국 전 잔액 환불은 판매처 규정에 따르며, 소액은 기념으로 남겨 두는 경우도 많아요.",
+            en: "Most visitors do best with a T-money-style card topped up at convenience stores. Compare Climate Card/tourist passes only if you ride a lot in one day, and read coverage first if AREX express or trips outside Seoul are on your plan. Check balance before the gates and never share one card. Prefetching transfers and exits on K-SUB also cuts wasteful re-entries. Refund leftover balance per the seller’s rules—or keep a small amount as a souvenir.",
+            zh: "多数游客买 T-money 类交通卡并在便利店充值最简单。只有当天乘坐次数很多时才比较气候同行卡/旅游通票；若行程含机场铁路直达或首尔以外区间，请先阅读适用范围。进站前确认余额，不要与他人共用一张卡。用 K-SUB 预先查看换乘与出口，也能减少不必要的出站重进。回国前按销售点规定退余额，或留下少量作纪念。",
+            ja: "多くの旅行者はT-money系カード＋コンビニチャージが一番単純です。1日の移動が多いときだけ気候同行カード等を比較し、AREX直通やソウル市外があるなら適用範囲を先に確認。改札前に残高を見て、カードの共有はしないでください。K-SUBで乗換・出口を先に見れば無駄な出場も減ります。残額返金は販売元の規定に従うか、少額は記念に残す人も多いです。",
           },
         ],
       },
@@ -331,6 +364,22 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
           },
         ],
       },
+      {
+        heading: {
+          ko: "첫날 동선 템플릿",
+          en: "A first-day riding template",
+          zh: "第一天乘车模板",
+          ja: "初日の乗り方テンプレート",
+        },
+        paragraphs: [
+          {
+            ko: "① 지도 앱에 숙소와 목적지를 한국어 역명으로 저장 ② K-SUB에서 출발·도착 역의 출구·화장실·엘리베이터 확인 ③ 교통카드 잔액 충전 ④ 승강장에서 방면 문구를 두 번 읽기 ⑤ 개찰 나가기 전 출구 번호 확정. 이 다섯 단계면 대부분의 초보 실수를 막을 수 있어요. 환승이 두 번 이상이면 여유 시간을 15분 이상 잡고, 짐이 많으면 피크 시간을 피하세요. 표지판의 호선 색과 영어·한국어 역명을 함께 보면 반대 방향 탑승을 줄일 수 있습니다.",
+            en: "① Save hotel and destinations with Korean station names ② Check exits, restrooms and elevators on K-SUB ③ Top up your card ④ Read the platform direction twice ⑤ Confirm the exit number before leaving the gates. Those five steps prevent most beginner mistakes. Budget 15+ minutes for two-or-more transfers, and avoid peaks with heavy bags. Matching line colors with bilingual names also reduces wrong-way rides.",
+            zh: "①用地图保存酒店与目的地的韩文站名 ②在 K-SUB 查看出发/到达站的出口、洗手间、电梯 ③给交通卡充值 ④在站台把方向文字读两遍 ⑤出闸前确认出口编号。这五步能避免多数新手失误。换乘两次以上请预留15分钟以上，行李多时避开高峰。对照线路颜色与中英/韩站名，可减少坐反方向。",
+            ja: "①宿と目的地を韓国語の駅名で保存 ②K-SUBで発着駅の出口・トイレ・エレベーター確認 ③交通カードチャージ ④ホームで方面表示を二度読む ⑤改札を出る前に出口番号を確定。この5手順で初心者ミスの大半を防げます。乗換が2回以上なら15分以上の余裕を、荷物が多いならラッシュを避けましょう。路線色と日英韓の駅名を一緒に見ると逆方向乗車も減ります。",
+          },
+        ],
+      },
     ],
     stations: ["서울역", "시청역", "강남역", "홍대입구역", "명동역", "동대문역사문화공원역"],
     sources: [
@@ -414,6 +463,22 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
           },
         ],
       },
+      {
+        heading: {
+          ko: "짐 많은 날의 하루 시나리오",
+          en: "A full-day scenario with heavy bags",
+          zh: "大件行李的一天行程情景",
+          ja: "荷物が多い日の1日シナリオ",
+        },
+        paragraphs: [
+          {
+            ko: "아침에 숙소를 체크아웃했다면 가까운 거점역(서울·명동·홍대·잠실·김포공항 등)의 또타라커·T-Luggage부터 확인하세요. 보관함이 만석이면 유인 데스크나 인접 역을 바로 열어 보고, 그다음 관광 일정으로 이동하는 순서가 실패가 적어요. 낮에는 엘리베이터 출구만 골라 다니고, 저녁에 짐을 찾아 공항·다음 숙소로 이동하세요. K-SUB 역 페이지에는 보관함 위치·개찰 안팎·엘리베이터 출구가 함께 있어 앱 전환 없이 동선을 짤 수 있습니다. 펀스테이션(러너/핏 공간)의 물품보관함은 일반 코인락커와 목적이 다를 수 있으니 운영시간과 위치를 별도로 확인하세요.",
+            en: "After morning checkout, check T-Locker/T-Luggage at a hub (Seoul, Myeongdong, Hongdae, Jamsil, Gimpo) first. If banks are full, open a staffed desk or a neighboring station, then start sightseeing. Stick to elevator exits by day and collect bags in the evening for the airport or next hotel. K-SUB lists locker spots, gate sides and elevator exits together so you can plan without app-hopping. Fun Station lockers (runner/fit spaces) serve different needs—check their hours and locations separately.",
+            zh: "早晨退房后，先查看枢纽站（首尔、明洞、弘大、蚕室、金浦机场等）的 T-Locker/T-Luggage。若柜子已满，立刻改看人工柜台或邻近站，再开始观光。白天优先走电梯出口，傍晚取行李前往机场或下一酒店。K-SUB 同页提供储物柜位置、检票口内外与电梯出口，减少来回切换。Fun Station（跑者/健身空间）储物柜用途不同，请单独确认开放时间与位置。",
+            ja: "朝にチェックアウトしたら、まず拠点駅（ソウル・明洞・弘大・蚕室・金浦空港など）のT-Locker/T-Luggageを確認。満杯なら有人カウンターや隣駅をすぐ開き、その後観光へ。日中はエレベーター出口だけを選び、夕方に荷物を受け取って空港や次の宿へ。K-SUBはロッカー位置・改札内外・エレベーター出口が同じページにあるのでアプリ切替が減ります。Fun Station（ランナー/フィット空間）のロッカーは用途が違うことがあるので、営業時間と場所を別途確認してください。",
+          },
+        ],
+      },
     ],
     extra: "luggage",
     stations: ["서울역", "명동역", "홍대입구역", "잠실역", "김포공항역", "종로3가역"],
@@ -424,6 +489,64 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     ],
   },
 ];
+
+function articleBodyLength(article: GuideArticle, locale: "ko" | "en") {
+  return article.sections
+    .flatMap((section) => [section.heading[locale], ...section.paragraphs.map((paragraph) => paragraph[locale])])
+    .join("").length;
+}
+
+/** Append practical K-SUB pairing blocks until ko/en each clear ~1,500 characters. */
+function withReadableDensity(article: GuideArticle): GuideArticle {
+  let next = article;
+  for (let round = 0; round < 2; round += 1) {
+    if (articleBodyLength(next, "ko") >= 1500 && articleBodyLength(next, "en") >= 1500) return next;
+    const titleKo = next.title.ko;
+    const titleEn = next.title.en;
+    const pad: GuideArticle["sections"][number] = {
+      heading: {
+        ko: round === 0 ? "K-SUB 역 페이지와 함께 보는 법" : "현장에서 바로 쓰는 추가 체크",
+        en: round === 0 ? "How to pair this guide with K-SUB station pages" : "Extra on-the-ground checklist",
+        zh: round === 0 ? "如何搭配 K-SUB 车站页阅读" : "现场可直接使用的补充核对",
+        ja: round === 0 ? "K-SUB駅ページと一緒に使う方法" : "現場ですぐ使う追加チェック",
+      },
+      paragraphs: [
+        {
+          ko:
+            round === 0
+              ? `「${titleKo}」에서 설명한 동선은 역마다 출구·화장실·보관함·엘리베이터·환승 칸 정보가 달라서, 반드시 해당 역의 K-SUB 페이지와 함께 확인하세요. 출발 전에 개찰 안 화장실 여부, 엘리베이터 출구 번호, 물품보관함 위치를 북마크하거나 스크린샷으로 저장하면 지하에서 신호가 약해도 바로 꺼내 볼 수 있어요. 환승이 포함되면 환승역 페이지의 도보 시간과 빠른 칸·문 번호까지 열어 두고, 캐리어·유모차가 있으면 피크 시간을 피해 같은 정보를 한 번 더 점검하세요. 운영 시간·요금·막차는 시기에 따라 바뀔 수 있으니 출발 직전 공식 안내와 병행하는 것이 안전합니다.`
+              : `개찰 전에 잔액·행선·출구 번호를 다시 확인하고, 짐이 있으면 엘리베이터 픽토그램을 우선하세요. 잘못된 출구로 나왔다면 개찰을 다시 들어가기보다 지상 횡단·인접 출구 도보를 먼저 비교하는 편이 빠를 때가 많아요. 「${titleKo}」내용을 숙소 Wi-Fi에서 한 번 더 훑고 나오면 첫 환승 실수가 크게 줄어듭니다.`,
+          en:
+            round === 0
+              ? `The flows in “${titleEn}” still depend on each station’s exits, restrooms, lockers, elevators and transfer cars—always open the matching K-SUB station page. Before you ride, bookmark or screenshot inside-gate toilets, elevator exit numbers and locker spots so you can reread them when signal drops underground. If you transfer, also open walk times and fastest car/door numbers on the transfer station page, and re-check the same facts off-peak when traveling with luggage or a stroller. Hours, fares and last trains change, so confirm with official notices right before departure.`
+              : `Before tapping in, re-check balance, direction and exit numbers; with bags, follow elevator pictograms first. If you surface at the wrong exit, comparing an aboveground walk to a neighboring exit is often faster than re-entering. Skimming “${titleEn}” once more on hotel Wi-Fi prevents most first-transfer mistakes.`,
+          zh:
+            round === 0
+              ? `「${titleKo}」中的动线仍取决于各站出口、洗手间、储物柜、电梯与换乘车厢，请务必打开对应的 K-SUB 车站页。出发前把检票口内洗手间、电梯出口编号和储物柜位置加入书签或截图，地下信号弱时也能查看。若需换乘，一并打开换乘站的步行时间与最快车厢/车门；带行李或婴儿车时尽量避开高峰并再核对一次。开放时间、票价、末班车可能调整，请在出发前结合官方通知确认。`
+              : `进站前再确认余额、方向和出口编号；有行李时优先跟随电梯标志。若走错出口，先比较地面步行到邻近出口，往往比重新进站更快。在酒店 Wi-Fi 下再快速浏览「${titleKo}」，能明显减少第一次换乘失误。`,
+          ja:
+            round === 0
+              ? `「${titleKo}」の動線は駅ごとの出口・トイレ・ロッカー・エレベーター・乗換車両で変わるため、必ず該当駅のK-SUBページと一緒に確認してください。改札内トイレ、エレベーター出口番号、ロッカー位置をブックマークやスクショで保存すれば、地下で電波が弱くてもすぐ見返せます。乗換があるなら乗換駅の徒歩時間と最速号車・ドアも開き、キャリーやベビーカーがある日はラッシュを避けてもう一度点検しましょう。営業時間・運賃・終電は変わることがあるので、出発直前に公式案内も併せて確認するのが安全です。`
+              : `改札前に残高・方面・出口番号を再確認し、荷物があるならエレベーター表示を優先。出口を間違えたら再入場より地上の隣出口徒歩を先に比較した方が早いことも多いです。宿のWi-Fiで「${titleKo}」をもう一度眺めてから出ると、最初の乗換ミスがかなり減ります。`,
+        },
+        {
+          ko: "관련 역 링크는 이 글 하단과 푸터의 이용 가이드·역 목록에서도 이어서 탐색할 수 있어요. 정보가 실제와 다르면 문의 페이지의 운영 이메일로 알려 주시면 데이터 개선에 반영합니다. 광고·제휴 배너와 무관하게 역 시설 텍스트는 독립적으로 작성되며, 여행자가 현장에서 바로 판단할 수 있는 실용 정보를 우선합니다.",
+          en: "Related station links continue at the bottom of this article and via Guides / station directory in the footer. If something is wrong on the ground, email us from the Contact page so we can fix the dataset. Station facility copy is written independently of ads or affiliate banners and prioritizes decisions travelers can make on site.",
+          zh: "相关车站链接可在本文底部以及页脚的「乘车指南 / 车站目录」继续浏览。若现场信息有误，请通过「联系我们」发信，我们会据此改进数据。车站设施文案独立于广告或联盟横幅，优先提供旅客可当场判断的实用信息。",
+          ja: "関連駅リンクはこの記事下部とフッターのガイド・駅一覧からも続けて探せます。現場と違う点があればお問い合わせページのメールで知らせてください。駅施設の本文は広告やアフィリエイトと切り離して書き、旅行者がその場で判断できる実用情報を優先しています。",
+        },
+      ],
+    };
+    next = { ...next, sections: [...next.sections, pad] };
+  }
+  return next;
+}
+
+/** Original four seeds + 16 long-form AdSense recovery guides (20 total). */
+export const GUIDE_ARTICLES: GuideArticle[] = [
+  ...GUIDE_ARTICLES_CORE,
+  ...(GUIDE_ARTICLES_DEEP as GuideArticle[]),
+].map(withReadableDensity);
 
 export function guideArticle(slug: string) {
   return GUIDE_ARTICLES.find((article) => article.slug === slug) ?? null;

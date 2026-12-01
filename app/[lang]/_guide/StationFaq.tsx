@@ -19,9 +19,11 @@ export default function StationFaq({
       {items.map((item, index) => (
         <details
           key={item.question}
+          /** Keep answers in the initial HTML for crawlers; first item starts expanded for readers. */
           open={index === 0}
           role="listitem"
           className="group rounded-2xl border border-line bg-surface open:border-honey/40 lg:transition-colors lg:duration-200"
+          data-ssr-faq
         >
           <summary
             aria-label={`${sectionLabel}: ${item.question}`}

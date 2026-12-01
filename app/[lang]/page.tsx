@@ -96,11 +96,11 @@ export default async function GuideHome({ params }: PageProps<"/[lang]">) {
         </div>
       </section>
 
-      <nav aria-label={`${tc("navMap", lang)} · ${tc("navGuides", lang)}`} className="mt-5 grid grid-cols-2 gap-2 lg:mt-10 lg:gap-4">
+      <nav aria-label={`${tc("navGuides", lang)} · ${tc("navMap", lang)}`} className="mt-5 grid grid-cols-2 gap-2 lg:mt-10 lg:gap-4">
         {(
           [
-            ["map", "map", "navMap", "mapHeading"],
             ["guides", "book", "navGuides", "guidesLead"],
+            ["map", "map", "navMap", "mapHeading"],
           ] as const
         ).map(([path, icon, label, hint]) => (
           <Link

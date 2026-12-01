@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { cacheLife } from "next/cache";
 import { notFound } from "next/navigation";
 import { ALL_LINES, GUIDE_STATIONS } from "../../_lib/guide";
 import { BRAND, fill, gt } from "../../_lib/guideCopy";
@@ -23,6 +24,8 @@ import { breadcrumbs, organization, TrustIntro, TrustProse, TrustRelated } from 
 const LANGUAGE_COUNT = 4;
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/about">): Promise<Metadata> {
+  "use cache";
+  cacheLife("max");
   const { lang } = await params;
   if (!isGuideLocale(lang)) return {};
   const title = `${gt(ABOUT_TITLE, lang)} | ${lang === "en" ? "K-SUB" : gt(BRAND, lang)}`;
@@ -36,6 +39,8 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/about">): 
 }
 
 export default async function AboutPage({ params }: PageProps<"/[lang]/about">) {
+  "use cache";
+  cacheLife("max");
   const { lang } = await params;
   if (!isGuideLocale(lang)) notFound();
   const title = gt(ABOUT_TITLE, lang);

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { cacheLife } from "next/cache";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { GUIDE_ARTICLES } from "../../_lib/guideArticles";
@@ -10,6 +11,8 @@ import { Icon, IconTile } from "../_guide/icons";
 import { AppPromo, JsonLd } from "../_guide/parts";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/guides">): Promise<Metadata> {
+  "use cache";
+  cacheLife("max");
   const { lang } = await params;
   if (!isGuideLocale(lang)) return {};
   const title = `${gt(COPY.guidesTitle, lang)} | ${lang === "en" ? "K-SUB" : gt(BRAND, lang)}`;
@@ -23,6 +26,8 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/guides">):
 }
 
 export default async function GuidesIndex({ params }: PageProps<"/[lang]/guides">) {
+  "use cache";
+  cacheLife("max");
   const { lang } = await params;
   if (!isGuideLocale(lang)) notFound();
   return (

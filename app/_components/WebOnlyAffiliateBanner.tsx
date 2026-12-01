@@ -1,6 +1,6 @@
 "use client";
 
-import { AFFILIATE_BANNER, AFFILIATE_OFFERS } from "../../constants/affiliate";
+import { AFFILIATE_BANNER, AFFILIATE_OFFERS, ENABLE_AFFILIATE } from "../../constants/affiliate";
 import { contentLocale, type GuideLocale } from "../_lib/guideLocale";
 import { useIsAppWebView } from "../_lib/useIsAppWebView";
 
@@ -11,6 +11,7 @@ function pick<T extends Record<"ko" | "en" | "zh" | "ja", string>>(copy: T, loca
 /**
  * Explicit Travelpayouts / Klook CTAs for regular browsers only.
  * Never mounts in the Capacitor / WebView app shell (no global LinkSwitcher).
+ * Gated by ENABLE_AFFILIATE until AdSense approval.
  */
 export default function WebOnlyAffiliateBanner({
   locale,
@@ -19,6 +20,7 @@ export default function WebOnlyAffiliateBanner({
   locale: GuideLocale;
   className?: string;
 }) {
+  if (!ENABLE_AFFILIATE) return null;
   const isApp = useIsAppWebView();
   if (isApp) return null;
 

@@ -1,9 +1,8 @@
 import Link from "next/link";
 import { contentLocale, type GuideLocale } from "../_lib/guideLocale";
 import { t, type Localized } from "../_lib/i18n";
-import { CONTACT_TITLE, PRIVACY_TITLE } from "../_lib/legal";
+import { CONTACT_TITLE, PRIVACY_TITLE, TERMS_TITLE } from "../_lib/legal";
 
-const TERMS: Localized = { ko: "이용약관", en: "Terms of Service", zh: "服务条款", ja: "利用規約" };
 const STATIONS: Localized = { ko: "전체 역 목록", en: "Station Directory", zh: "车站目录", ja: "駅一覧" };
 const MAP: Localized = { ko: "지하철 노선도", en: "Subway Map", zh: "地铁线路图", ja: "地下鉄路線図" };
 const GUIDES: Localized = { ko: "이용 가이드", en: "Travel Guides", zh: "乘车指南", ja: "乗り方ガイド" };
@@ -26,17 +25,16 @@ const HANT = {
 
 /** Site-wide footer for the guide and legal pages, with the links AdSense and app stores look for. */
 export default function Footer({ locale, className = "" }: { locale: GuideLocale; className?: string }) {
-  const app = contentLocale(locale);
   const links: [string, Localized, string][] = [
     [`/${locale}`, GUIDE_HOME, HANT.guideHome],
     [`/${locale}/about`, ABOUT, HANT.about],
+    [`/${locale}/privacy`, PRIVACY_TITLE, HANT.privacy],
+    [`/${locale}/terms`, TERMS_TITLE, HANT.terms],
+    [`/${locale}/contact`, CONTACT_TITLE, HANT.contact],
+    [`/${locale}/guides`, GUIDES, HANT.guides],
     [`/${locale}/editorial-policy`, EDITORIAL, HANT.editorial],
-    [`/privacy?lang=${app}`, PRIVACY_TITLE, HANT.privacy],
-    [`/terms?lang=${app}`, TERMS, HANT.terms],
-    [`/contact?lang=${app}`, CONTACT_TITLE, HANT.contact],
     [`/${locale}/stations`, STATIONS, HANT.stations],
     [`/${locale}/map`, MAP, HANT.map],
-    [`/${locale}/guides`, GUIDES, HANT.guides],
   ];
   return (
     <footer
@@ -53,7 +51,7 @@ export default function Footer({ locale, className = "" }: { locale: GuideLocale
                   </span>
                 ) : null}
                 <Link href={href} className="underline-offset-2 hover:underline">
-                  {locale === "zh-tw" ? hant : t(label, app)}
+                  {locale === "zh-tw" ? hant : t(label, contentLocale(locale))}
                 </Link>
               </li>
             ))}

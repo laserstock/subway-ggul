@@ -10,8 +10,11 @@ import { STATION_LOCAL_GUIDES } from "./stationLocalGuides";
 export const SITEMAP_LOCALES = ["ko", "en", "ja", "zh"] as const;
 export type SitemapLocale = (typeof SITEMAP_LOCALES)[number];
 
-/** Target ~580 core stations → ~2,320 multilingual station URLs. */
-export const SITEMAP_STATION_CAP = 580;
+/**
+ * AdSense / index-recovery mode: only the densest ~100 hubs enter the sitemap
+ * so crawlers prioritize guides + verified facility pages over thin long-tails.
+ */
+export const SITEMAP_STATION_CAP = 100;
 
 function stationScore(station: GuideStation) {
   const detail = guideDetail(station);

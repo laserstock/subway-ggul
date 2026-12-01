@@ -36,7 +36,15 @@ export function GuideHeader({ locale }: { locale: GuideLocale }) {
             </span>
           </span>
         </Link>
-        <LanguageSelector current={locale} label={tc("language", locale)} />
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <Link
+            href={`/${locale}/guides`}
+            className="inline-flex min-h-9 items-center rounded-full border border-honey/40 bg-honey-soft px-3 py-1.5 text-[12px] font-extrabold text-honey-strong transition hover:border-honey hover:bg-honey hover:text-white active:scale-[0.98] sm:px-3.5 sm:text-[13px]"
+          >
+            {tc("navGuides", locale)}
+          </Link>
+          <LanguageSelector current={locale} label={tc("language", locale)} />
+        </div>
       </div>
     </header>
   );

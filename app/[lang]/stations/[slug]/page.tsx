@@ -584,7 +584,8 @@ export default async function StationGuide({ params }: PageProps<"/[lang]/statio
         </Section>
       ) : null}
 
-      <section id="local-guide" aria-label={tc("deepGuideLabel", lang)} className="mt-10 scroll-mt-24 lg:mt-16">
+      {/* Server-rendered prose + FAQ below — no client fetch; AdSense/Googlebot read this HTML directly. */}
+      <section id="local-guide" aria-label={tc("deepGuideLabel", lang)} className="mt-10 scroll-mt-24 lg:mt-16" data-ssr-guide>
         <h2 className="text-[20px] font-extrabold tracking-tight text-ink lg:text-[26px]">{tc("seoSummaryHeading", lang)}</h2>
         <div className="mt-4 space-y-8 lg:mt-6 lg:space-y-10">
           <div>

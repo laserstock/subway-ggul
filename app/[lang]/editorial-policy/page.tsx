@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { cacheLife } from "next/cache";
 import { notFound } from "next/navigation";
 import { ALL_LINES, GUIDE_STATIONS, guideDetail, type GuideDetail } from "../../_lib/guide";
 import { BRAND, gt } from "../../_lib/guideCopy";
@@ -22,6 +23,8 @@ import { JsonLd } from "../_guide/parts";
 import { breadcrumbs, organization, TrustIntro, TrustProse, TrustRelated } from "../_guide/trust";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/editorial-policy">): Promise<Metadata> {
+  "use cache";
+  cacheLife("max");
   const { lang } = await params;
   if (!isGuideLocale(lang)) return {};
   const title = `${gt(EDITORIAL_TITLE, lang)} | ${lang === "en" ? "K-SUB" : gt(BRAND, lang)}`;
@@ -58,6 +61,8 @@ function coverage(locale: GuideLocale): [string, number][] {
 }
 
 export default async function EditorialPolicyPage({ params }: PageProps<"/[lang]/editorial-policy">) {
+  "use cache";
+  cacheLife("max");
   const { lang } = await params;
   if (!isGuideLocale(lang)) notFound();
   const title = gt(EDITORIAL_TITLE, lang);
