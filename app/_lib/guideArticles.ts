@@ -1,15 +1,33 @@
 import type { Localized } from "./i18n";
 import { GUIDE_ARTICLES_DEEP } from "./guideArticlesDeep";
+import { SEOUL_STATION_SURVIVAL } from "./guideArticleSeoulStation";
 
 /** Bump when an article's facts are re-checked; shown on every article and used for dateModified. */
-export const ARTICLES_CHECKED = "2026-12-01";
+export const ARTICLES_CHECKED = "2026-12-02";
+
+export type GuideSection = {
+  heading: Localized;
+  paragraphs: Localized[];
+  /** Comparison table rendered after the paragraphs. */
+  table?: { head: Localized[]; rows: Localized[][] };
+  /** Numbered step card rendered after the paragraphs/table. */
+  steps?: { title: Localized; items: Localized[] };
+  /** Warning card rendered last in the section. */
+  warning?: { title: Localized; body: Localized };
+};
 
 export type GuideArticle = {
   slug: string;
   icon: "plane" | "card" | "train" | "luggage";
   title: Localized;
   description: Localized;
-  sections: { heading: Localized; paragraphs: Localized[] }[];
+  /** At most three one-line answers shown in a card right under the title, before any section. */
+  answers?: Localized[];
+  sections: GuideSection[];
+  /** FAQPage JSON-LD. Every answer must also appear verbatim as a body paragraph. */
+  faq?: { question: Localized; answer: Localized }[];
+  /** Slugs of guides linked under the article body. */
+  related?: string[];
   /** Data-driven block rendered after the sections: locker sizes and prices plus the T-Luggage desks. */
   extra?: "luggage";
   /** Korean station names (with 역) linked at the end. */
@@ -488,6 +506,7 @@ const GUIDE_ARTICLES_CORE: GuideArticle[] = [
       { label: "Seoul Metro", url: "https://www.seoulmetro.co.kr" },
     ],
   },
+  SEOUL_STATION_SURVIVAL,
 ];
 
 function articleBodyLength(article: GuideArticle, locale: "ko" | "en") {

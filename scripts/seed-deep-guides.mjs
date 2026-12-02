@@ -1,5 +1,5 @@
 /**
- * Generates app/_lib/guideArticlesDeep.ts with 16 long-form Seoul subway guides.
+ * Generates app/_lib/guideArticlesDeep.ts with 15 long-form Seoul subway guides.
  * Run: node scripts/seed-deep-guides.mjs
  */
 import fs from "node:fs";
@@ -119,21 +119,6 @@ const MORE = [
       ["홍대입구", "Hongdae", "공항철도·2·경의중앙이 만나 환승 거리가 길어요. 연남·메인스트리트·공항철도 방면 출구가 달라서, 숙소 주소를 기준으로 출구 번호를 고르세요. 밤에는 막차와 엘리베이터 줄을 함께 계산하세요.", "AREX, Line 2 and Gyeongui–Jungang meet with long walks. Exits differ for Yeonnam, the main street and AREX—match your hotel address. At night, budget both last trains and elevator queues."],
       ["강남·신논현", "Gangnam & Sinnonhyeon", "강남역은 지하상가와 출구가 미로처럼 이어져요. 테헤란로·강남대로·신논현(9호선) 방향을 먼저 정하면 헤매는 시간이 줄어요. 출근 시간대는 에스컬레이터 정체가 심하니 엘리베이터 동선을 대안으로 두세요.", "Gangnam’s exits and underground malls form a maze. Decide Teheran-ro vs Gangnam-daero vs Sinnonhyeon (Line 9) first. Morning escalators jam—keep an elevator route as backup."],
       ["공통 체크", "Shared checklist", "출구 번호 → 엘리베이터 여부 → 개찰 안 화장실 → 보관함 순으로 보면 실패가 적어요. K-SUB 각 역 페이지에 이 순서가 이미 정리돼 있어요.", "Follow exit number → elevator → inside-gate restroom → lockers. K-SUB station pages already list that order."],
-    ],
-  ],
-  [
-    "seoul-station-survival",
-    "train",
-    "서울역 완전 정복 가이드",
-    "Seoul Station survival guide for travelers",
-    "공항철도·KTX·1·4호선이 겹치는 서울역을 짐·환승·출구 기준으로 풀어 설명.",
-    "Luggage, transfers and exits when AREX, KTX, Line 1 and Line 4 overlap at Seoul Station.",
-    ["서울역", "회현역", "숙대입구역", "남영역", "시청역"],
-    [
-      ["층과 노선을 분리해서 생각", "Separate floors and lines", "서울역은 지상 역사·지하 전철·공항철도가 깊고 복잡하게 연결돼요. 표지판의 ‘공항철도/1호선/4호선’ 색과 문자를 따라가고, 환승 예상 시간을 10분 이상으로 잡는 편이 안전해요.", "Seoul Station stacks a rail terminal, underground metro and deep AREX platforms. Follow color-coded signs and budget 10+ minutes for transfers."],
-      ["짐 많은 날의 동선", "Heavy-luggage flow", "캐리어가 있으면 엘리베이터·에스컬레이터 표지를 우선하세요. 물품보관함·러기지 데스크 위치는 변동될 수 있으니 K-SUB와 현장 안내를 함께 보세요. 개찰 밖으로 나갔다 다시 들어오면 시간이 크게 늘어나요.", "With suitcases, chase elevator/escalator pictograms first. Locker and luggage-desk locations can shift—cross-check K-SUB with on-site signs. Leaving and re-entering the gates burns a lot of time."],
-      ["도심으로 나가는 법", "Leaving toward downtown", "명동은 4호선 두 정거장, 시청·광화문은 도보·1호선 조합이 흔해요. 출구 번호를 고르기 전에 숙소 지도를 열어 ‘어느 대로변인지’를 확인하세요.", "Myeongdong is two stops on Line 4; City Hall/Gwanghwamun often combine walking and Line 1. Check which boulevard your hotel faces before picking an exit."],
-      ["첫 방문 체크리스트", "First-visit checklist", "잔액 충전 → 행선 확인 → 환승 표지 → 출구 번호 순으로 움직이면 실패가 적어요. 영어·일본어·중국어 안내판도 많지만, 한국어 역명을 K-SUB에서 미리 보면 표지판 매칭이 빨라져요.", "Top up → confirm direction → follow transfer signs → pick the exit. Multilingual signs help, but saving Korean station names from K-SUB speeds matching."],
     ],
   ],
   [

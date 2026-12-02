@@ -678,7 +678,14 @@ export const COPY = {
   },
   guidesMore: { ko: "다른 가이드", en: "More guides", zh: "更多指南", ja: "ほかのガイド" },
   guideRead: { ko: "읽기", en: "Read", zh: "阅读", ja: "読む" },
-  guideStations: { ko: "관련 역", en: "Stations in this guide", zh: "相关车站", ja: "関連する駅" },
+  guideQuick: {
+    ko: "이 글이 바로 답해 드려요",
+    en: "What this page answers",
+    zh: "这篇文章直接回答",
+    ja: "この記事がすぐ答えること",
+  },
+  guideRelated: { ko: "이어서 읽으면 좋은 글", en: "Read next", zh: "接着阅读", ja: "あわせて読みたい記事" },
+  guideStepsLabel: { ko: "단계", en: "Step", zh: "步骤", ja: "ステップ" },  guideStations: { ko: "관련 역", en: "Stations in this guide", zh: "相关车站", ja: "関連する駅" },
   guideChecked: {
     ko: "{date} 기준 정보예요. 요금과 운행 시간은 바뀔 수 있으니 공식 안내도 확인하세요.",
     en: "Checked {date}. Fares and timetables change, so confirm with the official sources linked below.",

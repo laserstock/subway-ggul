@@ -48,6 +48,8 @@ import { AppPromo, LineChip, LineLink, StationLink } from "../../_guide/parts";
 import ShowKorean from "../../_guide/ShowKorean";
 import RelatedStations from "../../_guide/RelatedStations";
 import StationFaq from "../../_guide/StationFaq";
+import GateFlowCard from "../../_guide/GateFlowCard";
+import { stationGateFlow } from "../../../_lib/stationGateFlows";
 import { OverviewLead, TravelerTips } from "../../_guide/StationOverview";
 import StationSeoSchema from "../../_guide/StationSeoSchema";
 import { popularRoutesFrom, routePath } from "../../../_lib/seoRoutes";
@@ -318,6 +320,7 @@ export default async function StationGuide({ params }: PageProps<"/[lang]/statio
   const url = `${SITE_URL}/${lang}/stations/${station.slug}`;
   const faq = stationFaq(station, detail, lang);
   const overview = stationOverview(station, detail, lang);
+  const gateFlow = stationGateFlow(station.ko);
   const related = relatedStations(station, detail, lang);
   const adjacent = adjacentStations(detail);
   const lineAdjacent = lineAdjacentStations(detail);
@@ -448,8 +451,9 @@ export default async function StationGuide({ params }: PageProps<"/[lang]/statio
 
       <AdSense slot={AD_SLOTS.top} layout="in-article" label={tc("advertisement", lang)} className="mt-6" />
 
-      {overview.tips.length || overview.notes.length ? (
+      {gateFlow || overview.tips.length || overview.notes.length ? (
         <Section id="tips" title={tc("tipsTitle", lang, { station: title })}>
+          {gateFlow ? <GateFlowCard flow={gateFlow} locale={lang} /> : null}
           <TravelerTips overview={overview} notesTitle={tc("localNotes", lang)} checked={checked} />
         </Section>
       ) : null}
