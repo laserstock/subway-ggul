@@ -418,6 +418,18 @@ export const COPY = {
     zh: "步行或一两站距离内可继续查看设施信息。",
     ja: "徒歩や1〜2駅先の施設ガイドを続けて確認できます。",
   },
+  transferHubsHeading: {
+    ko: "가까운 주요 환승역",
+    en: "Nearby transfer stations",
+    zh: "附近的主要换乘站",
+    ja: "近くの主要乗換駅",
+  },
+  transferHubsLead: {
+    ko: "여러 노선이 만나는 가까운 역이에요. 갈아타기 전에 환승 동선과 개찰구 안 시설을 먼저 확인하세요.",
+    en: "These close-by stations connect several lines. Check the transfer route and the facilities inside the gates before you change.",
+    zh: "这几个邻近车站有多条线路交会。换乘前先查看换乘动线和检票口内的设施。",
+    ja: "複数の路線が交わる近くの駅です。乗り換える前に、乗換ルートと改札内の設備を確認しておきましょう。",
+  },
   featureLinksHeading: {
     ko: "여행에 바로 쓰는 기능 페이지",
     en: "Handy trip tools",

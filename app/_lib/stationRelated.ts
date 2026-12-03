@@ -76,6 +76,22 @@ export function nearbyStations(station: GuideStation, exclude: Iterable<string> 
     .map(({ row }) => row);
 }
 
+const MAX_TRANSFER_HUBS = 4;
+
+/**
+ * The four closest stations where two or more lines meet, skipping the station itself and anything already
+ * linked as a previous/next stop. Gives every page, including single-line stops, a path onto the main network.
+ */
+export function nearbyTransferHubs(station: GuideStation, exclude: Iterable<string> = []): GuideStation[] {
+  const skip = new Set<string>([station.slug, ...exclude]);
+  return GUIDE_STATIONS.filter((row) => row.lines.length > 1 && !skip.has(row.slug))
+    .map((row) => ({ row, d: distanceMeters(station.lat, station.lng, row.lat, row.lng) }))
+    .filter(({ d }) => d > 80)
+    .sort((a, b) => a.d - b.d)
+    .slice(0, MAX_TRANSFER_HUBS)
+    .map(({ row }) => row);
+}
+
 /** TOP 15 traveler hubs for crawl-depth internal links (excludes the current station). */
 export function hubStations(station: GuideStation): GuideStation[] {
   return top15Stations(station);

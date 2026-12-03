@@ -1,20 +1,83 @@
-import { GUIDE_STATIONS, guideDetail, type GuideStation } from "./guide";
+import { GUIDE_STATIONS, guideByKo, guideDetail, type GuideStation } from "./guide";
 import { SEO_PRIORITY_SLUGS } from "./seoHubs";
 import { STATION_LOCAL_GUIDES } from "./stationLocalGuides";
 
 /**
- * Locales listed in sitemap for station/line guide URLs.
- * Keeps the indexable set near ~2,000–2,400 station URLs (core × 4).
+ * Locales listed in the sitemap for guide and station URLs.
  * `/zh-tw` pages still exist and stay in on-page hreflang.
  */
 export const SITEMAP_LOCALES = ["ko", "en", "ja", "zh"] as const;
 export type SitemapLocale = (typeof SITEMAP_LOCALES)[number];
 
+/** Guide articles are listed in these locales only; the other languages are reached through hreflang. */
+export const SITEMAP_ARTICLE_LOCALES = ["ko", "en"] as const;
+
 /**
- * AdSense / index-recovery mode: only the densest ~100 hubs enter the sitemap
- * so crawlers prioritize guides + verified facility pages over thin long-tails.
+ * Only the strongest hubs enter the sitemap. Every other station page stays live and is reached through
+ * line pages, the station directory, neighbour links and transfer-hub links.
  */
 export const SITEMAP_STATION_CAP = 100;
+
+/**
+ * Hand-picked first: where foreign-visitor and commuter search demand concentrates. 연남 is a neighbourhood,
+ * not a station, so 가좌 (the Gyeongui–Jungang stop beside it) stands in. 송도 is covered by 송도역 and 센트럴파크역.
+ */
+export const SITEMAP_CURATED_STATION_KOS = [
+  "명동역",
+  "홍대입구역",
+  "성수역",
+  "강남역",
+  "잠실역",
+  "서울역",
+  "인천공항1터미널역",
+  "인천공항2터미널역",
+  "을지로입구역",
+  "을지로3가역",
+  "종로3가역",
+  "안국역",
+  "경복궁역",
+  "광화문역",
+  "신촌역",
+  "이태원역",
+  "한강진역",
+  "여의도역",
+  "여의나루역",
+  "고속터미널역",
+  "건대입구역",
+  "왕십리역",
+  "동대문역사문화공원역",
+  "동대문역",
+  "혜화역",
+  "압구정역",
+  "압구정로데오역",
+  "신사역",
+  "삼성역",
+  "선릉역",
+  "역삼역",
+  "교대역",
+  "사당역",
+  "신도림역",
+  "영등포역",
+  "용산역",
+  "공덕역",
+  "합정역",
+  "망원역",
+  "가좌역",
+  "연신내역",
+  "노원역",
+  "수유역",
+  "청량리역",
+  "회기역",
+  "천호역",
+  "잠실새내역",
+  "문정역",
+  "판교역",
+  "수원역",
+  "부평역",
+  "인천역",
+  "송도역",
+  "센트럴파크역",
+] as const;
 
 function stationScore(station: GuideStation) {
   const detail = guideDetail(station);
@@ -36,16 +99,25 @@ function stationScore(station: GuideStation) {
 let cached: GuideStation[] | null = null;
 
 /**
- * Capitals of the crawlable station set: priority hubs + facility-rich / transfer /
- * locally-guided stops, ranked and capped so the sitemap stays in the 2k–2.4k band.
+ * The sitemap's station set: the curated list above, topped up to the cap with the next-best stations by
+ * facility richness, transfers and closeness to central Seoul.
  */
 export function sitemapCoreStations(): GuideStation[] {
   if (cached) return cached;
+  const picked = new Map<string, GuideStation>();
+  for (const ko of SITEMAP_CURATED_STATION_KOS) {
+    const station = guideByKo(ko);
+    if (station) picked.set(station.slug, station);
+  }
   const ranked = [...GUIDE_STATIONS].sort((a, b) => {
     const diff = stationScore(b) - stationScore(a);
     return diff !== 0 ? diff : a.slug.localeCompare(b.slug);
   });
-  cached = ranked.slice(0, SITEMAP_STATION_CAP);
+  for (const station of ranked) {
+    if (picked.size >= SITEMAP_STATION_CAP) break;
+    picked.set(station.slug, station);
+  }
+  cached = [...picked.values()].slice(0, SITEMAP_STATION_CAP);
   return cached;
 }
 

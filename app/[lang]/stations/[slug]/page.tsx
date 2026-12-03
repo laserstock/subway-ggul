@@ -58,6 +58,7 @@ import {
   hubStations,
   lineAdjacentStations,
   nearbyStations,
+  nearbyTransferHubs,
   relatedStations,
 } from "../../../_lib/stationRelated";
 
@@ -328,6 +329,7 @@ export default async function StationGuide({ params }: PageProps<"/[lang]/statio
     station,
     adjacent.map((row) => row.slug),
   );
+  const transferHubs = nearbyTransferHubs(station, adjacent.map((row) => row.slug));
   const hubs = hubStations(station);
   const popularRoutes = popularRoutesFrom(station);
   const deepGuide = stationDeepGuide(station, detail, lang);
@@ -655,6 +657,18 @@ export default async function StationGuide({ params }: PageProps<"/[lang]/statio
               ))}
             </ul>
           )}
+        </Section>
+      ) : null}
+
+      {transferHubs.length ? (
+        <Section id="transfer-hubs" title={tc("transferHubsHeading", lang)} hint={tc("transferHubsLead", lang)}>
+          <ul className="flex flex-wrap gap-2 lg:gap-3">
+            {transferHubs.map((next) => (
+              <li key={next.slug}>
+                <StationLink station={next} locale={lang} large />
+              </li>
+            ))}
+          </ul>
         </Section>
       ) : null}
 
