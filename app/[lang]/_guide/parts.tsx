@@ -1,4 +1,5 @@
 import Link from "next/link";
+import PlayQrCode from "../../_components/PlayQrCode";
 import PlayStoreButton from "../../_components/PlayStoreButton";
 import { TrainMark } from "../../_components/icons";
 import LanguageSelector from "../../_components/LanguageSelector";
@@ -6,7 +7,6 @@ import { GUIDE_STATIONS, lineSlug, stationLineColor, type GuideStation } from ".
 import { BRAND_SHORT, gt, lineLabel, TAGLINE, tc } from "../../_lib/guideCopy";
 import { contentLocale, type GuideLocale } from "../../_lib/guideLocale";
 import { inScript } from "../../_lib/hant";
-import { APP_RELEASED } from "../../_lib/site";
 import type { GuideSearchItem } from "./GuideSearch";
 import { normalizeQuery } from "./searchKeys";
 
@@ -50,7 +50,7 @@ export function GuideHeader({ locale }: { locale: GuideLocale }) {
   );
 }
 
-/** Download box: Google Play (env-gated) plus the web app as the fallback. Hidden inside the native app shell. */
+/** Download box: Google Play plus the web app. Hidden inside the native app shell. */
 export function AppPromo({ locale }: { locale: GuideLocale }) {
   return (
     <section
@@ -71,18 +71,21 @@ export function AppPromo({ locale }: { locale: GuideLocale }) {
           </p>
         </div>
       </div>
-      <div className="mt-4 flex flex-wrap gap-2 lg:mt-6 lg:gap-3 lg:pl-16">
-        <PlayStoreButton locale={locale} />
-        <a
-          href={`/?lang=${contentLocale(locale)}`}
-          className="inline-flex min-h-11 items-center rounded-xl bg-honey px-4 py-2.5 text-[14px] font-bold text-white transition hover:-translate-y-0.5 hover:brightness-105 hover:shadow-[0_8px_18px_rgba(245,167,0,0.35)] active:scale-[0.98] lg:px-5 lg:text-[15px] lg:duration-200"
-        >
-          {tc("openWebApp", locale)} →
-        </a>
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-4 lg:mt-6 lg:pl-16">
+        <div className="min-w-0">
+          <div className="flex flex-wrap gap-2 lg:gap-3">
+            <PlayStoreButton locale={locale} />
+            <a
+              href={`/?lang=${contentLocale(locale)}`}
+              className="inline-flex min-h-11 items-center rounded-xl bg-honey px-4 py-2.5 text-[14px] font-bold text-white transition hover:-translate-y-0.5 hover:brightness-105 hover:shadow-[0_8px_18px_rgba(245,167,0,0.35)] active:scale-[0.98] lg:px-5 lg:text-[15px] lg:duration-200"
+            >
+              {tc("openWebApp", locale)} →
+            </a>
+          </div>
+          <p className="mt-2.5 text-[12px] text-ink-muted lg:text-[13px]">{tc("appLiveNote", locale)}</p>
+        </div>
+        <PlayQrCode caption={tc("appQrCaption", locale)} locale={locale} />
       </div>
-      <p className="mt-2.5 text-[12px] text-ink-muted lg:pl-16 lg:text-[13px]">
-        {tc(APP_RELEASED ? "appLiveNote" : "appSoonNote", locale)}
-      </p>
     </section>
   );
 }

@@ -3,7 +3,7 @@ import { BRAND, fill, gt, tc } from "../../_lib/guideCopy";
 import { GUIDE_LANGUAGES, type GuideLocale } from "../../_lib/guideLocale";
 import type { Localized } from "../../_lib/i18n";
 import { CONTACT_TITLE, PRIVACY_TITLE, TERMS_TITLE } from "../../_lib/legal";
-import { APP_RELEASED, PLAY_STORE_URL, SITE_URL } from "../../_lib/site";
+import { PLAY_STORE_URL, SITE_URL } from "../../_lib/site";
 import { ABOUT_TITLE, EDITORIAL_TITLE, TRUST_COPY, TRUST_UPDATED, type TrustSection } from "../../_lib/trustPages";
 import { Icon } from "./icons";
 
@@ -25,7 +25,7 @@ export function organization(email: string | null) {
     logo: `${SITE_URL}/icon.png`,
     publishingPrinciples: `${SITE_URL}/en/editorial-policy`,
     ...(email ? { email } : {}),
-    ...(APP_RELEASED ? { sameAs: [PLAY_STORE_URL] } : {}),
+    sameAs: [PLAY_STORE_URL],
   };
 }
 

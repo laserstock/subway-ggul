@@ -2,7 +2,7 @@
 
 import { tc } from "../_lib/guideCopy";
 import type { GuideLocale } from "../_lib/guideLocale";
-import { APP_RELEASED, PLAY_STORE_URL } from "../_lib/site";
+import { PLAY_STORE_URL } from "../_lib/site";
 
 function PlayLogo() {
   return (
@@ -17,13 +17,16 @@ function PlayLogo() {
 
 export function trackPlayClick(lang: string) {
   try {
-    const gtag = (window as Window & { gtag?: (...args: unknown[]) => void }).gtag;
-    gtag?.("event", "click_google_play", {
-      page_location: window.location.pathname,
-      lang,
-    });
+    const win = window as Window & {
+      gtag?: (...args: unknown[]) => void;
+      dataLayer?: Record<string, unknown>[];
+    };
+    const params = { page_path: window.location.pathname, lang };
+    if (typeof win.gtag === "function") win.gtag("event", "click_google_play", params);
+    // The site loads GA4 through Tag Manager, which reads events from dataLayer.
+    else (win.dataLayer ??= []).push({ event: "click_google_play", ...params });
   } catch {
-    /* gtag unavailable */
+    /* analytics unavailable */
   }
 }
 
@@ -31,8 +34,7 @@ const BUTTON_CLASS =
   "inline-flex min-h-11 items-center gap-2.5 rounded-xl bg-[#111827] px-4 py-2.5 text-white transition hover:-translate-y-0.5 hover:bg-black hover:shadow-[0_8px_18px_rgba(15,23,42,0.25)] active:scale-[0.98] lg:duration-200";
 
 /**
- * Google Play CTA: "coming soon" until `NEXT_PUBLIC_PLAY_STORE_URL` is set, then a live
- * store link that fires GA4 `click_google_play`.
+ * Google Play CTA linking to the live listing. Clicks fire GA4 `click_google_play`.
  */
 export default function PlayStoreButton({
   locale,
@@ -46,24 +48,12 @@ export default function PlayStoreButton({
       <PlayLogo />
       <span className="text-left leading-tight">
         <span className="block text-[10px] font-semibold uppercase tracking-wide text-white/80">
-          {APP_RELEASED ? tc("getOnPlay", locale) : tc("comingSoon", locale)}
+          {tc("getOnPlay", locale)}
         </span>
         <span className="block text-[16px] font-bold">Google Play</span>
       </span>
     </>
   );
-
-  if (!APP_RELEASED || !PLAY_STORE_URL) {
-    return (
-      <span
-        role="link"
-        aria-disabled="true"
-        className={`${BUTTON_CLASS} cursor-default opacity-90 ${className}`}
-      >
-        {label}
-      </span>
-    );
-  }
 
   return (
     <a

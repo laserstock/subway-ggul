@@ -5,7 +5,7 @@ import { TrainMark } from "./icons";
 import { trackPlayClick } from "./PlayStoreButton";
 import { tc } from "../_lib/guideCopy";
 import type { GuideLocale } from "../_lib/guideLocale";
-import { APP_RELEASED, PLAY_STORE_URL } from "../_lib/site";
+import { PLAY_STORE_URL } from "../_lib/site";
 import { useIsAppWebView } from "../_lib/useIsAppWebView";
 
 const DISMISS_KEY = "ksub_smart_banner_dismiss_until";
@@ -40,14 +40,14 @@ function dismissForOneDay() {
 
 /**
  * Mobile-web-only floating install bar. Hidden in the native WebView/TWA, on desktop,
- * when the Play Store URL env is empty, and for 24h after the user dismisses it.
+ * and for 24h after the user dismisses it.
  */
 export default function SmartAppBanner({ locale }: { locale: GuideLocale }) {
   const isApp = useIsAppWebView();
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    if (!APP_RELEASED || !PLAY_STORE_URL || isApp || !isMobileBrowser() || isDismissed()) {
+    if (!PLAY_STORE_URL || isApp || !isMobileBrowser() || isDismissed()) {
       setVisible(false);
       return;
     }

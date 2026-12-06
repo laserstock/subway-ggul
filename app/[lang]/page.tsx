@@ -8,7 +8,6 @@ import { BRAND, COPY, gt, HOME_FAQ_EN, HOME_KEYWORDS, homeMetaTitle, tc } from "
 import { GUIDE_LANGUAGES, isGuideLocale } from "../_lib/guideLocale";
 import { pt } from "../_lib/plannerText";
 import {
-  APP_RELEASED,
   guideAlternates,
   OG_LOCALES,
   PLAY_STORE_URL,
@@ -75,7 +74,7 @@ export default async function GuideHome({ params }: PageProps<"/[lang]">) {
           alternateName: [gt(BRAND, lang), "지하철꿀정보"],
           url: SITE_URL,
           logo: `${SITE_URL}/icon.png`,
-          ...(APP_RELEASED ? { sameAs: [PLAY_STORE_URL] } : {}),
+          sameAs: [PLAY_STORE_URL],
         }}
       />
       <section className="pt-2 lg:pt-4">

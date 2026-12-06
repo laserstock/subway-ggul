@@ -18,15 +18,16 @@ export const SITE_BRAND_ALTERNATE_NAMES = ["k-sub.com", "k-sub com", "케이서�
 export const ADSENSE_CLIENT_ID = "ca-pub-5995977562355838";
 export const ADSENSE_SCRIPT_URL = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT_ID}`;
 
+/** Live Google Play listing for the released app (package com.ksub.app). */
+export const DEFAULT_PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.ksub.app&hl=ko";
+
 /**
- * Play Store listing URL. Set `NEXT_PUBLIC_PLAY_STORE_URL` in `.env.local` or Vercel
- * (e.g. `https://play.google.com/store/apps/details?id=com.ksub.app`) to flip every
- * "coming soon" Play CTA to the live download UI on the next deploy. Leave empty to keep
- * the pre-launch state.
+ * Play Store listing URL. `NEXT_PUBLIC_PLAY_STORE_URL` overrides it; otherwise the live listing is used,
+ * so every Play CTA links to the store.
  */
-export const PLAY_STORE_URL = (process.env.NEXT_PUBLIC_PLAY_STORE_URL ?? "").trim();
-/** True when `NEXT_PUBLIC_PLAY_STORE_URL` is set to a non-empty Play Store link. */
-export const APP_RELEASED = PLAY_STORE_URL.length > 0;
+export const PLAY_STORE_URL = (process.env.NEXT_PUBLIC_PLAY_STORE_URL ?? "").trim() || DEFAULT_PLAY_STORE_URL;
+/** The app is live on Google Play. */
+export const APP_RELEASED = true;
 
 /**
  * App screens (/station, /route, …) take their station from the query string, so every guide link spawns another

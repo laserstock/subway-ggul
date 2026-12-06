@@ -6,7 +6,7 @@ import { armArrivalAlarm, cancelArrivalAlarm, useArrivalAlarm } from "../_lib/ar
 import { elevatorTip, floorLabel, restroomTip, type ElevatorTip } from "../_lib/arrivalTips";
 import { isNativeApp } from "../_lib/native";
 import { trackPlayClick } from "../_components/PlayStoreButton";
-import { APP_RELEASED, PLAY_STORE_URL } from "../_lib/site";
+import { PLAY_STORE_URL } from "../_lib/site";
 import type { StationToilet } from "../_lib/stationToilets";
 import { restoreStation, t, type Locale, type Localized, type StationOption } from "../_lib/stations";
 
@@ -123,20 +123,16 @@ export default function AlarmBanner({ station, locale }: { station: StationOptio
       {on && !isNativeApp() ? (
         <p className="mt-1.5 text-[11.5px] font-semibold leading-snug text-[#b45309]">
           📱 {t(COPY.webLimit, locale)}
-          {APP_RELEASED ? (
-            <>
-              {" "}
-              <a
-                href={PLAY_STORE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackPlayClick(locale)}
-                className="font-extrabold underline"
-              >
-                {t(COPY.getApp, locale)}
-              </a>
-            </>
-          ) : null}
+          {" "}
+          <a
+            href={PLAY_STORE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackPlayClick(locale)}
+            className="font-extrabold underline"
+          >
+            {t(COPY.getApp, locale)}
+          </a>
         </p>
       ) : null}
       {on && !alarm.systemAlerts ? (
