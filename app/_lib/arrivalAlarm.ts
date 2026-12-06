@@ -37,6 +37,8 @@ export type ArrivalAlarm = {
   /** TTS muted by the rider; voice is on by default. */
   muteVoice: boolean;
   mode: "single" | "route";
+  /** Train the rider is on, locked once and followed until the leg ends. */
+  trainLock: { trainNo: string; updn: string; terminal: string } | null;
 };
 
 export const VIBE = {
@@ -110,6 +112,7 @@ function normalize(raw: ArrivalAlarm): ArrivalAlarm {
     legIndex,
     muteVoice: Boolean(raw.muteVoice),
     mode: raw.mode === "route" ? "route" : "single",
+    trainLock: raw.trainLock ?? null,
     station: legs[legIndex]?.station ?? raw.station,
     line: legs[legIndex]?.line ?? raw.line,
   };
@@ -292,6 +295,7 @@ export async function armArrivalAlarm(station: StationOption, from?: StationOpti
     legIndex: 0,
     muteVoice: false,
     mode: from ? "route" : "single",
+    trainLock: null,
   });
 }
 
@@ -311,6 +315,7 @@ export async function armRouteAlarm(route: Route, from: StationOption) {
     legIndex: 0,
     muteVoice: false,
     mode: "route",
+    trainLock: null,
   });
 }
 
@@ -330,6 +335,7 @@ export function advanceAlarmLeg() {
     line: next.line,
     stage: "armed",
     from: null,
+    trainLock: null,
   });
 }
 

@@ -83,10 +83,19 @@ public class ArrivalAlarmService extends Service {
         long seconds;
     }
 
+    /** A stop before the destination on the current leg, with the riding time from there to the destination. */
+    private static final class LegStop {
+        double lat;
+        double lng;
+        long toArrivalSeconds;
+    }
+
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable expire = this::finish;
     /** Tunnels often block every fix near the stop before, so riding time from the last stop seen stands in. */
     private final Runnable timeUp = this::onCountdownEnd;
+    /** Fires the arrival alert on schedule after the one-stop alert, even if GPS never sees the destination. */
+    private final Runnable arrivalDue = this::onArrivalDue;
     private PowerManager.WakeLock wakeLock;
     private FusedLocationProviderClient client;
     private LocationCallback callback;
@@ -99,6 +108,10 @@ public class ArrivalAlarmService extends Service {
     private double passedMeters = APPROACH_METERS;
     private final List<ApproachPoint> approach = new ArrayList<>();
     private final List<RoutePoint> route = new ArrayList<>();
+    private final List<LegStop> legStops = new ArrayList<>();
+    /** Separate flags so a wake-up that jumps straight to the destination can't tangle the two alerts. */
+    private boolean preAlertFired;
+    private boolean finalAlertFired;
     /** Furthest stop on the route seen so far; the rider only moves forward. */
     private int routeIndex = -1;
     private String trackingTitle;
@@ -158,8 +171,21 @@ public class ArrivalAlarmService extends Service {
         // A redelivered start after the system restarted the service keeps the stage already reached.
         boolean sameAlarm = prefs.getLong("armedAt", 0) == nextArmedAt;
         stage = sameAlarm ? prefs.getString("stage", "armed") : "armed";
-        if (!sameAlarm) prefs.edit().remove("deadline").apply();
+        if (!sameAlarm) prefs.edit().remove("deadline").remove("arrivalDeadline").remove("preAlertFired").remove("finalAlertFired").apply();
+        preAlertFired = sameAlarm && prefs.getBoolean("preAlertFired", false);
+        finalAlertFired = sameAlarm && prefs.getBoolean("finalAlertFired", false);
         armedAt = nextArmedAt;
+
+        legStops.clear();
+        JSONArray leg = config.optJSONArray("legStops");
+        for (int i = 0; leg != null && i < leg.length(); i++) {
+            JSONObject item = leg.getJSONObject(i);
+            LegStop stop = new LegStop();
+            stop.lat = item.getDouble("lat");
+            stop.lng = item.getDouble("lng");
+            stop.toArrivalSeconds = Math.max(0, item.getLong("toArrivalSeconds"));
+            legStops.add(stop);
+        }
 
         JSONObject target = config.getJSONObject("target");
         targetLat = target.getDouble("lat");
@@ -239,23 +265,55 @@ public class ArrivalAlarmService extends Service {
         double lng = location.getLongitude();
         double toTarget = distance(lat, lng, targetLat, targetLng);
         if (toTarget <= ARRIVED_METERS) {
-            stage = "arrived";
-            alert(arrivalTitle, arrivalBody);
-            finish();
+            fireArrival();
             return;
         }
-        if (!"armed".equals(stage)) return;
-        for (ApproachPoint point : approach) {
-            if (distance(lat, lng, point.lat, point.lng) <= point.radius) {
-                markApproaching(point.title, point.body);
+        if (finalAlertFired || !"armed".equals(stage)) return;
+
+        // With leg stops known, only the stop right before the destination may fire the one-stop alert.
+        // A fix at an earlier stop must never trigger it, however close the crow-flies distance looks.
+        if (!legStops.isEmpty()) {
+            LegStop previous = legStops.get(0);
+            if (distance(lat, lng, previous.lat, previous.lng) <= ROUTE_MATCH_METERS) {
+                markApproaching(approachTitle, approachBody);
+                return;
+            }
+            boolean atEarlierStop = false;
+            for (int i = 1; i < legStops.size(); i++) {
+                LegStop stop = legStops.get(i);
+                if (distance(lat, lng, stop.lat, stop.lng) <= ROUTE_MATCH_METERS) atEarlierStop = true;
+            }
+            // Being at an earlier stop rules out the one-stop alert; the route countdown still runs below.
+            if (atEarlierStop) {
+                followRoute(location, toTarget);
+                return;
+            }
+        } else {
+            for (ApproachPoint point : approach) {
+                if (distance(lat, lng, point.lat, point.lng) <= point.radius) {
+                    markApproaching(point.title, point.body);
+                    return;
+                }
+            }
+            if (toTarget <= passedMeters) {
+                markApproaching(approachTitle, approachBody);
                 return;
             }
         }
-        if (toTarget <= passedMeters) {
-            markApproaching(approachTitle, approachBody);
-            return;
-        }
         followRoute(location, toTarget);
+    }
+
+    private void fireArrival() {
+        if (finalAlertFired) return;
+        finalAlertFired = true;
+        stage = "arrived";
+        handler.removeCallbacks(arrivalDue);
+        alert(arrivalTitle, arrivalBody);
+        finish();
+    }
+
+    private void onArrivalDue() {
+        if (!finalAlertFired) fireArrival();
     }
 
     private void followRoute(Location location, double toTarget) {
@@ -309,9 +367,15 @@ public class ArrivalAlarmService extends Service {
 
     /** A service restarted by the system picks the countdown back up. */
     private void resumeCountdown() {
-        long deadline = getSharedPreferences(PREFS, Context.MODE_PRIVATE).getLong("deadline", 0);
+        SharedPreferences prefs = getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        long deadline = prefs.getLong("deadline", 0);
         if (deadline > 0 && "armed".equals(stage)) startCountdown(deadline);
         else stopCountdown();
+        long arrivalDeadline = prefs.getLong("arrivalDeadline", 0);
+        if (arrivalDeadline > 0 && preAlertFired && !finalAlertFired) {
+            handler.removeCallbacks(arrivalDue);
+            handler.postDelayed(arrivalDue, Math.max(0, arrivalDeadline - System.currentTimeMillis()));
+        }
     }
 
     private void stopCountdown() {
@@ -325,10 +389,23 @@ public class ArrivalAlarmService extends Service {
     }
 
     private void markApproaching(String title, String body) {
+        if (preAlertFired || finalAlertFired) return;
+        preAlertFired = true;
         stage = "approaching";
         stopCountdown();
         saveState(true);
         alert(title, body);
+        // Schedule the arrival alert from the riding time of the last hop, so it still fires on time
+        // when the screen is off and GPS loses the train inside the tunnel.
+        if (!legStops.isEmpty()) {
+            long delay = legStops.get(0).toArrivalSeconds * 1000L;
+            handler.removeCallbacks(arrivalDue);
+            handler.postDelayed(arrivalDue, delay);
+            getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                .edit()
+                .putLong("arrivalDeadline", System.currentTimeMillis() + delay)
+                .apply();
+        }
     }
 
     private void alert(String title, String body) {
@@ -412,11 +489,14 @@ public class ArrivalAlarmService extends Service {
             .putBoolean("active", active)
             .putString("stage", stage)
             .putLong("armedAt", armedAt)
+            .putBoolean("preAlertFired", preAlertFired)
+            .putBoolean("finalAlertFired", finalAlertFired)
             .apply();
     }
 
     private void finish() {
         handler.removeCallbacks(expire);
+        handler.removeCallbacks(arrivalDue);
         stopCountdown();
         if (client != null && callback != null) client.removeLocationUpdates(callback);
         callback = null;
@@ -429,6 +509,7 @@ public class ArrivalAlarmService extends Service {
     public void onDestroy() {
         handler.removeCallbacks(expire);
         handler.removeCallbacks(timeUp);
+        handler.removeCallbacks(arrivalDue);
         releaseWakeLock();
         if (client != null && callback != null) client.removeLocationUpdates(callback);
         callback = null;

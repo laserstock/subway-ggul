@@ -1,22 +1,32 @@
 "use client";
 
-import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ArrivalAlarm } from "./arrivalAlarm";
 import { bareStationName } from "./arrivalTips";
 import { currentAlarmLeg, remainingRouteProgress, type AlarmLeg } from "./multiLegAlarm";
 import { distanceMeters, restoreStation } from "./stations";
+import { lockedTrainIndex, pickTrain, useTrainPositions, type TrainLock } from "./trainTracking";
 import { useStationTracker } from "./useStationTracker";
 
-const GPS_WEAK_ACCURACY = 150;
 const ARRIVED_METERS = 250;
-const STALE_FIX_MS = 12_000;
+/** A locked train that stops being reported for this long is released so GPS/time can take over. */
+const LOCK_LOST_MS = 90_000;
+/** Time-based progress may run at most this many stops ahead of the last confirmed position. */
+const MAX_TIME_LEAD = 1;
 
 export type AlarmEngineEvent =
   | { type: "preArrival"; leg: AlarmLeg; currentStation: string }
   | { type: "arrival"; leg: AlarmLeg }
   | { type: "missedTransfer"; station: string }
   | { type: "boardNextLeg" }
-  | { type: "progress"; remainingStops: number; etaSeconds: number; atStation: string | null };
+  | { type: "trainLocked"; lock: TrainLock }
+  | {
+      type: "progress";
+      remainingStops: number;
+      etaSeconds: number;
+      atStation: string | null;
+      source: "train" | "gps" | "time";
+    };
 
 type Options = {
   alarm: ArrivalAlarm;
@@ -24,39 +34,59 @@ type Options = {
   onEvent: (event: AlarmEngineEvent) => void;
 };
 
+function alarmLog(message: string, data: Record<string, unknown>) {
+  if (process.env.NODE_ENV !== "production" || (typeof window !== "undefined" && window.localStorage?.getItem("ksub-alarm-debug"))) {
+    console.info(`[alarm] ${message}`, data);
+  }
+}
+
 /**
- * Hybrid subway alarm tracker: GPS geofence when accuracy is good, otherwise dead-reckon
- * along the leg's hopSeconds so underground tunnels still fire 1-stop-before / arrival on time.
+ * Hybrid subway alarm tracker.
+ * 1. A locked train number from the realtime feed is the primary position source.
+ * 2. GPS fills in when the feed has no answer.
+ * 3. Riding time only nudges the ETA and may lead the last confirmed stop by one.
+ * The one-stop-before alert fires only when exactly one stop remains.
  */
 export function useSubwayAlarmEngine({ alarm, background, onEvent }: Options) {
   const leg = currentAlarmLeg(alarm.legs, alarm.legIndex);
   const target = restoreStation(alarm.station);
-  const [remainingStops, setRemainingStops] = useState(() => {
-    const at = alarm.from ? bareStationName(alarm.from) : null;
-    return remainingRouteProgress(alarm.legs, alarm.legIndex, at).remainingStops;
-  });
-  const [etaSeconds, setEtaSeconds] = useState(() => {
-    const at = alarm.from ? bareStationName(alarm.from) : null;
-    return remainingRouteProgress(alarm.legs, alarm.legIndex, at).etaSeconds;
-  });
+  const seedAt = alarm.from ? bareStationName(alarm.from) : null;
+  const [remainingStops, setRemainingStops] = useState(() => remainingRouteProgress(alarm.legs, alarm.legIndex, seedAt).remainingStops);
+  const [etaSeconds, setEtaSeconds] = useState(() => remainingRouteProgress(alarm.legs, alarm.legIndex, seedAt).etaSeconds);
+  const [atStation, setAtStation] = useState<string | null>(seedAt);
 
-  const [atStation, setAtStation] = useState<string | null>(
-    alarm.from ? bareStationName(alarm.from) : null,
-  );
-
+  /** Last confirmed stop index on the leg (-1 = unknown). Train and GPS both write it. */
+  const confirmedRef = useRef(-1);
+  /** Time-based index; never more than MAX_TIME_LEAD past `confirmedRef`. */
   const progressRef = useRef(0);
-  const lastHopAtRef = useRef(Date.now());
-  const lastNearestAtRef = useRef(0);
-  const firedPreRef = useRef(false);
-  const firedArriveRef = useRef(false);
+  const lastHopAtRef = useRef(0);
+  const preAlertFiredRef = useRef(false);
+  const finalAlertFiredRef = useRef(false);
   const firedMissedRef = useRef(false);
+  const lockRef = useRef<TrainLock | null>(null);
+  const lockSeenAtRef = useRef(0);
+  const towardRef = useRef<{ at: number; trainNos: Set<string> } | null>(null);
+  const towardPendingRef = useRef(false);
+  // Seconds clock for hop timing; set on mount so render stays pure.
+  useEffect(() => {
+    lastHopAtRef.current = Date.now();
+  }, []);
   const legKeyRef = useRef(`${alarm.legIndex}:${alarm.station.key}`);
   const stageRef = useRef(alarm.stage);
   const legRef = useRef(leg);
   const legsRef = useRef(alarm.legs);
   const legIndexRef = useRef(alarm.legIndex);
 
-  const emit = useEffectEvent((event: AlarmEngineEvent) => onEvent(event));
+  const onEventRef = useRef(onEvent);
+  useEffect(() => {
+    onEventRef.current = onEvent;
+  });
+  const emit = (event: AlarmEngineEvent) => onEventRef.current(event);
+  const feed = useTrainPositions(alarm.stage === "arrived" ? null : (leg?.line ?? null));
+  const feedRef = useRef(feed);
+  useEffect(() => {
+    feedRef.current = feed;
+  }, [feed]);
 
   useEffect(() => {
     stageRef.current = alarm.stage;
@@ -72,86 +102,166 @@ export function useSubwayAlarmEngine({ alarm, background, onEvent }: Options) {
     const key = `${alarm.legIndex}:${alarm.station.key}`;
     if (legKeyRef.current === key) return;
     legKeyRef.current = key;
+    confirmedRef.current = -1;
     progressRef.current = 0;
-    lastHopAtRef.current = Date.now();
-    firedPreRef.current = false;
-    firedArriveRef.current = false;
+    lastHopAtRef.current = 0;
+    preAlertFiredRef.current = false;
+    finalAlertFiredRef.current = false;
     firedMissedRef.current = false;
-    setAtStation(alarm.from ? bareStationName(alarm.from) : null);
-    const seeded = remainingRouteProgress(alarm.legs, alarm.legIndex, alarm.from ? bareStationName(alarm.from) : null);
+    lockRef.current = null;
+    towardRef.current = null;
+    const from = alarm.from ? bareStationName(alarm.from) : null;
+    setAtStation(from);
+    const seeded = remainingRouteProgress(alarm.legs, alarm.legIndex, from);
     setRemainingStops(seeded.remainingStops);
     setEtaSeconds(seeded.etaSeconds);
   }, [alarm.legIndex, alarm.station.key, alarm.legs, alarm.from, leg]);
 
-  function publishProgress(nextAt: string | null) {
-    const { remainingStops: stops, etaSeconds: eta } = remainingRouteProgress(
-      legsRef.current,
-      legIndexRef.current,
-      nextAt,
-    );
+  function publishProgress(nextAt: string | null, source: "train" | "gps" | "time") {
+    const { remainingStops: stops, etaSeconds: eta } = remainingRouteProgress(legsRef.current, legIndexRef.current, nextAt);
     setRemainingStops(stops);
     setEtaSeconds(eta);
     setAtStation(nextAt);
-    emit({ type: "progress", remainingStops: stops, etaSeconds: eta, atStation: nextAt });
+    emit({ type: "progress", remainingStops: stops, etaSeconds: eta, atStation: nextAt, source });
   }
 
-  function handleStation(bare: string, nextLeg: AlarmLeg, stage: ArrivalAlarm["stage"], distanceToTarget: number) {
-    if (stage === "arrived" || stage === "missed_transfer") return;
-    const targetBare = bareStationName(nextLeg.station.name.ko);
-    const index = nextLeg.stations.findIndex((name) => bareStationName(name) === bare);
-    const nearOrPastTarget = progressRef.current >= Math.max(0, nextLeg.stations.length - 2);
-    const pastTransfer =
-      nextLeg.kind === "transfer" &&
-      (nextLeg.beyondStations ?? []).includes(bare) &&
-      (nearOrPastTarget || stage === "transferring" || stage === "approaching");
+  /**
+   * Fires alerts for a confirmed stop index. The one-stop alert needs exactly one stop left;
+   * if the app slept through that stop and wakes at the destination, the one-stop alert is skipped
+   * on purpose and only the arrival alert fires (a stale "next stop" warning would mislead).
+   */
+  function evaluate(index: number, active: AlarmLeg, source: "train" | "gps" | "time") {
+    const last = active.stations.length - 1;
+    const remaining = last - index;
+    const here = bareStationName(active.stations[index] ?? "");
+    publishProgress(here, source);
+    alarmLog("evaluate", {
+      source,
+        station: here,
+      remainingStops: remaining,
+      preAlertFired: preAlertFiredRef.current,
+      finalAlertFired: finalAlertFiredRef.current,
+    });
+    if (remaining <= 0) {
+      if (!finalAlertFiredRef.current) {
+        finalAlertFiredRef.current = true;
+        emit({ type: "arrival", leg: active });
+      }
+      return;
+    }
+    if (remaining === 1 && !preAlertFiredRef.current) {
+      preAlertFiredRef.current = true;
+      emit({ type: "preArrival", leg: active, currentStation: here });
+    }
+  }
 
-    if (pastTransfer && !firedMissedRef.current) {
+  /** Shared by train and GPS updates: forward-only, with missed-transfer and leg-change checks. */
+  function applyIndex(index: number, bare: string, active: AlarmLeg, source: "train" | "gps") {
+    const stage = stageRef.current;
+    if (stage === "arrived" || stage === "missed_transfer") return;
+    const last = active.stations.length - 1;
+
+    if (active.kind === "transfer" && index < 0 && (active.beyondStations ?? []).includes(bare) && !firedMissedRef.current) {
       firedMissedRef.current = true;
-      publishProgress(bare);
+      publishProgress(bare, source);
       emit({ type: "missedTransfer", station: bare });
       return;
     }
+    if (index < 0) return;
 
     if (stage === "transferring") {
       const following = legsRef.current[legIndexRef.current + 1];
-      if (!following) return;
-      const onNext =
-        following.expectedNextStations.includes(bare) ||
-        following.stations.some((name, stop) => stop > 0 && bareStationName(name) === bare);
-      if (onNext) emit({ type: "boardNextLeg" });
+      if (following && index > 0) emit({ type: "boardNextLeg" });
       return;
     }
 
-    if (distanceToTarget <= ARRIVED_METERS || bare === targetBare || index >= nextLeg.stations.length - 1) {
-      if (!firedArriveRef.current) {
-        firedArriveRef.current = true;
-        publishProgress(targetBare);
-        emit({ type: "arrival", leg: nextLeg });
+    // Never move backwards on the leg: a stale or opposite-direction reading can't undo progress.
+    if (index < confirmedRef.current) {
+      alarmLog("ignored backward reading", { source, station: bare, index, confirmed: confirmedRef.current });
+      return;
+    }
+    confirmedRef.current = index;
+    progressRef.current = Math.max(progressRef.current, index);
+    lastHopAtRef.current = Date.now();
+    if (index <= last) evaluate(index, active, source);
+  }
+
+  // Train feed: lock onto one train, then follow only that train number and direction.
+  useEffect(() => {
+    const active = legRef.current;
+    if (!active || feed.status !== "ok" || active.stations.length < 2) return;
+    const lock = lockRef.current;
+    if (lock) {
+      const index = lockedTrainIndex(feed.trains, lock, active.stations);
+      if (index === null) {
+        if (Date.now() - lockSeenAtRef.current > LOCK_LOST_MS) {
+          alarmLog("train lock released", { trainNo: lock.trainNo });
+          lockRef.current = null;
+        }
+        return;
+      }
+      lockSeenAtRef.current = Date.now();
+      applyIndex(index, bareStationName(active.stations[index]), active, "train");
+      return;
+    }
+    const hereIndex = confirmedRef.current >= 0 ? confirmedRef.current : active.stations.findIndex((s) => bareStationName(s) === atStation);
+    if (hereIndex < 0 || hereIndex >= active.stations.length - 1) return;
+    // Direction comes from the destination's arrival board: every train listed there for this leg runs toward it.
+    const toward = towardRef.current;
+    if (!toward || Date.now() - toward.at > 20_000) {
+      if (!towardPendingRef.current) {
+        towardPendingRef.current = true;
+        const destination = bareStationName(active.station.name.ko);
+        fetch(`/api/arrivals?station=${encodeURIComponent(destination)}`)
+          .then((response) => (response.ok ? response.json() : null))
+          .then((data: { trains?: { trainNo?: string; line: string; heading: string }[] } | null) => {
+            if (!data?.trains) return;
+            // A train heading toward the destination reports the stop before it as its "heading" at that stop? No:
+            // heading is the next stop, so trains going the rider's way show the stop AFTER the destination.
+            const before = bareStationName(active.stations[active.stations.length - 2] ?? "");
+            towardRef.current = {
+              at: Date.now(),
+              trainNos: new Set(
+                data.trains
+                  .filter((t) => t.line === active.line && t.trainNo && bareStationName(t.heading) !== before)
+                  .map((t) => t.trainNo!),
+              ),
+            };
+          })
+          .catch(() => {})
+          .finally(() => {
+            towardPendingRef.current = false;
+          });
       }
       return;
     }
+    const picked = pickTrain(feed.trains, active.stations, hereIndex, toward.trainNos);
+    if (!picked) {
+      alarmLog("no train to lock yet", { station: active.stations[hereIndex], towardCount: toward.trainNos.size });
+      return;
+    }
+    lockRef.current = picked;
+    lockSeenAtRef.current = Date.now();
+    alarmLog("train locked", { ...picked, station: active.stations[hereIndex] });
+    emit({ type: "trainLocked", lock: picked });
+  }, [feed, atStation]);
 
-    if (index >= 0) {
-      // Ignore brief GPS blips that look "behind" on the line — never warn about opposite direction.
-      if (index < progressRef.current && index < nextLeg.stations.length - 1) return;
-      progressRef.current = Math.max(progressRef.current, index);
-      lastHopAtRef.current = Date.now();
-      publishProgress(bare);
-      if (index === nextLeg.stations.length - 2 && !firedPreRef.current) {
-        firedPreRef.current = true;
-        emit({ type: "preArrival", leg: nextLeg, currentStation: bare });
+  function handleStation(bare: string, active: AlarmLeg, distanceToTarget: number) {
+    // While a train is locked, the feed is authoritative; GPS only confirms arrival at the destination.
+    if (lockRef.current && Date.now() - lockSeenAtRef.current < LOCK_LOST_MS) {
+      const last = active.stations.length - 1;
+      if ((distanceToTarget <= ARRIVED_METERS || bare === bareStationName(active.station.name.ko)) && confirmedRef.current >= last - 1) {
+        applyIndex(last, bare, active, "gps");
       }
       return;
     }
-
-    if (nextLeg.expectedNextStations.includes(bare)) {
-      const expectedIndex = nextLeg.stations.findIndex((name) => bareStationName(name) === bare);
-      if (expectedIndex >= 0) {
-        progressRef.current = Math.max(progressRef.current, expectedIndex);
-        lastHopAtRef.current = Date.now();
-      }
-      publishProgress(bare);
+    const index = active.stations.findIndex((name) => bareStationName(name) === bare);
+    if (index < 0 && (active.beyondStations ?? []).includes(bare)) {
+      applyIndex(-1, bare, active, "gps");
+      return;
     }
+    if (index < 0) return;
+    applyIndex(index, bare, active, "gps");
   }
 
   const tracker = useStationTracker({
@@ -160,14 +270,12 @@ export function useSubwayAlarmEngine({ alarm, background, onEvent }: Options) {
     onNearest: ({ station: here, position }) => {
       const active = legRef.current;
       if (!active) return;
-      lastNearestAtRef.current = Date.now();
-      const bare = bareStationName(here.name.ko);
-      const distance = distanceMeters(position, target.center);
-      handleStation(bare, active, stageRef.current, distance);
+      handleStation(bareStationName(here.name.ko), active, distanceMeters(position, target.center));
     },
   });
 
-  // Dead reckoning when GPS is weak or stalled.
+  // Time-based nudge: keeps the ETA moving, but can't run ahead of the confirmed position by more than one stop,
+  // and never fires the one-stop or arrival alert by itself.
   useEffect(() => {
     if (!leg || alarm.stage === "arrived" || alarm.stage === "transferring" || alarm.stage === "missed_transfer") return;
     const hops = leg.hopSeconds;
@@ -175,46 +283,40 @@ export function useSubwayAlarmEngine({ alarm, background, onEvent }: Options) {
     const id = window.setInterval(() => {
       const active = legRef.current;
       if (!active) return;
-      const accuracy = tracker.accuracy;
-      const weak = accuracy !== null && accuracy > GPS_WEAK_ACCURACY;
-      const stale = Date.now() - lastNearestAtRef.current > STALE_FIX_MS;
+      if (!lastHopAtRef.current) lastHopAtRef.current = Date.now();
       const elapsed = (Date.now() - lastHopAtRef.current) / 1000;
       const idx = progressRef.current;
       const due = hops[idx] ?? hops[hops.length - 1] ?? 90;
-
-      if (!weak && !stale) {
-        const base = remainingRouteProgress(legsRef.current, legIndexRef.current, atStation).etaSeconds;
-        const eta = Math.max(0, Math.round(base - Math.min(elapsed, due) * 0.15));
-        setEtaSeconds(eta);
-        return;
-      }
-
-      if (elapsed < due * 0.9) {
-        const base = remainingRouteProgress(legsRef.current, legIndexRef.current, atStation);
+      const base = remainingRouteProgress(legsRef.current, legIndexRef.current, atStation);
+      if (elapsed < due) {
         const eta = Math.max(0, Math.round(base.etaSeconds - elapsed));
-        setRemainingStops(base.remainingStops);
         setEtaSeconds(eta);
-        emit({ type: "progress", remainingStops: base.remainingStops, etaSeconds: eta, atStation });
         return;
       }
-
-      const nextIdx = Math.min(idx + 1, active.stations.length - 1);
-      progressRef.current = nextIdx;
+      const ceiling = Math.min(active.stations.length - 2, Math.max(0, confirmedRef.current) + MAX_TIME_LEAD);
+      if (idx >= ceiling) return;
+      progressRef.current = idx + 1;
       lastHopAtRef.current = Date.now();
-      const name = bareStationName(active.stations[nextIdx] ?? "");
-      publishProgress(name);
-
-      if (nextIdx === active.stations.length - 2 && !firedPreRef.current) {
-        firedPreRef.current = true;
-        emit({ type: "preArrival", leg: active, currentStation: name });
-      }
-      if (nextIdx >= active.stations.length - 1 && !firedArriveRef.current) {
-        firedArriveRef.current = true;
-        emit({ type: "arrival", leg: active });
-      }
+      const name = bareStationName(active.stations[idx + 1] ?? "");
+      publishProgress(name, "time");
     }, 1000);
     return () => window.clearInterval(id);
-  }, [leg, alarm.stage, tracker.accuracy, atStation]);
+  }, [leg, alarm.stage, atStation]);
+
+  // Catch-up after the page was hidden: re-check the feed and the last known position right away.
+  useEffect(() => {
+    function onVisible() {
+      if (document.visibilityState !== "visible") return;
+      const active = legRef.current;
+      const lock = lockRef.current;
+      const current = feedRef.current;
+      if (!active || !lock || current.status !== "ok") return;
+      const index = lockedTrainIndex(current.trains, lock, active.stations);
+      if (index !== null) applyIndex(index, bareStationName(active.stations[index]), active, "train");
+    }
+    document.addEventListener("visibilitychange", onVisible);
+    return () => document.removeEventListener("visibilitychange", onVisible);
+  }, []);
 
   return {
     remainingStops,

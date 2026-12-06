@@ -62,6 +62,11 @@ export type NativeAlarmConfig = {
    * Seeing one starts a countdown that fires the approach alert even if GPS loses the train.
    */
   route: { lat: number; lng: number; seconds: number }[];
+  /**
+   * Stops before the destination on the current leg, nearest first, each with the seconds of riding
+   * from there to the destination. Lets the service schedule the arrival alert after the one-stop alert.
+   */
+  legStops?: { lat: number; lng: number; toArrivalSeconds: number }[];
   texts: {
     trackingTitle: string;
     trackingBody: string;

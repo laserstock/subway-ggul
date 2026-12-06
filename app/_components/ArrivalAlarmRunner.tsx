@@ -23,7 +23,7 @@ import {
   startNativeArrivalAlarm,
   type NativeAlarmConfig,
 } from "../_lib/native";
-import { restoreStation, t, type Localized } from "../_lib/stations";
+import { ALL_STATIONS, restoreStation, t, type Localized } from "../_lib/stations";
 import { lineNeighbors, loadLineStations, stationLines } from "../_lib/subwayLine";
 import { useSubwayAlarmEngine, type AlarmEngineEvent } from "../_lib/useSubwayAlarmEngine";
 
@@ -148,6 +148,21 @@ function useWakeLock(enabled: boolean) {
   }, [enabled]);
 }
 
+/** Stops before the leg's destination, nearest first, with riding seconds from each to the destination. */
+function currentLegStops(alarm: ArrivalAlarm): NonNullable<NativeAlarmConfig["legStops"]> {
+  const leg = alarm.legs[alarm.legIndex];
+  if (!leg || leg.stations.length < 2) return [];
+  const last = leg.stations.length - 1;
+  const stops: NonNullable<NativeAlarmConfig["legStops"]> = [];
+  for (let index = last - 1; index >= 0; index -= 1) {
+    const option = ALL_STATIONS.find((row) => bareStationName(row.name.ko) === bareStationName(leg.stations[index]));
+    if (!option) continue;
+    const toArrivalSeconds = leg.hopSeconds.slice(index, last).reduce((sum, hop) => sum + hop, 0);
+    stops.push({ ...option.center, toArrivalSeconds });
+  }
+  return stops;
+}
+
 type Banner = {
   tone: "pre" | "arrive" | "missed";
   title: string;
@@ -209,6 +224,7 @@ function ActiveAlarm({ alarm }: { alarm: ArrivalAlarm }) {
         ? neighbors
         : [{ ...station.center, title: generic.title, body: generic.body }],
       route,
+      legStops: currentLegStops(alarmRef.current),
       texts: {
         trackingTitle,
         trackingBody,
@@ -230,7 +246,7 @@ function ActiveAlarm({ alarm }: { alarm: ArrivalAlarm }) {
     return () => {
       alive = false;
     };
-  }, [nativeAlarm, neighbors, route, arrived, armedAt, station, locale, trackingTitle, trackingBody, alarm.stage]);
+  }, [nativeAlarm, neighbors, route, arrived, armedAt, station, locale, trackingTitle, trackingBody, alarm.stage, alarm.legIndex]);
 
   useEffect(() => {
     if (!nativeAlarm) return;
@@ -349,6 +365,8 @@ function ActiveAlarm({ alarm }: { alarm: ArrivalAlarm }) {
     else if (event.type === "boardNextLeg") {
       setBanner(null);
       advanceAlarmLeg();
+    } else if (event.type === "trainLocked") {
+      updateArrivalAlarm({ trainLock: { trainNo: event.lock.trainNo, updn: event.lock.updn, terminal: event.lock.terminal } });
     }
   });
 

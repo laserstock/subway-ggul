@@ -28,6 +28,7 @@ const LINES: Record<string, string> = {
 
 type RawArrival = {
   subwayId: string;
+  btrainNo: string;
   updnLine: string;
   trainLineNm: string;
   bstatnNm: string;
@@ -62,6 +63,7 @@ function toTrain(raw: RawArrival, station: string): Train | null {
   const code = Number(raw.arvlCd);
   return {
     line,
+    trainNo: String(raw.btrainNo ?? ""),
     direction: raw.updnLine,
     heading,
     terminal: bare(raw.bstatnNm),

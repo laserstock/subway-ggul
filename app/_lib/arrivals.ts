@@ -7,6 +7,8 @@ import { sameLine } from "./subwayLine";
 
 export type Train = {
   line: string;
+  /** Seoul's train number; matches `trainNo` in the realtime position feed. */
+  trainNo?: string;
   /** 상행/하행, or 내선/외선 on Line 2. */
   direction: string;
   /** Next stop in this direction, e.g. "신촌". */
