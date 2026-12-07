@@ -2,13 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { ArrivalAlarm } from "./arrivalAlarm";
+import { arrivalRadiusMeters, backupDelayMs, PREVIOUS_STOP_METERS } from "./arrivalRadius";
 import { bareStationName } from "./arrivalTips";
+import { stationByKoName } from "./meetMidpoint";
 import { currentAlarmLeg, remainingRouteProgress, type AlarmLeg } from "./multiLegAlarm";
 import { distanceMeters, restoreStation } from "./stations";
 import { lockedTrainIndex, pickTrain, useTrainPositions, type TrainLock } from "./trainTracking";
 import { useStationTracker } from "./useStationTracker";
-
-const ARRIVED_METERS = 250;
 /** A locked train that stops being reported for this long is released so GPS/time can take over. */
 const LOCK_LOST_MS = 90_000;
 /** Time-based progress may run at most this many stops ahead of the last confirmed position. */
@@ -54,6 +54,7 @@ export function useSubwayAlarmEngine({ alarm, background, onEvent }: Options) {
   const [remainingStops, setRemainingStops] = useState(() => remainingRouteProgress(alarm.legs, alarm.legIndex, seedAt).remainingStops);
   const [etaSeconds, setEtaSeconds] = useState(() => remainingRouteProgress(alarm.legs, alarm.legIndex, seedAt).etaSeconds);
   const [atStation, setAtStation] = useState<string | null>(seedAt);
+  const [backupRunning, setBackupRunning] = useState(false);
 
   /** Last confirmed stop index on the leg (-1 = unknown). Train and GPS both write it. */
   const confirmedRef = useRef(-1);
@@ -62,6 +63,11 @@ export function useSubwayAlarmEngine({ alarm, background, onEvent }: Options) {
   const lastHopAtRef = useRef(0);
   const preAlertFiredRef = useRef(false);
   const finalAlertFiredRef = useRef(false);
+  /** Arrival already sent. Blocks a second alert from the radius check or the backup timer. */
+  const hasNotifiedRef = useRef(false);
+  const previousSeenRef = useRef(false);
+  const backupTimerRef = useRef<number | null>(null);
+  const backupEndsAtRef = useRef(0);
   const firedMissedRef = useRef(false);
   const lockRef = useRef<TrainLock | null>(null);
   const lockSeenAtRef = useRef(0);
@@ -107,6 +113,12 @@ export function useSubwayAlarmEngine({ alarm, background, onEvent }: Options) {
     lastHopAtRef.current = 0;
     preAlertFiredRef.current = false;
     finalAlertFiredRef.current = false;
+    hasNotifiedRef.current = false;
+    previousSeenRef.current = false;
+    if (backupTimerRef.current !== null) window.clearTimeout(backupTimerRef.current);
+    backupTimerRef.current = null;
+    backupEndsAtRef.current = 0;
+    setBackupRunning(false);
     firedMissedRef.current = false;
     lockRef.current = null;
     towardRef.current = null;
@@ -143,10 +155,7 @@ export function useSubwayAlarmEngine({ alarm, background, onEvent }: Options) {
       finalAlertFired: finalAlertFiredRef.current,
     });
     if (remaining <= 0) {
-      if (!finalAlertFiredRef.current) {
-        finalAlertFiredRef.current = true;
-        emit({ type: "arrival", leg: active });
-      }
+      notifyArrival(active, "stop");
       return;
     }
     if (remaining === 1 && !preAlertFiredRef.current) {
@@ -246,11 +255,29 @@ export function useSubwayAlarmEngine({ alarm, background, onEvent }: Options) {
     emit({ type: "trainLocked", lock: picked });
   }, [feed, atStation]);
 
+  function clearBackupTimer() {
+    if (backupTimerRef.current !== null) window.clearTimeout(backupTimerRef.current);
+    backupTimerRef.current = null;
+    backupEndsAtRef.current = 0;
+    setBackupRunning(false);
+  }
+
+  /** One arrival alert only. The backup timer is cleared so it cannot fire afterwards. */
+  function notifyArrival(active: AlarmLeg, reason: string) {
+    if (hasNotifiedRef.current) return;
+    hasNotifiedRef.current = true;
+    finalAlertFiredRef.current = true;
+    clearBackupTimer();
+    alarmLog("arrival notified", { reason });
+    emit({ type: "arrival", leg: active });
+  }
+
   function handleStation(bare: string, active: AlarmLeg, distanceToTarget: number) {
     // While a train is locked, the feed is authoritative; GPS only confirms arrival at the destination.
     if (lockRef.current && Date.now() - lockSeenAtRef.current < LOCK_LOST_MS) {
       const last = active.stations.length - 1;
-      if ((distanceToTarget <= ARRIVED_METERS || bare === bareStationName(active.station.name.ko)) && confirmedRef.current >= last - 1) {
+      const radius = arrivalRadiusMeters(trackerAccuracyRef.current);
+      if ((distanceToTarget <= radius || bare === bareStationName(active.station.name.ko)) && confirmedRef.current >= last - 1) {
         applyIndex(last, bare, active, "gps");
       }
       return;
@@ -264,6 +291,7 @@ export function useSubwayAlarmEngine({ alarm, background, onEvent }: Options) {
     applyIndex(index, bare, active, "gps");
   }
 
+  const trackerAccuracyRef = useRef<number | null>(null);
   const tracker = useStationTracker({
     autoStart: alarm.stage !== "arrived",
     background,
@@ -273,6 +301,90 @@ export function useSubwayAlarmEngine({ alarm, background, onEvent }: Options) {
       handleStation(bareStationName(here.name.ko), active, distanceMeters(position, target.center));
     },
   });
+  trackerAccuracyRef.current = tracker.accuracy;
+
+  // Dynamic radius and previous-stop backup. Runs on every fix, including vague tunnel/cell fixes
+  // whose nearest-station name may land a block away from the real stop.
+  useEffect(() => {
+    const active = legRef.current;
+    const here = tracker.position;
+    if (!active || !here || hasNotifiedRef.current) return;
+    if (alarm.stage === "arrived" || alarm.stage === "transferring" || alarm.stage === "missed_transfer") return;
+
+    const accuracy = tracker.accuracy;
+    const radius = arrivalRadiusMeters(accuracy);
+    const targetCenter = restoreStation(active.station).center;
+    const toTarget = distanceMeters(here, targetCenter);
+    const previousName = active.stations.length >= 2 ? active.stations[active.stations.length - 2] : null;
+    const previous = previousName ? stationByKoName(previousName) : null;
+    const toPrevious = previous ? distanceMeters(here, previous.center) : Number.POSITIVE_INFINITY;
+    if (toPrevious <= PREVIOUS_STOP_METERS) previousSeenRef.current = true;
+    const backupLeftSeconds = backupEndsAtRef.current
+      ? Math.max(0, Math.round((backupEndsAtRef.current - Date.now()) / 1000))
+      : null;
+    alarmLog("arrival fix", {
+      accuracy,
+      radius,
+      toTarget: Math.round(toTarget),
+      previousSeen: previousSeenRef.current,
+      backupLeftSeconds,
+    });
+
+    const lockFresh = Boolean(lockRef.current) && Date.now() - lockSeenAtRef.current < LOCK_LOST_MS;
+    const trainAllowsArrival = !lockFresh || confirmedRef.current >= active.stations.length - 2;
+    // A vague fix can sit inside the widened radius while the rider is still at the previous stop.
+    const closerToTarget = !previous || toTarget <= toPrevious;
+    if (toTarget <= radius && closerToTarget && trainAllowsArrival) {
+      notifyArrival(active, "radius");
+      return;
+    }
+
+    if (!previousSeenRef.current || !previous || backupTimerRef.current !== null) return;
+    const span = distanceMeters(previous.center, targetCenter);
+    const delay = backupDelayMs(span);
+    backupEndsAtRef.current = Date.now() + delay;
+    alarmLog("previous stop backup started", {
+      previous: previousName,
+      span: Math.round(span),
+      delaySeconds: delay / 1000,
+      accuracy,
+      radius,
+    });
+    if (!preAlertFiredRef.current && previousName) {
+      applyIndex(active.stations.length - 2, bareStationName(previousName), active, "gps");
+    }
+    backupTimerRef.current = window.setTimeout(() => {
+      backupTimerRef.current = null;
+      const current = legRef.current;
+      alarmLog("backup timer elapsed", { previousSeen: previousSeenRef.current });
+      if (current) notifyArrival(current, "backup");
+    }, delay);
+    setBackupRunning(true);
+  }, [tracker.position, tracker.accuracy, alarm.stage, leg]);
+
+  useEffect(() => {
+    if (alarm.stage !== "arrived") return;
+    hasNotifiedRef.current = true;
+    clearBackupTimer();
+    tracker.stop();
+  }, [alarm.stage]);
+
+  useEffect(() => () => clearBackupTimer(), []);
+
+  // While the backup timer runs, log the seconds left so test mode can see the countdown.
+  useEffect(() => {
+    if (!backupEndsAtRef.current || hasNotifiedRef.current) return;
+    const id = window.setInterval(() => {
+      if (!backupEndsAtRef.current || hasNotifiedRef.current) return;
+      alarmLog("backup timer", {
+        accuracy: trackerAccuracyRef.current,
+        radius: arrivalRadiusMeters(trackerAccuracyRef.current),
+        previousSeen: previousSeenRef.current,
+        backupLeftSeconds: Math.max(0, Math.round((backupEndsAtRef.current - Date.now()) / 1000)),
+      });
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [backupRunning, alarm.stage]);
 
   // Time-based nudge: keeps the ETA moving, but can't run ahead of the confirmed position by more than one stop,
   // and never fires the one-stop or arrival alert by itself.

@@ -20,6 +20,7 @@ import android.os.PowerManager;
 import android.os.SystemClock;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
+import android.util.Log;
 
 import androidx.core.app.NotificationCompat;
 import androidx.core.content.ContextCompat;
@@ -58,6 +59,11 @@ public class ArrivalAlarmService extends Service {
     /** Cell-tower fixes vaguer than this can't tell neighbouring stations apart. */
     private static final float IGNORE_ACCURACY_METERS = 2000;
     private static final double ARRIVED_METERS = 300;
+    private static final double PREVIOUS_STOP_METERS = 400;
+    private static final double SHORT_HOP_METERS = 1300;
+    private static final long SHORT_BACKUP_MS = 100_000L;
+    private static final long LONG_BACKUP_MS = 130_000L;
+    private static final String TAG = "arrival-alarm";
     /** Used only when the stop before the destination isn't known. */
     private static final double APPROACH_METERS = 1200;
     private static final long[] VIBRATION = {0, 400, 200, 400, 200, 800};
@@ -259,12 +265,38 @@ public class ArrivalAlarmService extends Service {
         }
     }
 
+    /** Good fixes use 300m. Vague cell fixes widen to 450–650m so a 400m jump still counts. */
+    private static double arrivalRadius(Location location) {
+        float accuracy = location.hasAccuracy() ? location.getAccuracy() : 0f;
+        if (accuracy <= 100f) return ARRIVED_METERS;
+        return Math.max(450d, Math.min(accuracy * 1.2d, 650d));
+    }
+
     private void onLocation(Location location) {
         if (location.hasAccuracy() && location.getAccuracy() > IGNORE_ACCURACY_METERS) return;
         double lat = location.getLatitude();
         double lng = location.getLongitude();
         double toTarget = distance(lat, lng, targetLat, targetLng);
-        if (toTarget <= ARRIVED_METERS) {
+        float accuracy = location.hasAccuracy() ? location.getAccuracy() : 0f;
+        double radius = arrivalRadius(location);
+        boolean previousSeen = false;
+        double toPrevious = Double.POSITIVE_INFINITY;
+        if (!legStops.isEmpty()) {
+            LegStop previous = legStops.get(0);
+            toPrevious = distance(lat, lng, previous.lat, previous.lng);
+            previousSeen = toPrevious <= PREVIOUS_STOP_METERS || preAlertFired;
+        }
+        long backupLeft = 0;
+        if (preAlertFired && !finalAlertFired) {
+            long deadline = getSharedPreferences(PREFS, Context.MODE_PRIVATE).getLong("arrivalDeadline", 0);
+            backupLeft = deadline > 0 ? Math.max(0, (deadline - System.currentTimeMillis()) / 1000L) : 0;
+        }
+        Log.d(TAG, "accuracy=" + accuracy + " radius=" + Math.round(radius)
+            + " toTarget=" + Math.round(toTarget) + " previousSeen=" + previousSeen
+            + " backupLeftSeconds=" + backupLeft);
+        // Closer to the previous stop than the destination: the widened radius must not count as arrival.
+        boolean closerToTarget = legStops.isEmpty() || toTarget <= toPrevious;
+        if (!finalAlertFired && toTarget <= radius && closerToTarget) {
             fireArrival();
             return;
         }
@@ -274,7 +306,7 @@ public class ArrivalAlarmService extends Service {
         // A fix at an earlier stop must never trigger it, however close the crow-flies distance looks.
         if (!legStops.isEmpty()) {
             LegStop previous = legStops.get(0);
-            if (distance(lat, lng, previous.lat, previous.lng) <= ROUTE_MATCH_METERS) {
+            if (distance(lat, lng, previous.lat, previous.lng) <= PREVIOUS_STOP_METERS) {
                 markApproaching(approachTitle, approachBody);
                 return;
             }
@@ -308,6 +340,7 @@ public class ArrivalAlarmService extends Service {
         finalAlertFired = true;
         stage = "arrived";
         handler.removeCallbacks(arrivalDue);
+        getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().remove("arrivalDeadline").apply();
         alert(arrivalTitle, arrivalBody);
         finish();
     }
@@ -395,10 +428,13 @@ public class ArrivalAlarmService extends Service {
         stopCountdown();
         saveState(true);
         alert(title, body);
-        // Schedule the arrival alert from the riding time of the last hop, so it still fires on time
-        // when the screen is off and GPS loses the train inside the tunnel.
+        // Backup arrival timer: 100s on a short hop, 130s when the previous stop is more than 1.3km away.
+        // A GPS arrival before this deadline calls fireArrival, which removes this callback.
         if (!legStops.isEmpty()) {
-            long delay = legStops.get(0).toArrivalSeconds * 1000L;
+            LegStop previous = legStops.get(0);
+            double span = distance(previous.lat, previous.lng, targetLat, targetLng);
+            long delay = span <= SHORT_HOP_METERS ? SHORT_BACKUP_MS : LONG_BACKUP_MS;
+            Log.d(TAG, "backup timer started span=" + Math.round(span) + " delaySeconds=" + (delay / 1000));
             handler.removeCallbacks(arrivalDue);
             handler.postDelayed(arrivalDue, delay);
             getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -497,6 +533,7 @@ public class ArrivalAlarmService extends Service {
     private void finish() {
         handler.removeCallbacks(expire);
         handler.removeCallbacks(arrivalDue);
+        getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().remove("arrivalDeadline").apply();
         stopCountdown();
         if (client != null && callback != null) client.removeLocationUpdates(callback);
         callback = null;
