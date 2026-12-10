@@ -260,10 +260,10 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     },
     body: [
       {
-        ko: "웹사이트(www.k-sub.com)에는 Google AdSense 광고가 표시돼요. Google을 비롯한 제3자 광고 사업자는 쿠키를 사용해 이용자가 이 사이트와 다른 웹사이트를 방문한 기록을 바탕으로 광고를 게재해요.",
-        en: "The website (www.k-sub.com) shows ads from Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website and other websites.",
-        zh: "网站（www.k-sub.com）会展示 Google AdSense 广告。包括 Google 在内的第三方广告商会使用 Cookie，根据您访问本网站及其他网站的记录投放广告。",
-        ja: "ウェブサイト（www.k-sub.com）には Google AdSense の広告が表示されます。Google を含む第三者配信事業者は Cookie を使用して、このサイトや他のウェブサイトへの過去のアクセス情報に基づいて広告を配信します。",
+        ko: "웹사이트(www.k-sub.com)에는 Google AdSense 광고가 표시돼요. Google을 비롯한 제3자 광고 사업자는 쿠키(Google의 DART 쿠키 포함)를 사용해 이용자가 이 사이트와 다른 웹사이트를 방문한 기록을 바탕으로 광고를 게재해요. DART 쿠키는 관심사에 맞춘 광고를 보여 주기 위해 사용될 수 있어요.",
+        en: "The website (www.k-sub.com) shows ads from Google AdSense. Third-party vendors, including Google, use cookies — including Google’s DART cookie — to serve ads based on your prior visits to this website and other websites. The DART cookie may be used to show ads based on your interests.",
+        zh: "网站（www.k-sub.com）会展示 Google AdSense 广告。包括 Google 在内的第三方广告商会使用 Cookie（含 Google 的 DART Cookie），根据您访问本网站及其他网站的记录投放广告。DART Cookie 可用于展示符合兴趣的广告。",
+        ja: "ウェブサイト（www.k-sub.com）には Google AdSense の広告が表示されます。Google を含む第三者配信事業者は Cookie（Google の DART Cookie を含む）を使用して、このサイトや他のウェブサイトへの過去のアクセス情報に基づいて広告を配信します。DART Cookie は興味関心関心に合わせた広告表示に使われることがあります。",
       },
       {
         ko: "또한 웹사이트 이용 현황을 파악하기 위해 Google Analytics 4(GA4)를 사용할 수 있어요. GA4는 쿠키 또는 유사 기술을 통해 페이지 조회, 기기·브라우저 정보, 대략적인 지역 등 비식별 통계를 수집하며, 광고 식별자와 결합될 수 있어요. Google의 데이터 이용 방식은 policies.google.com/privacy 에서 확인할 수 있어요.",

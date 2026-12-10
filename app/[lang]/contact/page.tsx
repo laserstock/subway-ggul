@@ -5,6 +5,7 @@ import { BRAND, gt } from "../../_lib/guideCopy";
 import { contentLocale, isGuideLocale } from "../../_lib/guideLocale";
 import { CONTACT_EMAIL, CONTACT_SECTIONS, CONTACT_TITLE } from "../../_lib/legal";
 import { guideAlternates, OG_LOCALES } from "../../_lib/site";
+import ContactForm from "../_guide/ContactForm";
 import LegalGuidePage from "../_guide/LegalGuidePage";
 
 const DESCRIPTION = {
@@ -71,6 +72,7 @@ export default async function ContactGuidePage({ params }: PageProps<"/[lang]/co
           <p className="mt-2 select-all text-[14px] font-bold text-honey-strong lg:text-[15px]">{CONTACT_EMAIL}</p>
         </div>
       ) : null}
+      <ContactForm locale={lang} />
     </LegalGuidePage>
   );
 }

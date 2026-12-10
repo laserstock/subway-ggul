@@ -42,6 +42,17 @@ const nextConfig: NextConfig = {
         destination: "/ko/stations/:slug",
         permanent: true,
       },
+      // Singular /guide aliases for the AdSense travel-guide board (canonical is /guides).
+      {
+        source: "/:lang(en|ko|ja|zh|zh-tw)/guide",
+        destination: "/:lang/guides",
+        permanent: true,
+      },
+      {
+        source: "/:lang(en|ko|ja|zh|zh-tw)/guide/:slug",
+        destination: "/:lang/guides/:slug",
+        permanent: true,
+      },
     ];
   },
   async headers() {

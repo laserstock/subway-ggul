@@ -42,8 +42,8 @@ function guideEntries(
 }
 
 /**
- * Lean sitemap (~450 URLs): app root, localized homes, the guide index, the guide articles (ko/en),
- * and the 100 strongest station pages in four languages.
+ * Lean sitemap (~450+ URLs): app root, localized homes, the guide index, multilingual guide articles,
+ * trust pages, and the 100 strongest station pages in four languages.
  *
  * Left out on purpose: the other ~550 station pages (still public, linked from line pages, the station
  * directory and neighbour/transfer links), legacy `/station/…`, `/api/…`, and the app screens `/urgent`,
@@ -61,6 +61,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     ...guideEntries("", 0.95),
     ...guideEntries("/guides", 0.95),
+    ...guideEntries("/about", 0.7),
+    ...guideEntries("/privacy", 0.7),
+    ...guideEntries("/terms", 0.7),
+    ...guideEntries("/contact", 0.7),
+    ...guideEntries("/editorial-policy", 0.65),
     ...GUIDE_ARTICLES.flatMap((article) => guideEntries(`/guides/${article.slug}`, 0.9, SITEMAP_ARTICLE_LOCALES)),
     ...sitemapCoreStations().flatMap((station) =>
       guideEntries(`/stations/${station.slug}`, stationSitemapPriority(station.slug)),

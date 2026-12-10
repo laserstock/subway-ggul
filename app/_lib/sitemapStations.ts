@@ -9,8 +9,8 @@ import { STATION_LOCAL_GUIDES } from "./stationLocalGuides";
 export const SITEMAP_LOCALES = ["ko", "en", "ja", "zh"] as const;
 export type SitemapLocale = (typeof SITEMAP_LOCALES)[number];
 
-/** Guide articles are listed in these locales only; the other languages are reached through hreflang. */
-export const SITEMAP_ARTICLE_LOCALES = ["ko", "en"] as const;
+/** Guide articles are listed in every sitemap locale so AdSense crawlers see dense multilingual URLs. */
+export const SITEMAP_ARTICLE_LOCALES: readonly SitemapLocale[] = SITEMAP_LOCALES;
 
 /**
  * Only the strongest hubs enter the sitemap. Every other station page stays live and is reached through

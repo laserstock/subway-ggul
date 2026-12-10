@@ -1,7 +1,7 @@
 import type { Localized } from "./i18n";
 
 /** Bump when the About or Editorial Policy copy changes; shown on both pages and used for the sitemap's lastmod. */
-export const TRUST_UPDATED = "2026-11-14";
+export const TRUST_UPDATED = "2026-12-10";
 
 export type TrustSection = { heading: Localized; paragraphs: Localized[] };
 
@@ -51,10 +51,16 @@ export const ABOUT_STORY: TrustSection = {
       ja: "ソウルの地下鉄は速くて安く、旅行者が行きたい場所のほとんどにつながっています。難しいのは電車を降りてからです。十数か所ある出口のどれがホテルに近いのか、トイレは改札の内側か外側か、スーツケースはどこに預けられるのか、乗り換えの階段に近いのは何号車か。こうした情報は存在するものの、運営機関の韓国語サイトや公開データのファイル、駅に入って初めて見える案内板に散らばっています。",
     },
     {
-      ko: "K-SUB는 이 정보를 역마다 한 페이지로 모아 한국어, 영어, 일본어, 중국어(간체·번체)로 보여 줘요. 승강장에서 헤매기 전에 미리 동선을 정할 수 있도록요.",
-      en: "K-SUB brings it together on one page per station, in English, Korean, Japanese and Chinese (Simplified and Traditional), so you can plan the walk before you arrive instead of working it out on the platform.",
-      zh: "K-SUB 把这些信息按车站整理成一页，用中文（简体、繁体）、英语、韩语和日语呈现，让您在到达之前就规划好路线，而不必在站台上摸索。",
-      ja: "K-SUBはそれを駅ごとに1ページにまとめ、日本語、英語、韓国語、中国語（簡体字・繁体字）で表示します。ホームで迷う前に、到着前から動線を決められるようにするためです。",
+      ko: "K-SUB는 이 정보를 역마다 한 페이지로 모아 한국어, 영어, 일본어, 중국어(간체·번체)로 보여 줘요. 승강장에서 헤매기 전에 미리 동선을 정할 수 있도록요. 특히 개찰구 안·밖 화장실, 엘리베이터 출구, 환승 칸처럼 현장에서 바로 필요한 정보를 방한 여행자와 일상 이용객 모두가 같은 화면에서 확인하게 만드는 것이 목표예요.",
+      en: "K-SUB brings it together on one page per station, in English, Korean, Japanese and Chinese (Simplified and Traditional), so you can plan the walk before you arrive instead of working it out on the platform. The goal is the same for Seoul residents and visitors: restrooms inside or outside the gates, elevator exits and transfer cars in one place.",
+      zh: "K-SUB 把这些信息按车站整理成一页，用中文（简体、繁体）、英语、韩语和日语呈现，让您在到达之前就规划好路线，而不必在站台上摸索。目标是让本地乘客与访韩旅客都能在同一页面确认检票口内外洗手间、电梯出口与换乘车厢。",
+      ja: "K-SUBはそれを駅ごとに1ページにまとめ、日本語、英語、韓国語、中国語（簡体字・繁体字）で表示します。ホームで迷う前に、到着前から動線を決められるようにするためです。改札内外のトイレ、エレベーター出口、乗換車両など、その場で必要な情報を旅行者も日常利用者も同じ画面で確認できるようにすることが目的です。",
+    },
+    {
+      ko: "역 시설·노선 데이터는 서울교통공사, 국가철도공단(코레일), 서울시 열린데이터광장 등 공공·운영기관 공개 자료를 기준으로 정리하고, 이용자 제보와 현장 확인으로 교차 검증해요. 공사·운영 변경으로 실제와 다를 수 있으니 출발 직전 공식 안내도 함께 확인해 주세요.",
+      en: "Station and line facts are compiled from public operator sources such as Seoul Metro, Korea Railroad (KORAIL) and Seoul Open Data Plaza, then cross-checked with user reports and on-site notes. Construction and schedule changes can still happen—confirm official notices before you ride.",
+      zh: "车站与线路信息以首尔交通公社、国家铁道公团（KORAIL）、首尔市开放数据广场等公共与运营机构公开资料为基础整理，并结合用户反馈与现场核对交叉验证。施工或运营调整可能导致现场不同，出发前请同时查看官方通知。",
+      ja: "駅施設・路線データはソウル交通公社、国家鉄道公団（KORAIL）、ソウル市オープンデータ広場などの公共・運営機関の公開資料を基に整理し、利用者からの報告と現地確認で突き合わせています。工事や運行変更で現場と違う場合があるため、出発直前には公式案内も併せて確認してください。",
     },
   ],
 };

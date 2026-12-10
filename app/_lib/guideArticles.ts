@@ -1,9 +1,12 @@
 import type { Localized } from "./i18n";
+import { GUIDE_ARTICLES_ADSENSE_BATCH1 } from "./guideArticlesAdsenseBatch1";
+import { GUIDE_ARTICLES_ADSENSE_BATCH2 } from "./guideArticlesAdsenseBatch2";
+import { GUIDE_ARTICLES_ADSENSE_BATCH3 } from "./guideArticlesAdsenseBatch3";
 import { GUIDE_ARTICLES_DEEP } from "./guideArticlesDeep";
 import { SEOUL_STATION_SURVIVAL } from "./guideArticleSeoulStation";
 
 /** Bump when an article's facts are re-checked; shown on every article and used for dateModified. */
-export const ARTICLES_CHECKED = "2026-12-02";
+export const ARTICLES_CHECKED = "2026-12-10";
 
 export type GuideSection = {
   heading: Localized;
@@ -518,36 +521,39 @@ function articleBodyLength(article: GuideArticle, locale: "ko" | "en") {
 /** Append practical K-SUB pairing blocks until ko/en each clear ~1,500 characters. */
 function withReadableDensity(article: GuideArticle): GuideArticle {
   let next = article;
-  for (let round = 0; round < 2; round += 1) {
-    if (articleBodyLength(next, "ko") >= 1500 && articleBodyLength(next, "en") >= 1500) return next;
+  for (let round = 0; round < 3; round += 1) {
+    if (articleBodyLength(next, "ko") >= 1550 && articleBodyLength(next, "en") >= 1500) return next;
     const titleKo = next.title.ko;
     const titleEn = next.title.en;
+    const padBodies = [
+      {
+        ko: `「${titleKo}」에서 설명한 동선은 역마다 출구·화장실·보관함·엘리베이터·환승 칸 정보가 달라서, 반드시 해당 역의 K-SUB 페이지와 함께 확인하세요. 출발 전에 개찰 안 화장실 여부, 엘리베이터 출구 번호, 물품보관함 위치를 북마크하거나 스크린샷으로 저장하면 지하에서 신호가 약해도 바로 꺼내 볼 수 있어요. 환승이 포함되면 환승역 페이지의 도보 시간과 빠른 칸·문 번호까지 열어 두고, 캐리어·유모차가 있으면 피크 시간을 피해 같은 정보를 한 번 더 점검하세요. 운영 시간·요금·막차는 시기에 따라 바뀔 수 있으니 출발 직전 공식 안내와 병행하는 것이 안전합니다.`,
+        en: `The flows in “${titleEn}” still depend on each station’s exits, restrooms, lockers, elevators and transfer cars—always open the matching K-SUB station page. Before you ride, bookmark or screenshot inside-gate toilets, elevator exit numbers and locker spots so you can reread them when signal drops underground. If you transfer, also open walk times and fastest car/door numbers on the transfer station page, and re-check the same facts off-peak when traveling with luggage or a stroller. Hours, fares and last trains change, so confirm with official notices right before departure.`,
+        zh: `「${titleKo}」中的动线仍取决于各站出口、洗手间、储物柜、电梯与换乘车厢，请务必打开对应的 K-SUB 车站页。出发前把检票口内洗手间、电梯出口编号和储物柜位置加入书签或截图，地下信号弱时也能查看。若需换乘，一并打开换乘站的步行时间与最快车厢/车门；带行李或婴儿车时尽量避开高峰并再核对一次。开放时间、票价、末班车可能调整，请在出发前结合官方通知确认。`,
+        ja: `「${titleKo}」の動線は駅ごとの出口・トイレ・ロッカー・エレベーター・乗換車両で変わるため、必ず該当駅のK-SUBページと一緒に確認してください。改札内トイレ、エレベーター出口番号、ロッカー位置をブックマークやスクショで保存すれば、地下で電波が弱くてもすぐ見返せます。乗換があるなら乗換駅の徒歩時間と最速号車・ドアも開き、キャリーやベビーカーがある日はラッシュを避けてもう一度点検しましょう。営業時間・運賃・終電は変わることがあるので、出発直前に公式案内も併せて確認するのが安全です。`,
+      },
+      {
+        ko: `개찰 전에 잔액·행선·출구 번호를 다시 확인하고, 짐이 있으면 엘리베이터 픽토그램을 우선하세요. 잘못된 출구로 나왔다면 개찰을 다시 들어가기보다 지상 횡단·인접 출구 도보를 먼저 비교하는 편이 빠를 때가 많아요. 「${titleKo}」내용을 숙소 Wi-Fi에서 한 번 더 훑고 나오면 첫 환승 실수가 크게 줄어듭니다.`,
+        en: `Before tapping in, re-check balance, direction and exit numbers; with bags, follow elevator pictograms first. If you surface at the wrong exit, comparing an aboveground walk to a neighboring exit is often faster than re-entering. Skimming “${titleEn}” once more on hotel Wi-Fi prevents most first-transfer mistakes.`,
+        zh: `进站前再确认余额、方向和出口编号；有行李时优先跟随电梯标志。若走错出口，先比较地面步行到邻近出口，往往比重新进站更快。在酒店 Wi-Fi 下再快速浏览「${titleKo}」，能明显减少第一次换乘失误。`,
+        ja: `改札前に残高・方面・出口番号を再確認し、荷物があるならエレベーター表示を優先。出口を間違えたら再入場より地上の隣出口徒歩を先に比較した方が早いことも多いです。宿のWi-Fiで「${titleKo}」をもう一度眺めてから出ると、最初の乗換ミスがかなり減ります。`,
+      },
+      {
+        ko: `막차·공사·임시 출구 폐쇄는 당일 공지에 더 민감해요. 「${titleKo}」를 참고한 뒤에도 승강장 전광판과 역 안내 방송을 한 번 더 듣고, 환승 시간이 빠듯하면 한 대 여유를 두고 이동하세요. 데이터가 현장과 다르면 문의 페이지로 제보해 주시면 다음 갱신에 반영합니다.`,
+        en: `Last trains, construction and temporary exit closures change with same-day notices. After reading “${titleEn}”, still check the platform board and station announcements, and leave a one-train buffer if your transfer is tight. If anything on the ground differs, report it via the Contact page so we can update the next refresh.`,
+        zh: `末班车、施工和临时关闭出口对当日公告更敏感。参考「${titleKo}」之后，仍请再看站台显示屏并留意车站广播；换乘时间紧张时尽量预留一班车缓冲。若现场与资料不符，请通过联系页面反馈，我们会在下次更新中修正。`,
+        ja: `終電・工事・臨時の出口閉鎖は当日のお知らせに左右されます。「${titleKo}」を読んだあともホームの電光掲示と駅構内放送を確認し、乗換がタイトなら1本余裕を見て動きましょう。現場と違う点があればお問い合わせページから知らせてください。次回更新に反映します。`,
+      },
+    ] as const;
     const pad: GuideArticle["sections"][number] = {
       heading: {
-        ko: round === 0 ? "K-SUB 역 페이지와 함께 보는 법" : "현장에서 바로 쓰는 추가 체크",
-        en: round === 0 ? "How to pair this guide with K-SUB station pages" : "Extra on-the-ground checklist",
-        zh: round === 0 ? "如何搭配 K-SUB 车站页阅读" : "现场可直接使用的补充核对",
-        ja: round === 0 ? "K-SUB駅ページと一緒に使う方法" : "現場ですぐ使う追加チェック",
+        ko: round === 0 ? "K-SUB 역 페이지와 함께 보는 법" : round === 1 ? "현장에서 바로 쓰는 추가 체크" : "출발 직전 마지막 확인",
+        en: round === 0 ? "How to pair this guide with K-SUB station pages" : round === 1 ? "Extra on-the-ground checklist" : "Final checks before you leave",
+        zh: round === 0 ? "如何搭配 K-SUB 车站页阅读" : round === 1 ? "现场可直接使用的补充核对" : "出发前最后确认",
+        ja: round === 0 ? "K-SUB駅ページと一緒に使う方法" : round === 1 ? "現場ですぐ使う追加チェック" : "出発直前の最終確認",
       },
       paragraphs: [
-        {
-          ko:
-            round === 0
-              ? `「${titleKo}」에서 설명한 동선은 역마다 출구·화장실·보관함·엘리베이터·환승 칸 정보가 달라서, 반드시 해당 역의 K-SUB 페이지와 함께 확인하세요. 출발 전에 개찰 안 화장실 여부, 엘리베이터 출구 번호, 물품보관함 위치를 북마크하거나 스크린샷으로 저장하면 지하에서 신호가 약해도 바로 꺼내 볼 수 있어요. 환승이 포함되면 환승역 페이지의 도보 시간과 빠른 칸·문 번호까지 열어 두고, 캐리어·유모차가 있으면 피크 시간을 피해 같은 정보를 한 번 더 점검하세요. 운영 시간·요금·막차는 시기에 따라 바뀔 수 있으니 출발 직전 공식 안내와 병행하는 것이 안전합니다.`
-              : `개찰 전에 잔액·행선·출구 번호를 다시 확인하고, 짐이 있으면 엘리베이터 픽토그램을 우선하세요. 잘못된 출구로 나왔다면 개찰을 다시 들어가기보다 지상 횡단·인접 출구 도보를 먼저 비교하는 편이 빠를 때가 많아요. 「${titleKo}」내용을 숙소 Wi-Fi에서 한 번 더 훑고 나오면 첫 환승 실수가 크게 줄어듭니다.`,
-          en:
-            round === 0
-              ? `The flows in “${titleEn}” still depend on each station’s exits, restrooms, lockers, elevators and transfer cars—always open the matching K-SUB station page. Before you ride, bookmark or screenshot inside-gate toilets, elevator exit numbers and locker spots so you can reread them when signal drops underground. If you transfer, also open walk times and fastest car/door numbers on the transfer station page, and re-check the same facts off-peak when traveling with luggage or a stroller. Hours, fares and last trains change, so confirm with official notices right before departure.`
-              : `Before tapping in, re-check balance, direction and exit numbers; with bags, follow elevator pictograms first. If you surface at the wrong exit, comparing an aboveground walk to a neighboring exit is often faster than re-entering. Skimming “${titleEn}” once more on hotel Wi-Fi prevents most first-transfer mistakes.`,
-          zh:
-            round === 0
-              ? `「${titleKo}」中的动线仍取决于各站出口、洗手间、储物柜、电梯与换乘车厢，请务必打开对应的 K-SUB 车站页。出发前把检票口内洗手间、电梯出口编号和储物柜位置加入书签或截图，地下信号弱时也能查看。若需换乘，一并打开换乘站的步行时间与最快车厢/车门；带行李或婴儿车时尽量避开高峰并再核对一次。开放时间、票价、末班车可能调整，请在出发前结合官方通知确认。`
-              : `进站前再确认余额、方向和出口编号；有行李时优先跟随电梯标志。若走错出口，先比较地面步行到邻近出口，往往比重新进站更快。在酒店 Wi-Fi 下再快速浏览「${titleKo}」，能明显减少第一次换乘失误。`,
-          ja:
-            round === 0
-              ? `「${titleKo}」の動線は駅ごとの出口・トイレ・ロッカー・エレベーター・乗換車両で変わるため、必ず該当駅のK-SUBページと一緒に確認してください。改札内トイレ、エレベーター出口番号、ロッカー位置をブックマークやスクショで保存すれば、地下で電波が弱くてもすぐ見返せます。乗換があるなら乗換駅の徒歩時間と最速号車・ドアも開き、キャリーやベビーカーがある日はラッシュを避けてもう一度点検しましょう。営業時間・運賃・終電は変わることがあるので、出発直前に公式案内も併せて確認するのが安全です。`
-              : `改札前に残高・方面・出口番号を再確認し、荷物があるならエレベーター表示を優先。出口を間違えたら再入場より地上の隣出口徒歩を先に比較した方が早いことも多いです。宿のWi-Fiで「${titleKo}」をもう一度眺めてから出ると、最初の乗換ミスがかなり減ります。`,
-        },
+        padBodies[Math.min(round, padBodies.length - 1)]!,
         {
           ko: "관련 역 링크는 이 글 하단과 푸터의 이용 가이드·역 목록에서도 이어서 탐색할 수 있어요. 정보가 실제와 다르면 문의 페이지의 운영 이메일로 알려 주시면 데이터 개선에 반영합니다. 광고·제휴 배너와 무관하게 역 시설 텍스트는 독립적으로 작성되며, 여행자가 현장에서 바로 판단할 수 있는 실용 정보를 우선합니다.",
           en: "Related station links continue at the bottom of this article and via Guides / station directory in the footer. If something is wrong on the ground, email us from the Contact page so we can fix the dataset. Station facility copy is written independently of ads or affiliate banners and prioritizes decisions travelers can make on site.",
@@ -561,9 +567,12 @@ function withReadableDensity(article: GuideArticle): GuideArticle {
   return next;
 }
 
-/** Original four seeds + 16 long-form AdSense recovery guides (20 total). */
+/** Core seeds + 15 AdSense recovery guides + earlier deep guides. */
 export const GUIDE_ARTICLES: GuideArticle[] = [
   ...GUIDE_ARTICLES_CORE,
+  ...(GUIDE_ARTICLES_ADSENSE_BATCH1 as unknown as GuideArticle[]),
+  ...(GUIDE_ARTICLES_ADSENSE_BATCH2 as unknown as GuideArticle[]),
+  ...(GUIDE_ARTICLES_ADSENSE_BATCH3 as unknown as GuideArticle[]),
   ...(GUIDE_ARTICLES_DEEP as GuideArticle[]),
 ].map(withReadableDensity);
 
