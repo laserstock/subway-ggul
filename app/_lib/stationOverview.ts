@@ -302,7 +302,7 @@ function english(f: Facts): Text {
       f.lockers
         ? `For bags, there ${f.lockers.banks === 1 ? "is 1 T-Locker bank" : `are ${f.lockers.banks} T-Locker banks`}${
             f.lockers.slots ? ` with about ${f.lockers.slots} lockers` : ""
-          }; ${f.lockers.banks > 1 ? "the biggest is" : "it is"} on ${f.lockers.spot}. Small lockers start at ${f.lockerPrice} for 4 hours on weekdays, and bags go in and come out between ${LOCKER_HOURS.open}:00 and ${LOCKER_HOURS.close}:00.` +
+          }; ${f.lockers.banks > 1 ? "the biggest is" : "it is"} on ${f.lockers.spot}. Small lockers start at ${f.lockerPrice} for 3 hours on weekdays, and bags go in and come out between ${LOCKER_HOURS.open}:00 and ${LOCKER_HOURS.close}:00.` +
           (deskText ? ` Also, ${deskText}` : "")
         : deskText
           ? `For bags, ${deskText}`
@@ -390,7 +390,7 @@ function korean(f: Facts): Text {
       f.lockers
         ? `짐은 물품보관함(T-Locker) ${f.lockers.banks}곳${f.lockers.slots ? `, 약 ${f.lockers.slots}칸` : ""}에 맡길 수 있어요. ${
             f.lockers.banks > 1 ? "가장 큰 보관함은" : "보관함은"
-          } ${f.lockers.spot}에 있어요. 소형은 평일 4시간 ${f.lockerPrice}부터이고, ${LOCKER_HOURS.open}시부터 ${LOCKER_HOURS.close}시까지만 넣고 찾을 수 있어요.` +
+          } ${f.lockers.spot}에 있어요. 소형은 평일 3시간 ${f.lockerPrice}부터이고, ${LOCKER_HOURS.open}시부터 ${LOCKER_HOURS.close}시까지만 넣고 찾을 수 있어요.` +
           (deskText ? ` ${deskText}` : "")
         : deskText
           ? `짐은 ${deskText}`
@@ -468,7 +468,7 @@ function japanese(f: Facts): Text {
       f.lockers
         ? `荷物はコインロッカー（T-Locker）${f.lockers.banks}か所${f.lockers.slots ? `・計約${f.lockers.slots}個` : ""}に預けられます。${
             f.lockers.banks > 1 ? "いちばん大きいのは" : "場所は"
-          }${f.lockers.spot}です。小型は平日4時間${f.lockerPrice}からで、出し入れできるのは${LOCKER_HOURS.open}時～${LOCKER_HOURS.close}時です。` +
+          }${f.lockers.spot}です。小型は平日3時間${f.lockerPrice}からで、出し入れできるのは${LOCKER_HOURS.open}時～${LOCKER_HOURS.close}時です。` +
           (deskText ?? "")
         : deskText
           ? `荷物は${deskText}`
@@ -543,7 +543,7 @@ function chinese(f: Facts): Text {
       f.lockers
         ? `行李可以存放在${f.lockers.banks}处投币储物柜（T-Locker${f.lockers.slots ? `，共约${f.lockers.slots}格` : ""}），${
             f.lockers.banks > 1 ? "规模最大的一处" : "位置"
-          }在${f.lockers.spot}。小号柜工作日4小时${f.lockerPrice}起，存取时间为${LOCKER_HOURS.open}:00～${LOCKER_HOURS.close}:00。` +
+          }在${f.lockers.spot}。小号柜工作日3小时${f.lockerPrice}起，存取时间为${LOCKER_HOURS.open}:00～${LOCKER_HOURS.close}:00。` +
           (deskText ? `另外，${deskText}` : "")
         : deskText
           ? deskText

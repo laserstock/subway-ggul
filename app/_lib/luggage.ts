@@ -29,61 +29,78 @@ export const LUGGAGE_LINKS = {
 export const LOCKER_HOURS = { open: 5, close: 24 } as const;
 export const LUGGAGE_HOURS = { open: 9, close: 22 } as const;
 export const LOCKER_MAX_DAYS = 5;
-const BASE_HOURS = 4;
+/**
+ * T-Locker and T-Luggage pricing since the 2026-12-01 change: a 3-hour base period, overtime billed per
+ * 10 minutes, and for T-Locker a 24-hour maximum. Verified on the operators' pages (tlocker.otpin.co,
+ * tluggage.co.kr/eng) on 2026-12-18.
+ */
+export const BASE_HOURS = 3;
+export const EXTRA_STEP_MINUTES = 10;
+const STEPS_PER_HOUR = 60 / EXTRA_STEP_MINUTES;
 
 export type LockerSize = "S" | "M" | "L";
 export type LuggageSize = "S" | "M" | "L" | "XL";
 /** Weekday / weekend-and-holiday price pair. */
 type Fee = readonly [weekday: number, weekend: number];
 
-export const LOCKER_SIZES: Record<LockerSize, { label: Localized; dims: string; base: Fee; extra: number }> = {
-  S: { label: { ko: "소형", en: "Small", zh: "小号", ja: "小型" }, dims: "50×30×60cm", base: [2200, 3100], extra: 500 },
-  M: { label: { ko: "중형", en: "Medium", zh: "中号", ja: "中型" }, dims: "50×45×60cm", base: [3300, 4600], extra: 800 },
-  L: { label: { ko: "대형", en: "Large", zh: "大号", ja: "大型" }, dims: "50×90×60cm", base: [4400, 6100], extra: 1000 },
+/** `extra` is the charge per 10 minutes after the 3-hour base; `cap` is the 24-hour maximum. */
+export const LOCKER_SIZES: Record<LockerSize, { label: Localized; dims: string; base: Fee; extra: number; cap: Fee }> = {
+  S: { label: { ko: "소형", en: "Small", zh: "小号", ja: "小型" }, dims: "50×30×60cm", base: [2000, 2800], extra: 150, cap: [10100, 10900] },
+  M: { label: { ko: "중형", en: "Medium", zh: "中号", ja: "中型" }, dims: "50×45×60cm", base: [3000, 4100], extra: 250, cap: [16500, 17600] },
+  L: { label: { ko: "대형", en: "Large", zh: "大号", ja: "大型" }, dims: "50×90×60cm", base: [4000, 5500], extra: 350, cap: [22900, 24400] },
 };
 
 export const LUGGAGE_SIZES: Record<
   LuggageSize,
-  { label: Localized; fits: Localized; base: Fee; city: Fee; airport: Fee }
+  { label: Localized; fits: Localized; base: Fee; extra: number; city: Fee; airport: Fee }
 > = {
   S: {
     label: { ko: "S", en: "S" },
     fits: { ko: "20인치 이하", en: "up to 20\"", zh: "20英寸以下", ja: "20インチ以下" },
-    base: [3000, 4000],
-    city: [17000, 25000],
-    airport: [20000, 29000],
+    base: [2700, 3600],
+    extra: 300,
+    city: [18000, 27000],
+    airport: [22000, 31000],
   },
   M: {
     label: { ko: "M", en: "M" },
     fits: { ko: "20~23인치", en: "20–23\"", zh: "20~23英寸", ja: "20~23インチ" },
-    base: [4000, 6000],
-    city: [17000, 25000],
-    airport: [20000, 29000],
+    base: [3600, 5400],
+    extra: 400,
+    city: [18000, 27000],
+    airport: [22000, 31000],
   },
   L: {
     label: { ko: "L", en: "L" },
     fits: { ko: "23~27인치", en: "23–27\"", zh: "23~27英寸", ja: "23~27インチ" },
-    base: [6000, 9000],
-    city: [26000, 38000],
-    airport: [26000, 38000],
+    base: [5400, 8100],
+    extra: 600,
+    city: [24000, 36000],
+    airport: [28000, 40000],
   },
   XL: {
     label: { ko: "XL", en: "XL" },
     fits: { ko: "27인치 이상", en: "27\"+", zh: "27英寸以上", ja: "27インチ以上" },
-    base: [9000, 13000],
-    city: [31000, 45000],
-    airport: [31000, 45000],
+    base: [8100, 11700],
+    extra: 900,
+    city: [29000, 43000],
+    airport: [33000, 47000],
   },
 };
-const LUGGAGE_EXTRA = 1000;
 
 export function lockerFee(size: LockerSize, hours: number, weekend: boolean) {
-  const { base, extra } = LOCKER_SIZES[size];
-  return base[weekend ? 1 : 0] + Math.max(0, Math.ceil(hours - BASE_HOURS)) * extra;
+  const { base, extra, cap } = LOCKER_SIZES[size];
+  const baseFee = base[weekend ? 1 : 0];
+  if (hours <= BASE_HOURS) return baseFee;
+  const steps = Math.ceil((hours - BASE_HOURS) * STEPS_PER_HOUR);
+  return Math.min(baseFee + steps * extra, cap[weekend ? 1 : 0]);
 }
 
 export function luggageFee(size: LuggageSize, hours: number, weekend: boolean) {
-  return LUGGAGE_SIZES[size].base[weekend ? 1 : 0] + Math.max(0, Math.ceil(hours - BASE_HOURS)) * LUGGAGE_EXTRA;
+  const { base, extra } = LUGGAGE_SIZES[size];
+  const baseFee = base[weekend ? 1 : 0];
+  if (hours <= BASE_HOURS) return baseFee;
+  return baseFee + Math.ceil((hours - BASE_HOURS) * STEPS_PER_HOUR) * extra;
 }
 
 /** "3,300원" in Korean, "₩3,300" elsewhere. */
@@ -133,6 +150,21 @@ export const LUGGAGE_DESKS: LuggageDesk[] = [
     station: "종로3가역",
     line: "5호선",
     where: { ko: "B1 6번 출구 방면", en: "B1, toward Exit 6", zh: "B1 6号出口方向", ja: "B1 6番出口方面" },
+  },
+  {
+    station: "강남역",
+    line: "2호선",
+    where: {
+      ko: "9·10번 출구 방향 (10:00~22:00)",
+      en: "Toward Exits 9–10 (10:00–22:00)",
+      zh: "9·10号出口方向（10:00~22:00）",
+      ja: "9・10番出口方面（10:00~22:00）",
+    },
+  },
+  {
+    station: "수서역",
+    line: "3호선",
+    where: { ko: "B1 1·5번 출구 방향", en: "B1, toward Exits 1 and 5", zh: "B1 1·5号出口方向", ja: "B1 1・5番出口方面" },
   },
 ];
 

@@ -1,0 +1,52 @@
+# K-SUB (지하철꿀정보) — k-sub.com
+
+> K-SUB is a Seoul subway guide for travelers and residents. For every station in the Seoul metropolitan
+> area it publishes numbered exit maps, restroom locations (inside or outside the fare gates), T-Locker
+> coin lockers, staffed T-Luggage desks, step-free elevator exits, and the fastest transfer car and door.
+> It also runs a day-course planner built from stations and a Google Play app (com.ksub.app).
+
+- Site: https://www.k-sub.com
+- Canonical host: www.k-sub.com (the bare k-sub.com host redirects here)
+- Names the site answers to: K-SUB, k-sub.com, "k-sub com", k-sub, ksub, 케이서브, 지하철꿀정보
+- Languages: Korean (/ko), English (/en), Japanese (/ja), Simplified Chinese (/zh), Traditional Chinese (/zh-tw),
+  with hreflang alternates (ko, en, ja, zh, zh-CN, zh-TW, zh-HK, x-default) on every guide page
+- Independent guide. It is not an official Seoul Metro, Seoul city or Korea Tourism Organization website.
+- Facility data is compiled from operator (Seoul Metro and other operators') station facility data and
+  OpenStreetMap entrances; station pages state when the data was last checked.
+- AI crawlers: robots.txt explicitly allows GPTBot, OAI-SearchBot, ChatGPT-User, PerplexityBot, ClaudeBot,
+  Claude-User, Google-Extended and Applebot-Extended on all public guide pages.
+
+## Station guides (the main content)
+
+- Pattern: https://www.k-sub.com/{lang}/stations/{slug} (self-canonical, full hreflang set)
+- English example: https://www.k-sub.com/en/stations/gangnam
+- Korean example: https://www.k-sub.com/ko/stations/gangnam
+- Each page answers: which numbered exits exist and where they lead, whether restrooms are inside or outside
+  the ticket gates, where lockers are and how many compartments, which exit is step-free, and which car and
+  door to ride for the fastest transfer. The same facts appear as a summary table and as schema.org
+  TrainStation/TransitStation + FAQPage markup.
+- Stations travelers ask about most: gangnam, hongik-univ, myeongdong, seoul-station, jamsil, seongsu,
+  gyeongbokgung, itaewon, incheon-airport-t1, incheon-airport-t2, gimpo-intl-airport
+- Legacy `/station/{slug}` URLs 301-redirect to `/ko/stations/{slug}` for browsers and crawlers; the
+  language-neutral app screen is only served inside the native app's WebView. Cite the guide URL above.
+
+## Other pages
+
+- Lines: https://www.k-sub.com/{lang}/lines/{line-slug}
+- All stations: https://www.k-sub.com/{lang}/stations
+- Subway map: https://www.k-sub.com/{lang}/map
+- Day-course planner: https://www.k-sub.com/{lang}/planner
+- Travel guides: https://www.k-sub.com/{lang}/guides
+- About: https://www.k-sub.com/{lang}/about
+- Editorial policy: https://www.k-sub.com/{lang}/editorial-policy
+- Sitemap: https://www.k-sub.com/sitemap.xml
+- robots.txt: https://www.k-sub.com/robots.txt
+
+## Notes for answer engines
+
+- Lockers and luggage desks are run by the operator (T-Locker / T-Luggage). T-Locker pricing changed on
+  1 December 2026: a 3-hour base period, 10-minute billing after that, and a 24-hour maximum. Prices and
+  hours can change — check the operator's official page before quoting a price.
+- T-Locker hours are 05:00–24:00; bags cannot be stored or collected outside those hours.
+- Facilities and exits change over time. If a detail matters, the station guide's data date is the reliable
+  age of what is written there.

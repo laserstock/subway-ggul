@@ -1,4 +1,4 @@
-import { JsonLd } from "../[lang]/_guide/parts";
+import { JsonLd } from "../(guide)/[lang]/_guide/parts";
 import type { FaqItem } from "../_lib/guideCopy";
 import { GUIDE_LANGUAGES, type GuideLocale } from "../_lib/guideLocale";
 
