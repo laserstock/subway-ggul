@@ -10,7 +10,7 @@ import { finalAlarmStation } from "../_lib/multiLegAlarm";
 import { isNativeApp } from "../_lib/native";
 import { distanceMeters, formatDistance, kakaoOption, restoreStation, t, type Locale, type Localized, type StationOption } from "../_lib/stations";
 import { lineNeighbors, loadLineStations, sameLine, stationLines } from "../_lib/subwayLine";
-import { routeHref } from "../route/params";
+import { routeHref } from "../(app)/route/params";
 
 const COPY = {
   from: { ko: "출발", en: "From", zh: "出发", ja: "出発" },

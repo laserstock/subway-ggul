@@ -6,7 +6,7 @@ import { GUIDE_ARTICLES_DEEP } from "./guideArticlesDeep";
 import { SEOUL_STATION_SURVIVAL } from "./guideArticleSeoulStation";
 
 /** Bump when an article's facts are re-checked; shown on every article and used for dateModified. */
-export const ARTICLES_CHECKED = "2026-12-10";
+export const ARTICLES_CHECKED = "2026-12-18";
 
 export type GuideSection = {
   heading: Localized;
@@ -433,10 +433,10 @@ const GUIDE_ARTICLES_CORE: GuideArticle[] = [
         },
         paragraphs: [
           {
-            ko: "서울교통공사 역의 보관함은 대부분 터치스크린 'T-Locker'예요. 영어 화면에서 크기를 고르고 카드로 결제하면 비밀번호나 QR로 열 수 있어요. 기본 4시간 요금에 시간이 지나면 추가 요금이 붙어요.",
-            en: "Most lockers in Seoul Metro stations are touchscreen “T-Lockers”. Pick a size on the English screen, pay by card and open it later with a PIN or QR code. The base price covers 4 hours, with extra charged after that.",
-            zh: "首尔交通公社车站的储物柜大多是触屏式“T-Locker”。在英文界面选择尺寸并刷卡支付，之后用密码或二维码开柜。基本费用包含4小时，超时另行收费。",
-            ja: "ソウル交通公社の駅のロッカーはほとんどがタッチパネル式の「T-Locker」です。英語画面でサイズを選んでカードで支払い、暗証番号かQRコードで開けます。基本料金は4時間分で、超過すると追加料金がかかります。",
+            ko: "서울교통공사 역의 보관함은 대부분 터치스크린 'T-Locker'예요. 영어 화면에서 크기를 고르고 카드로 결제하면 비밀번호나 QR로 열 수 있어요. 2026년 12월 1일부터는 기본 3시간 요금에, 시간이 지나면 10분마다 추가 요금이 붙고 24시간 최대요금이 있어요.",
+            en: "Most lockers in Seoul Metro stations are touchscreen “T-Lockers”. Pick a size on the English screen, pay by card and open it later with a PIN or QR code. Since 1 December 2026 the base price covers 3 hours, extra time is charged every 10 minutes, and a 24-hour maximum applies.",
+            zh: "首尔交通公社车站的储物柜大多是触屏式“T-Locker”。在英文界面选择尺寸并刷卡支付，之后用密码或二维码开柜。自2026年12月1日起，基本费用包含3小时，超时每10分钟加收费用，并有24小时最高收费。",
+            ja: "ソウル交通公社の駅のロッカーはほとんどがタッチパネル式の「T-Locker」です。英語画面でサイズを選んでカードで支払い、暗証番号かQRコードで開けます。2026年12月1日からは基本料金が3時間分になり、超過分は10分ごとの追加料金（24時間の上限料金あり）です。",
           },
           {
             ko: "서울역, 명동, 홍대입구처럼 붐비는 역은 대형 칸이 먼저 차요. 각 역 페이지에서 보관함이 개찰구 안인지 밖인지, 몇 칸인지 미리 확인하세요.",
