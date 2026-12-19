@@ -36,6 +36,20 @@ const nextConfig: NextConfig = {
    */
   async redirects() {
     return [
+      // Legacy Vercel aliases: 308 the bare production hosts to the canonical custom domain so
+      // Google indexes one host. Preview hosts (subway-ggul-*.vercel.app) do not match these exact hosts.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "subway-ggul.vercel.app" }],
+        destination: "https://www.k-sub.com/:path*",
+        permanent: true,
+      },
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "k-sub.vercel.app" }],
+        destination: "https://www.k-sub.com/:path*",
+        permanent: true,
+      },
       {
         source: "/station/:slug",
         missing: [{ type: "cookie", key: "ksub_platform", value: "app" }],

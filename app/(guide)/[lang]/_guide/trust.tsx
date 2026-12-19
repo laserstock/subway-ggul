@@ -8,9 +8,10 @@ import { ABOUT_TITLE, EDITORIAL_TITLE, TRUST_COPY, TRUST_UPDATED, type TrustSect
 import { Icon } from "./icons";
 
 export function trustUpdated(locale: GuideLocale) {
-  const date = new Intl.DateTimeFormat(GUIDE_LANGUAGES[locale].htmlLang, { dateStyle: "long" }).format(
-    new Date(`${TRUST_UPDATED}T00:00:00+09:00`),
-  );
+  const date = new Intl.DateTimeFormat(GUIDE_LANGUAGES[locale].htmlLang, {
+    dateStyle: "long",
+    timeZone: "Asia/Seoul",
+  }).format(new Date(`${TRUST_UPDATED}T00:00:00+09:00`));
   return fill(gt(TRUST_COPY.updated, locale), { date });
 }
 

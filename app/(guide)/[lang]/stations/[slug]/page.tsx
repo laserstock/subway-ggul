@@ -296,9 +296,10 @@ export default async function StationGuide({ params }: PageProps<"/[lang]/statio
   const deepGuide = stationDeepGuide(station, detail, lang);
   const checked = overview.checked
     ? tc("localChecked", lang, {
-        date: new Intl.DateTimeFormat(GUIDE_LANGUAGES[lang].htmlLang, { dateStyle: "long" }).format(
-          new Date(`${overview.checked}T00:00:00+09:00`),
-        ),
+        date: new Intl.DateTimeFormat(GUIDE_LANGUAGES[lang].htmlLang, {
+          dateStyle: "long",
+          timeZone: "Asia/Seoul",
+        }).format(new Date(`${overview.checked}T00:00:00+09:00`)),
       })
     : null;
 
