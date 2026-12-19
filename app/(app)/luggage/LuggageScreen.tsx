@@ -471,7 +471,7 @@ export default function LuggageScreen({
 
   return (
     <div className="flex min-h-dvh justify-center bg-frame">
-      <div className="relative flex h-dvh w-full max-w-[393px] flex-col overflow-hidden bg-app shadow-[0_0_40px_rgba(15,23,42,0.12)]">
+      <div className="relative flex h-dvh app-viewport w-full max-w-[393px] flex-col overflow-hidden bg-app shadow-[0_0_40px_rgba(15,23,42,0.12)]">
         <AppHeader backHref="/" title={LUGGAGE_TITLE} icon={<LuggageIcon />} />
 
         <StationSearch

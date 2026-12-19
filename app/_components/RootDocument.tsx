@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Noto_Sans_KR } from "next/font/google";
 import { GoogleTagManager } from "@next/third-parties/google";
 import AndroidBackHandler from "./AndroidBackHandler";
+import AdMobBanner from "./AdMobBanner";
 import ArrivalAlarmRunner from "./ArrivalAlarmRunner";
 import BadgeCelebration from "./BadgeCelebration";
 import PreloadResources from "./PreloadResources";
@@ -84,6 +85,7 @@ export default function RootDocument({ lang, children }: { lang: string; childre
       <body className={`${notoSansKr.className} min-h-full flex flex-col`}>
         <PreloadResources />
         {children}
+        <AdMobBanner />
         <AndroidBackHandler />
         <ArrivalAlarmRunner />
         <ServerErrorToast />

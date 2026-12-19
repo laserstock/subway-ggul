@@ -110,7 +110,7 @@ export default function AndroidBackHandler() {
   return (
     <div
       role="status"
-      className="pointer-events-none fixed inset-x-5 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-[200] rounded-xl bg-neutral-900/92 px-4 py-2.5 text-center text-[13px] font-semibold text-white shadow-lg"
+      className="pointer-events-none fixed inset-x-5 bottom-[calc(4.5rem+env(safe-area-inset-bottom)+var(--admob-banner-height,0px))] z-[200] rounded-xl bg-neutral-900/92 px-4 py-2.5 text-center text-[13px] font-semibold text-white shadow-lg"
     >
       {toast}
     </div>

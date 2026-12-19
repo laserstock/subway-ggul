@@ -29,7 +29,7 @@ export default async function GuideLayout({ children, params }: LayoutProps<"/[l
   const htmlLang = GUIDE_LANGUAGES[lang].htmlLang;
   return (
     <RootDocument lang={htmlLang}>
-      <div className="flex min-h-dvh flex-1 flex-col bg-app text-ink">
+      <div className="flex min-h-dvh guide-viewport flex-1 flex-col bg-app text-ink">
         <LocaleSync locale={lang} />
         <GuideHeader locale={lang} />
         <main className="mx-auto w-full max-w-[760px] flex-1 px-4 pb-12 pt-5">{children}</main>
