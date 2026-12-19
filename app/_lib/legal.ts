@@ -3,7 +3,7 @@ import type { Localized } from "./i18n";
 /** Shown in the privacy policy and terms; null until the operator sets a public contact address. */
 export const CONTACT_EMAIL: string | null = "lukoco1000@gmail.com";
 
-export const LEGAL_UPDATED = "2026-12-01";
+export const LEGAL_UPDATED = "2026-12-19";
 
 export type LegalSection = { title: Localized; body: Localized[] };
 
@@ -183,10 +183,10 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     title: { ko: "2. 이용 목적", en: "2. How we use it", zh: "2. 使用目的", ja: "2. 利用目的" },
     body: [
       {
-        ko: "가까운 역·시설 안내, 하차 알림, 실시간 열차 도착 정보, 실시간 제보와 커뮤니티 기능 제공, 서비스 개선과 부정 이용 방지에만 사용해요. 우리가 수집한 정보를 광고·마케팅에 쓰거나 제3자에게 판매하지 않아요. 웹사이트의 광고 쿠키는 6항을 참고해 주세요.",
-        en: "Only to show nearby stations and facilities, send arrival alerts, show live train arrivals, run live reports and the community, improve the service and prevent abuse. We never use the information we collect for advertising or sell it to third parties. For advertising cookies on the website, see section 6.",
-        zh: "仅用于提供附近车站和设施指南、下车提醒、实时列车到站信息、实时上报和社区功能，以及改进服务和防止滥用。我们不会将收集的信息用于广告或营销，也不会出售给第三方。网站的广告 Cookie 请参阅第 6 条。",
-        ja: "最寄り駅・施設の案内、降車アラーム、リアルタイムの列車到着情報、リアルタイム情報とコミュニティ機能の提供、サービス改善と不正利用防止のためにのみ使用します。収集した情報を広告・マーケティングに使用したり、第三者に販売したりすることはありません。ウェブサイトの広告 Cookie については第 6 条をご覧ください。",
+        ko: "가까운 역·시설 안내, 하차 알림, 실시간 열차 도착 정보, 실시간 제보와 커뮤니티 기능 제공, 서비스 개선과 부정 이용 방지에만 사용해요. 우리가 수집한 정보를 광고·마케팅에 쓰거나 제3자에게 판매하지 않아요. 웹사이트의 광고 쿠키와 앱의 Google AdMob 광고는 6항을 참고해 주세요.",
+        en: "Only to show nearby stations and facilities, send arrival alerts, show live train arrivals, run live reports and the community, improve the service and prevent abuse. We never use the information we collect for advertising or sell it to third parties. For advertising cookies on the website and Google AdMob ads in the app, see section 6.",
+        zh: "仅用于提供附近车站和设施指南、下车提醒、实时列车到站信息、实时上报和社区功能，以及改进服务和防止滥用。我们不会将收集的信息用于广告或营销，也不会出售给第三方。网站的广告 Cookie 和应用的 Google AdMob 广告请参阅第 6 条。",
+        ja: "最寄り駅・施設の案内、降車アラーム、リアルタイムの列車到着情報、リアルタイム情報とコミュニティ機能の提供、サービス改善と不正利用防止のためにのみ使用します。収集した情報を広告・マーケティングに使用したり、第三者に販売したりすることはありません。ウェブサイトの広告 Cookie とアプリの Google AdMob 広告については第 6 条をご覧ください。",
       },
     ],
   },
@@ -244,19 +244,19 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     },
     body: [
       {
-        ko: "Supabase(데이터베이스·익명 인증), Vercel(웹 호스팅), Kakao(지도·장소 검색), 서울시 열린데이터광장(실시간 열차 도착 정보, 역 이름만 전송), 번역 API(번역 버튼을 누른 글만 전송), Google AdSense(웹사이트 광고), Google Analytics 4(웹 방문 통계)를 이용해요. 각 서비스는 해당 기능을 제공하는 데 필요한 범위에서만 정보를 처리해요.",
-        en: "We use Supabase (database and anonymous sign-in), Vercel (hosting), Kakao (maps and place search), Seoul Open Data Plaza (live train arrivals; only the station name is sent), a translation API (only text you choose to translate), Google AdSense (ads on the website) and Google Analytics 4 (website traffic statistics). Each processes data only as needed for its function.",
-        zh: "我们使用 Supabase（数据库和匿名登录）、Vercel（网站托管）、Kakao（地图和地点搜索）、首尔市开放数据广场（实时列车到站信息，仅发送车站名称）、翻译 API（仅发送您点击翻译的内容）、Google AdSense（网站广告）以及 Google Analytics 4（网站访问统计）。各服务仅在提供相应功能所需的范围内处理信息。",
-        ja: "Supabase（データベース・匿名認証）、Vercel（ウェブホスティング）、Kakao（地図・場所検索）、ソウル市オープンデータ広場（リアルタイム列車到着情報、駅名のみ送信）、翻訳 API（翻訳ボタンを押した内容のみ送信）、Google AdSense（ウェブサイトの広告）、Google Analytics 4（ウェブ訪問統計）を利用しています。各サービスは該当機能の提供に必要な範囲でのみ情報を処理します。",
+        ko: "Supabase(데이터베이스·익명 인증), Vercel(웹 호스팅), Kakao(지도·장소 검색), 서울시 열린데이터광장(실시간 열차 도착 정보, 역 이름만 전송), 번역 API(번역 버튼을 누른 글만 전송), Google AdSense(웹사이트 광고), Google AdMob(Android 앱 배너 광고), Google Analytics 4(웹 방문 통계)를 이용해요. 각 서비스는 해당 기능을 제공하는 데 필요한 범위에서만 정보를 처리해요.",
+        en: "We use Supabase (database and anonymous sign-in), Vercel (hosting), Kakao (maps and place search), Seoul Open Data Plaza (live train arrivals; only the station name is sent), a translation API (only text you choose to translate), Google AdSense (ads on the website), Google AdMob (banner ads in the Android app) and Google Analytics 4 (website traffic statistics). Each processes data only as needed for its function.",
+        zh: "我们使用 Supabase（数据库和匿名登录）、Vercel（网站托管）、Kakao（地图和地点搜索）、首尔市开放数据广场（实时列车到站信息，仅发送车站名称）、翻译 API（仅发送您点击翻译的内容）、Google AdSense（网站广告）、Google AdMob（Android 应用横幅广告）以及 Google Analytics 4（网站访问统计）。各服务仅在提供相应功能所需的范围内处理信息。",
+        ja: "Supabase（データベース・匿名認証）、Vercel（ウェブホスティング）、Kakao（地図・場所検索）、ソウル市オープンデータ広場（リアルタイム列車到着情報、駅名のみ送信）、翻訳 API（翻訳ボタンを押した内容のみ送信）、Google AdSense（ウェブサイトの広告）、Google AdMob（Android アプリのバナー広告）、Google Analytics 4（ウェブ訪問統計）を利用しています。各サービスは該当機能の提供に必要な範囲でのみ情報を処理します。",
       },
     ],
   },
   {
     title: {
-      ko: "6. 쿠키와 광고 (Google AdSense)·분석 (GA4)",
-      en: "6. Cookies, advertising (Google AdSense) and analytics (GA4)",
-      zh: "6. Cookie、广告（Google AdSense）与分析（GA4）",
-      ja: "6. Cookie・広告（Google AdSense）と分析（GA4）",
+      ko: "6. 쿠키와 광고 (Google AdSense·AdMob)·분석 (GA4)",
+      en: "6. Cookies, advertising (Google AdSense · AdMob) and analytics (GA4)",
+      zh: "6. Cookie、广告（Google AdSense · AdMob）与分析（GA4）",
+      ja: "6. Cookie・広告（Google AdSense・AdMob）と分析（GA4）",
     },
     body: [
       {
@@ -264,6 +264,12 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
         en: "The website (www.k-sub.com) shows ads from Google AdSense. Third-party vendors, including Google, use cookies — including Google’s DART cookie — to serve ads based on your prior visits to this website and other websites. The DART cookie may be used to show ads based on your interests.",
         zh: "网站（www.k-sub.com）会展示 Google AdSense 广告。包括 Google 在内的第三方广告商会使用 Cookie（含 Google 的 DART Cookie），根据您访问本网站及其他网站的记录投放广告。DART Cookie 可用于展示符合兴趣的广告。",
         ja: "ウェブサイト（www.k-sub.com）には Google AdSense の広告が表示されます。Google を含む第三者配信事業者は Cookie（Google の DART Cookie を含む）を使用して、このサイトや他のウェブサイトへの過去のアクセス情報に基づいて広告を配信します。DART Cookie は興味関心関心に合わせた広告表示に使われることがあります。",
+      },
+      {
+        ko: "Android 앱(지하철꿀정보)에는 Google AdMob 배너 광고가 표시돼요. AdMob은 광고를 제공하고 성과를 측정하기 위해 기기의 광고 ID(AAID), IP 주소로 추정한 대략적인 지역, 기기·앱 정보를 처리할 수 있어요. 앱이 사용자의 현재 위치(GPS)를 AdMob에 전달하지는 않아요. 기기의 [설정 → 개인정보 보호 → 광고]에서 광고 ID를 재설정하거나 맞춤 광고를 끌 수 있어요. AdMob의 데이터 처리에 관한 자세한 내용은 policies.google.com/technologies/ads 에서 확인할 수 있어요.",
+        en: "The Android app (Subway Tips) shows banner ads from Google AdMob. To serve ads and measure their performance, AdMob may process the device's advertising ID (AAID), an approximate region inferred from the IP address, and device and app information. The app does not pass your current (GPS) location to AdMob. You can reset your advertising ID or opt out of personalized ads in your device settings (Settings → Privacy → Ads). Learn more about how AdMob handles data at policies.google.com/technologies/ads.",
+        zh: "Android 应用（지하철꿀정보）会展示 Google AdMob 横幅广告。为了投放广告并衡量效果，AdMob 可能会处理设备的广告 ID（AAID）、根据 IP 地址推断的大致地区以及设备和应用信息。应用不会将您的当前位置（GPS）发送给 AdMob。您可以在设备的「设置 → 隐私 → 广告」中重置广告 ID 或关闭个性化广告。有关 AdMob 数据处理的更多信息，请参阅 policies.google.com/technologies/ads。",
+        ja: "Android アプリ（지하철꿀정보）には Google AdMob のバナー広告が表示されます。AdMob は広告の配信と成果の測定のため、端末の広告 ID（AAID）、IP アドレスから推定したおおよその地域、端末・アプリ情報を処理することがあります。アプリが現在地（GPS）を AdMob に送信することはありません。端末の「設定 → プライバシー → 広告」で広告 ID をリセットしたり、パーソナライズ広告をオフにしたりできます。AdMob のデータ処理の詳細は policies.google.com/technologies/ads で確認できます。",
       },
       {
         ko: "또한 웹사이트 이용 현황을 파악하기 위해 Google Analytics 4(GA4)를 사용할 수 있어요. GA4는 쿠키 또는 유사 기술을 통해 페이지 조회, 기기·브라우저 정보, 대략적인 지역 등 비식별 통계를 수집하며, 광고 식별자와 결합될 수 있어요. Google의 데이터 이용 방식은 policies.google.com/privacy 에서 확인할 수 있어요.",
@@ -278,10 +284,10 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
         ja: "Google は広告 Cookie を使用することで、このサイトや他のサイトへのアクセス情報に基づいた広告を表示できます。パーソナライズ広告は Google 広告設定（adssettings.google.com）で無効にでき、第三者配信事業者の Cookie は www.aboutads.info で無効にできます。詳しくは policies.google.com/technologies/ads をご覧ください。",
       },
       {
-        ko: "브라우저 설정에서 쿠키를 차단하거나 삭제할 수 있어요. 쿠키를 차단해도 서비스는 이용할 수 있으며, 광고가 덜 관련성 있게 표시될 수 있어요. Android 앱에서는 광고를 표시하지 않아요.",
-        en: "You can block or delete cookies in your browser settings. The service still works with cookies blocked, though ads may be less relevant. The Android app shows no ads.",
-        zh: "您可以在浏览器设置中屏蔽或删除 Cookie。屏蔽 Cookie 后仍可使用本服务，但广告的相关性可能会降低。Android 应用不展示广告。",
-        ja: "ブラウザの設定で Cookie をブロック・削除できます。Cookie をブロックしてもサービスは利用でき、広告の関連性が低くなる場合があります。Android アプリでは広告を表示しません。",
+        ko: "브라우저 설정에서 쿠키를 차단하거나 삭제할 수 있어요. 쿠키를 차단해도 서비스는 이용할 수 있으며, 광고가 덜 관련성 있게 표시될 수 있어요. Android 앱에는 Google AdMob 배너 광고가 표시돼요.",
+        en: "You can block or delete cookies in your browser settings. The service still works with cookies blocked, though ads may be less relevant. Android app ads are shown by Google AdMob as a banner.",
+        zh: "您可以在浏览器设置中屏蔽或删除 Cookie。屏蔽 Cookie 后仍可使用本服务，但广告的相关性可能会降低。Android 应用通过 Google AdMob 展示横幅广告。",
+        ja: "ブラウザの設定で Cookie をブロック・削除できます。Cookie をブロックしてもサービスは利用でき、広告の関連性が低くなる場合があります。Android アプリでは Google AdMob のバナー広告が表示されます。",
       },
     ],
   },
@@ -394,10 +400,10 @@ export const TERMS_SECTIONS: LegalSection[] = [
     title: { ko: "5. 광고", en: "5. Advertising", zh: "5. 广告", ja: "5. 広告" },
     body: [
       {
-        ko: "웹사이트에는 Google AdSense 광고가 표시될 수 있어요. 광고 내용과 광고주가 제공하는 상품·서비스는 광고주의 책임이며, 광고 쿠키에 관한 내용은 개인정보처리방침을 참고해 주세요.",
-        en: "The website may show Google AdSense ads. Advertisers are responsible for their ads and the products or services they offer. See the Privacy Policy for how advertising cookies are used.",
-        zh: "网站可能会展示 Google AdSense 广告。广告内容及广告主提供的商品或服务由广告主负责。有关广告 Cookie 的说明请参阅隐私政策。",
-        ja: "ウェブサイトには Google AdSense の広告が表示される場合があります。広告の内容および広告主が提供する商品・サービスについては広告主が責任を負います。広告 Cookie についてはプライバシーポリシーをご覧ください。",
+        ko: "웹사이트에는 Google AdSense 광고가, Android 앱에는 Google AdMob 배너 광고가 표시될 수 있어요. 광고 내용과 광고주가 제공하는 상품·서비스는 광고주의 책임이며, 광고 쿠키와 광고 ID 사용에 관한 내용은 개인정보처리방침을 참고해 주세요.",
+        en: "The website may show Google AdSense ads, and the Android app may show Google AdMob banner ads. Advertisers are responsible for their ads and the products or services they offer. See the Privacy Policy for how advertising cookies and advertising IDs are used.",
+        zh: "网站可能会展示 Google AdSense 广告，Android 应用可能会展示 Google AdMob 横幅广告。广告内容及广告主提供的商品或服务由广告主负责。有关广告 Cookie 和广告 ID 使用的说明请参阅隐私政策。",
+        ja: "ウェブサイトには Google AdSense の広告が、Android アプリには Google AdMob のバナー広告が表示される場合があります。広告の内容および広告主が提供する商品・サービスについては広告主が責任を負います。広告 Cookie と広告 ID の使用についてはプライバシーポリシーをご覧ください。",
       },
     ],
   },

@@ -572,7 +572,7 @@ function MapModal({ map, title, locale, onClose }: { map: StepFreeMap; title: st
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="relative flex h-dvh w-full max-w-[393px] animate-[fade-in_200ms_ease-out] flex-col bg-[#111827] text-white"
+        className="relative flex h-dvh app-viewport w-full max-w-[393px] animate-[fade-in_200ms_ease-out] flex-col bg-[#111827] text-white"
       >
         <header className="flex shrink-0 items-center gap-2 px-4 pb-2 pt-[max(12px,env(safe-area-inset-top))]">
           <LineIcon line={map.line} locale={locale} size="sm" />

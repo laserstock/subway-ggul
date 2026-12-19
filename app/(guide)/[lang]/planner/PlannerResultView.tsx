@@ -132,7 +132,7 @@ export default function PlannerResultView({
         </div>
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface/95 px-3 pb-[max(10px,env(safe-area-inset-bottom))] pt-2 shadow-[0_-8px_24px_rgba(15,23,42,0.08)] backdrop-blur lg:hidden">
+      <div className="fixed inset-x-0 bottom-[var(--admob-banner-height,0px)] z-40 border-t border-line bg-surface/95 px-3 pb-[max(10px,env(safe-area-inset-bottom))] pt-2 shadow-[0_-8px_24px_rgba(15,23,42,0.08)] backdrop-blur lg:hidden">
         <div className="mx-auto max-w-[760px]">
           <Status text={status} />
           <div className="grid grid-cols-[1fr_1fr_1.4fr] gap-2">

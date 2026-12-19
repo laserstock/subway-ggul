@@ -626,3 +626,23 @@ html[data-platform="app"] [data-web-seo],
 html[data-platform="app"] [data-web-only] {
   display: none !important;
 }
+
+/*
+ * Native AdMob banner (Android app only). The banner is a native view drawn over the bottom of the
+ * WebView, above the system navigation bar. app/_lib/admobBanner.ts publishes its height here once it
+ * loads, so the app screen shortens by exactly that much and the bottom tab bar (which keeps its own
+ * env(safe-area-inset-bottom) padding) stays visible right above the banner. In a browser, or while the
+ * banner has not loaded, the variable is 0px and none of this changes anything.
+ */
+:root {
+  --admob-banner-height: 0px;
+}
+
+html[data-admob-banner="1"] .app-viewport {
+  height: calc(100dvh - var(--admob-banner-height));
+}
+
+/* Guide pages scroll as a document, so reserve the banner height below the footer instead. */
+html[data-admob-banner="1"] .guide-viewport {
+  padding-bottom: var(--admob-banner-height);
+}

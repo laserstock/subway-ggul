@@ -447,7 +447,7 @@ export default function SideDrawer({
           </>
         ) : null}
 
-        <div className="px-5 pb-[max(20px,env(safe-area-inset-bottom))] pt-3">
+        <div className="px-5 pb-[max(20px,calc(env(safe-area-inset-bottom)+var(--admob-banner-height,0px)))] pt-3">
           <button
             type="button"
             onClick={resetToHome}

@@ -7,6 +7,20 @@ if (keystorePropertiesFile.exists()) {
     keystorePropertiesFile.withInputStream { keystoreProperties.load(it) }
 }
 
+// AdMob Android App ID (ca-app-pub-XXXXXXXX~YYYYYYYY), written into AndroidManifest.xml as the
+// com.google.android.gms.ads.APPLICATION_ID meta-data. Until the real AdMob app exists, the build uses
+// Google's official test App ID so debug/release builds never crash with "Missing application ID" and
+// only ever request test ads.
+// Real ID: set ADMOB_APP_ID in android/gradle.properties, as an environment variable, or with -P:
+//   ADMOB_APP_ID=ca-app-pub-... ./gradlew assembleRelease
+// (Do not put it in Vercel: this is a Gradle/Android build setting, not a Next.js env var.)
+def admobTestAppId = 'ca-app-pub-3940256099942544~3347511713'
+def admobAppId = (project.findProperty('ADMOB_APP_ID') ?: System.getenv('ADMOB_APP_ID') ?: '').toString().trim()
+if (!admobAppId) {
+    admobAppId = admobTestAppId
+    logger.info("ADMOB_APP_ID not set: using Google's AdMob test App ID for this build")
+}
+
 android {
     namespace = "com.subwayggul"
     compileSdk = rootProject.ext.compileSdkVersion
@@ -18,6 +32,8 @@ android {
         versionCode 7
         versionName "1.0.5"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        // Consumed by AndroidManifest.xml (com.google.android.gms.ads.APPLICATION_ID).
+        manifestPlaceholders = [admobAppId: admobAppId]
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
              // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61

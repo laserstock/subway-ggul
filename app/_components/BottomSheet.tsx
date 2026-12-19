@@ -53,7 +53,7 @@ export default function BottomSheet({
         data-overlay-open="true"
         ref={sheetRef}
         style={sheetStyle}
-        className="absolute inset-x-0 bottom-0 flex h-[min(92dvh,92%)] max-h-[92%] animate-[sheet-up_300ms_cubic-bezier(0.22,1,0.36,1)] flex-col overflow-hidden rounded-t-[28px] bg-surface pb-[max(16px,env(safe-area-inset-bottom))] shadow-[0_-8px_40px_rgba(15,23,42,0.18)] transition-transform duration-200 ease-out"
+        className="absolute inset-x-0 bottom-0 flex h-[min(92dvh,92%)] max-h-[92%] animate-[sheet-up_300ms_cubic-bezier(0.22,1,0.36,1)] flex-col overflow-hidden rounded-t-[28px] bg-surface pb-[max(16px,calc(env(safe-area-inset-bottom)+var(--admob-banner-height,0px)))] shadow-[0_-8px_40px_rgba(15,23,42,0.18)] transition-transform duration-200 ease-out"
       >
         <div {...handleProps} className="flex shrink-0 cursor-grab justify-center pb-3 pt-2.5 active:cursor-grabbing" aria-hidden>
           <span className="h-[5px] w-11 rounded-full bg-neutral-300" />

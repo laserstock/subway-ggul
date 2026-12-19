@@ -536,7 +536,7 @@ export default function RouteScreen({
 
   return (
     <div className="flex min-h-dvh justify-center bg-frame">
-      <div className="relative flex h-dvh w-full max-w-[393px] flex-col overflow-hidden bg-app shadow-[0_0_40px_rgba(15,23,42,0.12)]">
+      <div className="relative flex h-dvh app-viewport w-full max-w-[393px] flex-col overflow-hidden bg-app shadow-[0_0_40px_rgba(15,23,42,0.12)]">
         <AppHeader backHref="/" title={ROUTE_TITLE} icon={<RouteHeaderIcon />} />
 
         <div className="mx-4 flex shrink-0 items-center gap-2 rounded-2xl border border-neutral-200/70 bg-white py-1 pr-2 shadow-[0_1px_3px_rgba(15,23,42,0.05)]">
