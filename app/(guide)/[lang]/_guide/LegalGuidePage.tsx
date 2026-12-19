@@ -25,9 +25,10 @@ export default function LegalGuidePage({
   children?: ReactNode;
 }) {
   const url = `${SITE_URL}/${locale}${path}`;
-  const updated = new Intl.DateTimeFormat(GUIDE_LANGUAGES[locale].htmlLang, { dateStyle: "long" }).format(
-    new Date(`${LEGAL_UPDATED}T00:00:00+09:00`),
-  );
+  const updated = new Intl.DateTimeFormat(GUIDE_LANGUAGES[locale].htmlLang, {
+    dateStyle: "long",
+    timeZone: "Asia/Seoul",
+  }).format(new Date(`${LEGAL_UPDATED}T00:00:00+09:00`));
 
   return (
     <>

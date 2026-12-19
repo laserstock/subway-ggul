@@ -196,11 +196,12 @@ function routeDistanceKm(route: Route) {
   return meters / 1000;
 }
 
-/** Adult T-money style estimate for 수도권 통합요금 (base ₩1,500 / 10km, then ₩100 per 5km). */
+/** Adult transit-card estimate for 수도권 통합요금 (₩1,550 / 10km, +₩100 per 5km to 50km, then +₩100 per 8km). */
 export function estimateFareWon(distanceKm: number) {
-  const base = 1_500;
+  const base = 1_550;
   if (distanceKm <= 10) return base;
-  return base + Math.ceil((distanceKm - 10) / 5) * 100;
+  if (distanceKm <= 50) return base + Math.ceil((distanceKm - 10) / 5) * 100;
+  return base + 800 + Math.ceil((distanceKm - 50) / 8) * 100;
 }
 
 function stopCount(route: Route) {

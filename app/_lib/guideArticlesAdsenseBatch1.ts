@@ -453,16 +453,16 @@ export const GUIDE_ARTICLES_ADSENSE_BATCH1 = [
         },
         paragraphs: [
           {
-            ko: "대략적으로 지하철 기본요금이 1,550원대일 때 하루 왕복 두 번이면 약 3,100원이므로 30일권이 6만 원대인 점을 고려하면 한 달에 20일 안팎 이상 타야 손익이 맞습니다. 관광객용 1~7일권도 있으니 일정과 이동 횟수를 계산해 보세요.",
-            en: "With a base subway fare of roughly 1,550 won, two trips a day cost about 3,100 won, and since a 30-day pass is in the 60,000 won range, you roughly break even at around 20 riding days a month. Short 1 to 7 day tourist passes also exist, so count your days and trips.",
-            zh: "按地铁基本票价约1,550韩元计算，每天往返两次约3,100韩元，30天卡在6万韩元左右，所以每月大约乘坐20天以上才划算。还有面向游客的1至7天卡，请根据天数和乘坐次数计算。",
-            ja: "地下鉄の基本運賃を約1,550ウォンとすると、1日2回の往復で約3,100ウォン、30日券が6万ウォン台なので、月に20日前後以上乗らないと元が取れません。観光客向けの1〜7日券もあるので、日数と移動回数を計算してみましょう。",
+            ko: "지하철 기본요금이 1,550원일 때 하루 왕복 두 번이면 약 3,100원입니다. 관광객용 기후동행카드 단기권은 1일 5,000 / 2일 8,000 / 3일 10,000 / 5일 15,000 / 7일 20,000원(실물카드 3,000원)이라, 하루 세 번 이상 탄다면 단기권이 유리합니다. 30일권은 2026년 10월 1일 종료됐으니 일정과 이동 횟수를 계산해 보세요.",
+            en: "With a ₩1,550 base fare, two trips a day cost about ₩3,100. Tourist Climate Card passes cost ₩5,000 for 1 day, ₩8,000 for 2 days, ₩10,000 for 3 days, ₩15,000 for 5 days or ₩20,000 for 7 days (plus ₩3,000 for a physical card), so a pass wins if you ride three or more times a day. The 30-day pass ended on 1 October 2026.",
+            zh: "地铁基本票价为1,550韩元时，每天往返两次约3,100韩元。游客用气候同行卡短期券为1日5,000、2日8,000、3日10,000、5日15,000、7日20,000韩元（实体卡3,000韩元），每天乘坐三次以上更划算。30日券已于2026年10月1日结束，请根据行程和乘车次数计算。",
+            ja: "地下鉄の基本運賃が1,550ウォンのとき、1日2回の往復で約3,100ウォンです。旅行者向けの気候同行カード短期券は1日5,000・2日8,000・3日10,000・5日15,000・7日20,000ウォン（実物カード3,000ウォン）なので、1日3回以上乗るなら短期券が有利です。30日券は2026年10月1日に終了したので、日程と乗車回数を計算してみましょう。",
           },
           {
-            ko: "공항철도나 신분당선, 광역버스를 자주 쓰거나 서울 밖으로 나간다면 티머니가 더 단순할 수 있습니다. 반대로 환전과 쇼핑을 한 번에 해결하고 싶은 단기 여행자는 와우패스가 편합니다.",
-            en: "If you often use AREX, the Shinbundang Line, or intercity buses, or travel outside Seoul, T-money can be simpler. On the other hand, short-term visitors who want exchange and shopping in one card may find WOWPASS convenient.",
-            zh: "如果经常乘坐机场铁路、新盆唐线、广域公交，或要去首尔以外，T-money可能更简单。相反，想一次解决换汇和购物的短期游客，WOWPASS会更方便。",
-            ja: "空港鉄道や新盆唐線、広域バスをよく使う場合やソウル外へ出る場合は、Tマネーの方が簡単なことがあります。逆に、両替と買い物を一度に済ませたい短期旅行者にはWOWPASSが便利です。",
+            ko: "공항철도나 신분당선, 광역버스를 자주 쓰거나 서울 밖으로 나간다면 티머니가 더 단순할 수 있습니다. 특히 공항버스(리무진)에서는 기후동행카드를 쓸 수 없고, 공항철도도 공항에서 서울 방면 승차는 불가능합니다. 반대로 환전과 쇼핑을 한 번에 해결하고 싶은 단기 여행자는 와우패스가 편합니다.",
+            en: "If you often use AREX, the Shinbundang Line or intercity buses, or travel outside Seoul, T-money can be simpler. In particular, Climate Card is not accepted on airport limousine buses, and on AREX you cannot board at the airport for Seoul. On the other hand, short-term visitors who want exchange and shopping in one card may find WOWPASS convenient.",
+            zh: "如果经常乘坐机场铁路、新盆唐线、广域公交，或要去首尔以外，T-money可能更简单。尤其是机场大巴（豪华巴士）不能使用气候同行卡，机场铁路也不能从机场乘车前往首尔。相反，想一次解决换汇和购物的短期游客，WOWPASS会更方便。",
+            ja: "空港鉄道や新盆唐線、広域バスをよく使う場合やソウル外へ出る場合は、Tマネーの方が簡単なことがあります。とくに空港リムジンバスでは気候同行カードが使えず、空港鉄道も空港からソウル方面への乗車はできません。逆に、両替と買い物を一度に済ませたい短期旅行者にはWOWPASSが便利です。",
           },
         ],
         steps: {
@@ -484,10 +484,10 @@ export const GUIDE_ARTICLES_ADSENSE_BATCH1 = [
         },
         paragraphs: [
           {
-            ko: "기후동행카드는 서울 구간 밖으로 하차하면 추가 운임이 생길 수 있고 이용 가능한 노선이 제한됩니다. 구매처와 충전 방식도 카드 형태와 모바일에 따라 다르므로 공식 안내를 먼저 확인하세요.",
-            en: "With the Climate Card, getting off outside the Seoul zone may incur extra fares, and the usable lines are limited. Purchase points and top-up methods also differ between physical and mobile cards, so check official guidance first.",
-            zh: "使用气候同行卡时，如果在首尔区域外下车可能产生额外费用，可乘线路也有限制。购买地点和充值方式也因实体卡与手机卡而异，请先查看官方说明。",
-            ja: "気候同行カードは、ソウル区間の外で降りると追加運賃がかかる場合があり、利用できる路線も限られます。購入場所やチャージ方法もカード型とモバイルで異なるため、まず公式案内を確認してください。",
+            ko: "기후동행카드는 신분당선·GTX·서울 밖 지하철·광역버스·공항버스(리무진)에서 쓸 수 없고, 서울 구간 밖에서 내리면 승차역부터 전액 별도 운임이 부과됩니다. 구매처와 충전 방식도 카드 형태와 모바일에 따라 다르므로 공식 안내를 먼저 확인하세요.",
+            en: "The Climate Card is not valid on the Shinbundang Line, GTX, subways outside Seoul, intercity buses or airport limousine buses, and exiting outside the covered zone charges the full fare from your boarding station separately. Purchase points and top-up methods also differ between physical and mobile cards, so check official guidance first.",
+            zh: "气候同行卡不能用于新盆唐线、GTX、首尔以外地铁、广域公交和机场大巴（豪华巴士），在首尔范围外下车时需从上车车站起另行支付全额票价。购买地点和充值方式也因实体卡与手机卡而异，请先查看官方说明。",
+            ja: "気候同行カードは新盆唐線・GTX・ソウル市外の地下鉄・広域バス・空港リムジンバスでは使えず、ソウル区間の外で降りると乗車駅からの全額が別途請求されます。購入場所やチャージ方法もカード型とモバイルで異なるため、まず公式案内を確認してください。",
           },
           {
             ko: "카드를 여러 장 갖고 있다면 한 장만 지갑에서 태그하도록 분리하세요. 겹쳐 태그하면 인식 오류가 생길 수 있습니다.",
@@ -511,10 +511,10 @@ export const GUIDE_ARTICLES_ADSENSE_BATCH1 = [
       {
         question: { ko: "관광객도 기후동행카드를 쓸 수 있나요?", en: "Can tourists use the Climate Card?", zh: "游客也能使用气候同行卡吗？", ja: "観光客も気候同行カードを使えますか？" },
         answer: {
-          ko: "관광객용 단기권이 운영되지만 판매처와 가격은 바뀔 수 있으니 공식 사이트에서 최신 정보를 확인하세요.",
-          en: "Short-term passes for tourists have been offered, but sales points and prices can change, so check the latest on the official site.",
-          zh: "有面向游客的短期卡，但销售地点和价格可能变化，请在官网查看最新信息。",
-          ja: "観光客向けの短期券が運営されていますが、販売場所や価格は変わることがあるため、公式サイトで最新情報を確認してください。",
+          ko: "네, 1~7일 단기권이 있어요. 1일 5,000 / 2일 8,000 / 3일 10,000 / 5일 15,000 / 7일 20,000원에 실물카드 3,000원이며, 판매처와 가격은 바뀔 수 있으니 공식 사이트에서 최신 정보를 확인하세요.",
+          en: "Yes. 1 to 7-day tourist passes cost ₩5,000 (1 day), ₩8,000 (2 days), ₩10,000 (3 days), ₩15,000 (5 days) or ₩20,000 (7 days), plus ₩3,000 for a physical card. Sales points and prices can change, so check the official site for the latest.",
+          zh: "可以。有1~7日短期卡：1日5,000、2日8,000、3日10,000、5日15,000、7日20,000韩元，实体卡另加3,000韩元。销售地点和价格可能变化，请在官网查看最新信息。",
+          ja: "はい。1～7日券があり、1日5,000・2日8,000・3日10,000・5日15,000・7日20,000ウォンに実物カード3,000ウォンです。販売場所や価格は変わることがあるため、公式サイトで最新情報を確認してください。",
         },
       },
     ],

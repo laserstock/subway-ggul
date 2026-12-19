@@ -581,6 +581,15 @@ export const STATION_LOCAL_GUIDES: Record<string, StationLocalGuide> = {
           ja: "清渓川の遊歩道は徒歩数分の清渓広場から始まり、鍾路や乙支路方面への散歩にぴったりです。",
         },
       },
+      {
+        kind: "route",
+        text: {
+          ko: "9번 출구로 이어지는 해치마당 연결통로에는 화장실·가족화장실·수유실(8·9번 출구 방향 각 1곳)과 유아휴게실·음수대가 있어요. 개찰구 안 화장실은 없으니 광장·마켓에 가기 전에 연결통로 쪽을 확인하세요.",
+          en: "The Haechi Madang link passage to Exit 9 has restrooms, a family restroom, nursing rooms (one each toward Exits 8 and 9), a baby lounge and drinking fountains. There is no restroom inside the fare gates, so check the link passage before heading to the square or market.",
+          zh: "9号出口方向的连接通道设有洗手间、家庭洗手间、哺乳室（8号、9号出口方向各1处）、婴儿休息室和饮水台。检票口内没有洗手间，前往广场或市集前请先确认连接通道。",
+          ja: "9番出口方面の連絡通路にはトイレ、家族用トイレ、授乳室（8番・9番出口方面に各1か所）、ベビー休憩室、給水台があります。改札内にトイレはないので、広場やマーケットへ行く前に連絡通路側を確認してください。",
+        },
+      },
     ],
   },
   동대문역: {

@@ -121,9 +121,10 @@ export default async function GuideArticlePage({ params }: PageProps<"/[lang]/gu
   const { lang, article } = found;
   const title = gt(article.title, lang);
   const url = `${SITE_URL}/${lang}/guides/${article.slug}`;
-  const checked = new Intl.DateTimeFormat(GUIDE_LANGUAGES[lang].htmlLang, { dateStyle: "long" }).format(
-    new Date(`${ARTICLES_CHECKED}T00:00:00+09:00`),
-  );
+  const checked = new Intl.DateTimeFormat(GUIDE_LANGUAGES[lang].htmlLang, {
+    dateStyle: "long",
+    timeZone: "Asia/Seoul",
+  }).format(new Date(`${ARTICLES_CHECKED}T00:00:00+09:00`));
   const stations = article.stations
     .map((ko) => guideByKo(ko))
     .filter((station): station is GuideStation => station !== null);
