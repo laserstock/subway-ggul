@@ -303,6 +303,23 @@ export function sitemapRoutePairs(): RoutePair[] {
   return allRoutePairs().slice(0, MAX_ROUTE_COMBINATIONS);
 }
 
+/**
+ * Programmatic route pages are still generated for every hub pair, but only this many best-scoring
+ * pairs are search-indexable. The rest duplicate the same route-fact sentences with a different
+ * station name — Google crawls them and leaves them out of the index ("Crawled – currently not
+ * indexed"), so they carry `noindex, follow` and stay available for visitors clicking through.
+ */
+export const INDEXABLE_ROUTE_PAIRS = 60;
+
+let indexableRouteSlugs: Set<string> | null = null;
+
+export function isIndexableRoute(slug: string): boolean {
+  if (!indexableRouteSlugs) {
+    indexableRouteSlugs = new Set(allRoutePairs().slice(0, INDEXABLE_ROUTE_PAIRS).map((pair) => pair.slug));
+  }
+  return indexableRouteSlugs.has(slug);
+}
+
 const POPULAR_FROM_STATION = 6;
 
 /**

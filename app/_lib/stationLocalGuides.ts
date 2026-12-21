@@ -1,4 +1,5 @@
 import type { Localized } from "./i18n";
+import { EXTRA_STATION_LOCAL_GUIDES } from "./stationLocalGuidesExtra";
 
 export type LocalNoteKind = "route" | "luggage" | "access" | "timing";
 
@@ -18,7 +19,7 @@ export type StationLocalGuide = {
 };
 
 /** When the notes below were last reviewed against official operator and venue information. */
-export const LOCAL_GUIDES_CHECKED = "2026-11-22";
+export const LOCAL_GUIDES_CHECKED = "2026-12-21";
 
 const AREX_TICKETS: LocalNote = {
   kind: "route",
@@ -1059,3 +1060,6 @@ export const STATION_LOCAL_GUIDES: Record<string, StationLocalGuide> = {
     ],
   },
 };
+
+// Hand-written notes for more high-traffic stations live in their own module and are merged in here.
+Object.assign(STATION_LOCAL_GUIDES, EXTRA_STATION_LOCAL_GUIDES);

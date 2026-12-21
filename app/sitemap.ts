@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { cacheLife } from "next/cache";
-import { GUIDE_ARTICLES } from "./_lib/guideArticles";
+import { GUIDE_ARTICLES, guideHasLocale } from "./_lib/guideArticles";
 import { GUIDE_HREFLANGS } from "./_lib/guideLocale";
 import { stationSitemapPriority } from "./_lib/seoHubs";
 import { GUIDE_UPDATED, SITE_URL } from "./_lib/site";
@@ -15,23 +15,23 @@ function absolute(languages: Record<string, string>) {
   return Object.fromEntries(Object.entries(languages).map(([lang, path]) => [lang, `${SITE_URL}${path}`]));
 }
 
-/** Hreflang set limited to the four sitemap locales (ko/en/ja/zh). */
-function sitemapLanguagePaths(path: string) {
+/** Hreflang set limited to the listed sitemap locales (ko/en/ja/zh). */
+function sitemapLanguagePaths(path: string, locales: readonly SitemapLocale[] = SITEMAP_LOCALES) {
   return {
     ...Object.fromEntries(
-      SITEMAP_LOCALES.flatMap((code) => GUIDE_HREFLANGS[code].map((hreflang) => [hreflang, `/${code}${path}`])),
+      locales.flatMap((code) => GUIDE_HREFLANGS[code].map((hreflang) => [hreflang, `/${code}${path}`])),
     ),
     "x-default": `/en${path}`,
   };
 }
 
-/** One sitemap row per listed locale; each row still carries the hreflang set for every sitemap locale. */
+/** One sitemap row per listed locale; each row still carries the hreflang set for those locales. */
 function guideEntries(
   path: string,
   priority: number,
   locales: readonly SitemapLocale[] = SITEMAP_LOCALES,
 ): MetadataRoute.Sitemap {
-  const languages = absolute(sitemapLanguagePaths(path));
+  const languages = absolute(sitemapLanguagePaths(path, locales));
   return locales.map((locale) => ({
     url: `${SITE_URL}/${locale}${path}`,
     lastModified: GUIDE_UPDATED,
@@ -42,12 +42,13 @@ function guideEntries(
 }
 
 /**
- * Lean sitemap (~450+ URLs): app root, localized homes, the guide index, multilingual guide articles,
- * trust pages, and the 100 strongest station pages in four languages.
+ * Lean sitemap: app root, localized homes, the guide index, multilingual guide articles (only the
+ * locales that actually have a translation), trust pages, and the strongest station guides that pass
+ * the indexability gate in four languages.
  *
- * Left out on purpose: the other ~550 station pages (still public, linked from line pages, the station
- * directory and neighbour/transfer links), legacy `/station/…`, `/api/…`, and the app screens `/urgent`,
- * `/luggage`, … which are noindex by design.
+ * Left out on purpose: the other station pages (still live and linked from line pages, the station
+ * directory and neighbour/transfer links), programmatic route pages, legacy `/station/…`, `/api/…`,
+ * and the app screens `/urgent`, `/luggage`, … which are noindex by design.
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   "use cache";
@@ -66,7 +67,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...guideEntries("/terms", 0.7),
     ...guideEntries("/contact", 0.7),
     ...guideEntries("/editorial-policy", 0.65),
-    ...GUIDE_ARTICLES.flatMap((article) => guideEntries(`/guides/${article.slug}`, 0.9, SITEMAP_ARTICLE_LOCALES)),
+    ...GUIDE_ARTICLES.flatMap((article) =>
+      guideEntries(
+        `/guides/${article.slug}`,
+        0.9,
+        SITEMAP_ARTICLE_LOCALES.filter((locale) => guideHasLocale(article, locale)),
+      ),
+    ),
     ...sitemapCoreStations().flatMap((station) =>
       guideEntries(`/stations/${station.slug}`, stationSitemapPriority(station.slug)),
     ),

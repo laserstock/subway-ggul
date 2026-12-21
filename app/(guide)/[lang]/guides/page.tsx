@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { cacheLife } from "next/cache";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { GUIDE_ARTICLES } from "../../../_lib/guideArticles";
+import { GUIDE_ARTICLES, guideHasLocale } from "../../../_lib/guideArticles";
 import { BRAND, COPY, gt, tc } from "../../../_lib/guideCopy";
 import { isGuideLocale } from "../../../_lib/guideLocale";
 import { guideAlternates, OG_LOCALES, SITE_URL } from "../../../_lib/site";
@@ -30,6 +30,8 @@ export default async function GuidesIndex({ params }: PageProps<"/[lang]/guides"
   cacheLife("max");
   const { lang } = await params;
   if (!isGuideLocale(lang)) notFound();
+  // Untranslated guides (English fallback) are left out of the index list in those locales.
+  const articles = GUIDE_ARTICLES.filter((article) => guideHasLocale(article, lang));
   return (
     <DesktopWide>
       <JsonLd
@@ -37,7 +39,7 @@ export default async function GuidesIndex({ params }: PageProps<"/[lang]/guides"
           "@context": "https://schema.org",
           "@type": "ItemList",
           name: tc("guidesHeading", lang),
-          itemListElement: GUIDE_ARTICLES.map((article, index) => ({
+          itemListElement: articles.map((article, index) => ({
             "@type": "ListItem",
             position: index + 1,
             name: gt(article.title, lang),
@@ -52,7 +54,7 @@ export default async function GuidesIndex({ params }: PageProps<"/[lang]/guides"
         {tc("guidesLead", lang)}
       </p>
       <ul className="mt-5 flex flex-col gap-3 lg:mt-10 lg:grid lg:grid-cols-2 lg:gap-5">
-        {GUIDE_ARTICLES.map((article) => (
+        {articles.map((article) => (
           <li key={article.slug}>
             <Link
               href={`/${lang}/guides/${article.slug}`}

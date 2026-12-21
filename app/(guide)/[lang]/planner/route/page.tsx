@@ -47,6 +47,8 @@ export async function generateMetadata({ params, searchParams }: PageProps<"/[la
   return {
     title,
     description,
+    // Planner results are generated from arbitrary from/to query strings — keep them out of the index.
+    robots: { index: false, follow: true },
     alternates: guideAlternates(path, lang),
     openGraph: { type: "article", siteName: gt(BRAND, lang), title, description, locale: OG_LOCALES[lang], url: `/${lang}${path}` },
     twitter: { card: "summary_large_image", title, description },

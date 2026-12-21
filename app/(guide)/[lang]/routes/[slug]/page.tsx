@@ -15,6 +15,7 @@ import {
 import {
   buildRouteGuide,
   formatFare,
+  isIndexableRoute,
   parseRouteSlug,
   routePath,
   routeStaticSlugs,
@@ -50,6 +51,8 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/routes/[sl
     title,
     description,
     alternates: guideAlternates(path, lang),
+    // Only the best-scoring pairs are indexed; the rest of the programmatic route pages stay crawlable.
+    robots: isIndexableRoute(guide.slug) ? { index: true, follow: true } : { index: false, follow: true },
     openGraph: {
       type: "article",
       siteName: gt(BRAND, lang),
