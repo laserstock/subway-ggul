@@ -3,9 +3,9 @@ import { cacheLife } from "next/cache";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { guideByKo, type GuideStation } from "../../../../_lib/guide";
-import { ARTICLES_CHECKED, GUIDE_ARTICLES, guideArticle, type GuideArticle } from "../../../../_lib/guideArticles";
+import { ARTICLES_CHECKED, GUIDE_ARTICLES, guideArticle, guideArticleLocales, guideHasLocale, type GuideArticle } from "../../../../_lib/guideArticles";
 import { BRAND, gt, tc } from "../../../../_lib/guideCopy";
-import { contentLocale, GUIDE_LANGUAGES, isGuideLocale, type GuideLocale } from "../../../../_lib/guideLocale";
+import { contentLocale, GUIDE_HREFLANGS, GUIDE_LANGUAGES, isGuideLocale, type GuideLocale } from "../../../../_lib/guideLocale";
 import {
   formatWon,
   LOCKER_HOURS,
@@ -38,10 +38,22 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/guides/[sl
   const { lang, article } = found;
   const title = `${gt(article.title, lang)} | ${lang === "en" ? "K-SUB" : gt(BRAND, lang)}`;
   const description = gt(article.description, lang);
+  const hasLocale = guideHasLocale(article, lang);
+  const baseAlternates = guideAlternates(`/guides/${article.slug}`, lang) ?? {};
+  // Only list hreflang targets whose locale actually has a translation of this guide.
+  const available = new Set(guideArticleLocales(article).flatMap((code) => GUIDE_HREFLANGS[code]));
+  const alternates = {
+    ...baseAlternates,
+    languages: Object.fromEntries(
+      Object.entries(baseAlternates.languages ?? {}).filter(([hreflang]) => hreflang === "x-default" || available.has(hreflang)),
+    ),
+  };
   return {
     title,
     description,
-    alternates: guideAlternates(`/guides/${article.slug}`, lang),
+    alternates,
+    // Untranslated zh/ja pages currently show the English fallback — keep them out of the index.
+    robots: hasLocale ? { index: true, follow: true } : { index: false, follow: true },
     openGraph: {
       type: "article",
       siteName: gt(BRAND, lang),
@@ -128,10 +140,10 @@ export default async function GuideArticlePage({ params }: PageProps<"/[lang]/gu
   const stations = article.stations
     .map((ko) => guideByKo(ko))
     .filter((station): station is GuideStation => station !== null);
-  const others = GUIDE_ARTICLES.filter((other) => other.slug !== article.slug);
+  const others = GUIDE_ARTICLES.filter((other) => other.slug !== article.slug && guideHasLocale(other, lang));
   const related = (article.related ?? [])
     .map((relatedSlug) => GUIDE_ARTICLES.find((other) => other.slug === relatedSlug))
-    .filter((other): other is GuideArticle => other !== undefined);
+    .filter((other): other is GuideArticle => other !== undefined && guideHasLocale(other, lang));
 
   return (
     <>

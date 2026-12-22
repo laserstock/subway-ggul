@@ -1,6 +1,7 @@
 import { GUIDE_STATIONS, guideByKo, guideDetail, type GuideStation } from "./guide";
 import { SEO_PRIORITY_SLUGS } from "./seoHubs";
 import { STATION_LOCAL_GUIDES } from "./stationLocalGuides";
+import { isIndexableStation } from "./stationQuality";
 
 /**
  * Locales listed in the sitemap for guide and station URLs.
@@ -15,6 +16,10 @@ export const SITEMAP_ARTICLE_LOCALES: readonly SitemapLocale[] = SITEMAP_LOCALES
 /**
  * Only the strongest hubs enter the sitemap. Every other station page stays live and is reached through
  * line pages, the station directory, neighbour links and transfer-hub links.
+ *
+ * Stations that fail the indexability gate (`isIndexableStation`) are never listed: a station with only
+ * templated copy and no verified facility data would otherwise spend Google's crawl budget on a page it
+ * reports as "Crawled – currently not indexed".
  */
 export const SITEMAP_STATION_CAP = 100;
 
@@ -107,12 +112,14 @@ export function sitemapCoreStations(): GuideStation[] {
   const picked = new Map<string, GuideStation>();
   for (const ko of SITEMAP_CURATED_STATION_KOS) {
     const station = guideByKo(ko);
-    if (station) picked.set(station.slug, station);
+    if (station && isIndexableStation(station)) picked.set(station.slug, station);
   }
-  const ranked = [...GUIDE_STATIONS].sort((a, b) => {
-    const diff = stationScore(b) - stationScore(a);
-    return diff !== 0 ? diff : a.slug.localeCompare(b.slug);
-  });
+  const ranked = [...GUIDE_STATIONS]
+    .filter(isIndexableStation)
+    .sort((a, b) => {
+      const diff = stationScore(b) - stationScore(a);
+      return diff !== 0 ? diff : a.slug.localeCompare(b.slug);
+    });
   for (const station of ranked) {
     if (picked.size >= SITEMAP_STATION_CAP) break;
     picked.set(station.slug, station);

@@ -39,6 +39,7 @@ import { GUIDE_LANGUAGES, isGuideLocale, contentLocale, type GuideLocale } from 
 import { guideAlternates, OG_LOCALES, SITE_URL } from "../../../../_lib/site";
 import { stationDeepGuide } from "../../../../_lib/stationDeepGuide";
 import { stationOverview } from "../../../../_lib/stationOverview";
+import { isIndexableStation } from "../../../../_lib/stationQuality";
 import { Icon, IconTile, type IconName } from "../../_guide/icons";
 import { DesktopWide } from "../../_guide/desktop";
 import { AppPromo, LineChip, LineLink, StationLink } from "../../_guide/parts";
@@ -100,6 +101,8 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/stations/[
     description,
     keywords: stationKeywords(station, lang),
     alternates: guideAlternates(`/stations/${station.slug}`, lang),
+    // Thin programmatic station pages stay crawlable but out of the index until verified data arrives.
+    robots: isIndexableStation(station) ? { index: true, follow: true } : { index: false, follow: true },
     openGraph: {
       type: "website",
       siteName: gt(BRAND, lang),
