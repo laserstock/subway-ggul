@@ -602,3 +602,32 @@ export function guideHasLocale(article: GuideArticle, locale: GuideLocale): bool
 export function guideArticleLocales(article: GuideArticle): GuideLocale[] {
   return GUIDE_LOCALES.filter((locale) => guideHasLocale(article, locale));
 }
+
+/** Unique body text (title, description, sections, answers, FAQ) in one content locale. */
+function localeContentLength(article: GuideArticle, key: Locale): number {
+  let length = 0;
+  for (const segment of new Set(localeSegments(article, key).filter((value) => value.trim()))) length += segment.length;
+  return length;
+}
+
+/**
+ * Minimum unique body text before a guide locale is kept in the index. Several early deep guides were
+ * padded with repeated boilerplate; with the padding removed they no longer carry enough of their
+ * own text, so they stay live and followed (`noindex, follow`, out of the sitemap and hreflang set)
+ * until the guide itself is rewritten.
+ */
+const GUIDE_DEPTH_MIN: Record<Locale, number> = { ko: 800, en: 1200, zh: 600, ja: 800 };
+
+export function guideMeetsDepth(article: GuideArticle, locale: GuideLocale): boolean {
+  const target = contentLocale(locale);
+  return localeContentLength(article, target) >= GUIDE_DEPTH_MIN[target];
+}
+
+/** Whether `/[lang]/guides/[slug]` should be indexed: real translation in that locale and enough body text. */
+export function guideIsIndexable(article: GuideArticle, locale: GuideLocale): boolean {
+  return guideHasLocale(article, locale) && guideMeetsDepth(article, locale);
+}
+
+export function guideIndexableLocales(article: GuideArticle): GuideLocale[] {
+  return GUIDE_LOCALES.filter((locale) => guideIsIndexable(article, locale));
+}

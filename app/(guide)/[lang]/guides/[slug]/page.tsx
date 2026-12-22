@@ -3,7 +3,7 @@ import { cacheLife } from "next/cache";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { guideByKo, type GuideStation } from "../../../../_lib/guide";
-import { ARTICLES_CHECKED, GUIDE_ARTICLES, guideArticle, guideArticleLocales, guideHasLocale, type GuideArticle } from "../../../../_lib/guideArticles";
+import { ARTICLES_CHECKED, GUIDE_ARTICLES, guideArticle, guideHasLocale, guideIndexableLocales, guideIsIndexable, type GuideArticle } from "../../../../_lib/guideArticles";
 import { BRAND, gt, tc } from "../../../../_lib/guideCopy";
 import { contentLocale, GUIDE_HREFLANGS, GUIDE_LANGUAGES, isGuideLocale, type GuideLocale } from "../../../../_lib/guideLocale";
 import {
@@ -38,22 +38,27 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/guides/[sl
   const { lang, article } = found;
   const title = `${gt(article.title, lang)} | ${lang === "en" ? "K-SUB" : gt(BRAND, lang)}`;
   const description = gt(article.description, lang);
-  const hasLocale = guideHasLocale(article, lang);
+  const indexable = guideIsIndexable(article, lang);
   const baseAlternates = guideAlternates(`/guides/${article.slug}`, lang) ?? {};
-  // Only list hreflang targets whose locale actually has a translation of this guide.
-  const available = new Set(guideArticleLocales(article).flatMap((code) => GUIDE_HREFLANGS[code]));
-  const alternates = {
-    ...baseAlternates,
-    languages: Object.fromEntries(
-      Object.entries(baseAlternates.languages ?? {}).filter(([hreflang]) => hreflang === "x-default" || available.has(hreflang)),
-    ),
-  };
+  // Only list hreflang targets whose locale actually has a translated, indexable guide.
+  const available = new Set(guideIndexableLocales(article).flatMap((code) => GUIDE_HREFLANGS[code]));
+  // An indexable locale lists only the hreflang targets that are indexable too; a noindex guide page
+  // keeps its self-canonical and drops the hreflang set so it never points search engines at noindex URLs.
+  const alternates = indexable
+    ? {
+        ...baseAlternates,
+        languages: Object.fromEntries(
+          Object.entries(baseAlternates.languages ?? {}).filter(([hreflang]) => hreflang === "x-default" || available.has(hreflang)),
+        ),
+      }
+    : { canonical: baseAlternates.canonical };
   return {
     title,
     description,
     alternates,
-    // Untranslated zh/ja pages currently show the English fallback — keep them out of the index.
-    robots: hasLocale ? { index: true, follow: true } : { index: false, follow: true },
+    // Untranslated zh/ja pages show the English fallback, and guides too thin to stand on their own
+    // stay reachable but out of the index (and out of the sitemap and hreflang set).
+    robots: indexable ? { index: true, follow: true } : { index: false, follow: true },
     openGraph: {
       type: "article",
       siteName: gt(BRAND, lang),

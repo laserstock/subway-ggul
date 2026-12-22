@@ -44,17 +44,112 @@ export const HOME_KEYWORDS = [
   "seoul subway guide",
 ];
 
-/** Shown on the English landing page; FAQPage data must match questions visible on the page. */
-export const HOME_FAQ_EN = [
-  {
-    question: "How to use Seoul Subway with heavy luggage?",
-    answer: "Check K-SUB for exact elevator exits and T-Locker storage locations at each station.",
-  },
-  {
-    question: "Are there restrooms inside Seoul subway ticket gates?",
-    answer: "K-SUB clearly marks whether station restrooms are inside or outside ticket gates.",
-  },
-];
+/** Shown on every guide home page; FAQPage data must match questions visible on the page. */
+export const HOME_FAQ: Record<Locale, { question: string; answer: string }[]> = {
+  ko: [
+    {
+      question: "서울 지하철 화장실은 개찰구 안에 있나요?",
+      answer:
+        "역마다 달라요. K-SUB 역 페이지에는 화장실이 개찰구 안인지 밖인지, 몇 층 어느 출구 쪽인지 표시돼 있어요. 개찰구 안 화장실이 있는 역을 찾으면 환승 중에도 개찰구를 나가지 않고 이용할 수 있어요.",
+    },
+    {
+      question: "캐리어·유모차가 있으면 엘리베이터 출구는 어떻게 찾나요?",
+      answer:
+        "역 페이지의 ‘계단 없는 이동(엘리베이터)’ 항목과 출구 카드에서 지상과 승강장을 엘리베이터로 오갈 수 있는 출구를 확인하세요.",
+    },
+    {
+      question: "물품보관함(T-Locker) 요금과 이용 시간은 어떻게 되나요?",
+      answer:
+        "T-Locker 소형은 평일 3시간 2,000원(주말·공휴일 2,800원)부터이고, 05:00~24:00 사이에 넣고 찾을 수 있어요. 역 페이지에서 보관함 위치와 개찰구 안/밖 여부, 대략의 칸 수, 유인 T-Luggage 데스크 유무를 확인할 수 있어요.",
+    },
+    {
+      question: "인천공항에서 서울역까지 지하철로 얼마나 걸리나요?",
+      answer:
+        "공항철도(AREX) 일반열차 기준 인천공항1터미널에서 서울역까지 약 59분(4,750원), 2터미널에서는 약 66분(5,350원)이에요. 직통열차는 약 43분에 13,000원이에요.",
+    },
+    {
+      question: "환승이 가장 빠른 칸·문 번호는 어떻게 확인하나요?",
+      answer: "역 페이지의 환승 표에서 노선별 추천 칸·문 번호와 개찰구 안 도보 시간을 확인할 수 있어요.",
+    },
+  ],
+  en: [
+    {
+      question: "Are restrooms inside Seoul subway ticket gates?",
+      answer:
+        "It depends on the station. K-SUB marks whether each restroom is inside or outside the ticket gates, its floor and which exit it sits near, so you can pick a station where the restroom is reachable mid-transfer without tapping out.",
+    },
+    {
+      question: "How do I find elevator exits for a suitcase or stroller?",
+      answer:
+        "Open the station’s Step-free (elevator) section and exit cards on K-SUB: they list the exits that connect the street and the platform by elevator.",
+    },
+    {
+      question: "How much are T-Locker lockers and when can I use them?",
+      answer:
+        "A small T-Locker costs ₩2,000 for 3 hours on weekdays (₩2,800 on weekends and holidays), and bags go in and out between 05:00 and 24:00. Each station page shows locker locations, whether they are inside or outside the gates, approximate slot counts and any staffed T-Luggage desk.",
+    },
+    {
+      question: "How long does the subway take from Incheon Airport to Seoul Station?",
+      answer:
+        "On the AREX all-stop train, about 59 minutes from Terminal 1 (₩4,750) and about 66 minutes from Terminal 2 (₩5,350). The non-stop express train takes about 43 minutes for ₩13,000.",
+    },
+    {
+      question: "How do I find the fastest transfer car and door?",
+      answer:
+        "The transfer table on each station page lists the recommended car and door for each line change and the walking time inside the paid area.",
+    },
+  ],
+  ja: [
+    {
+      question: "ソウル地下鉄のトイレは改札内にありますか？",
+      answer:
+        "駅によって異なります。K-SUBの駅ページには、トイレが改札内か改札外か、階数と近い出口が表示されています。改札内トイレのある駅を探せば、乗り換え途中でも改札を出ずに利用できます。",
+    },
+    {
+      question: "スーツケースやベビーカーがあるとき、エレベーター出口はどこで確認できますか？",
+      answer: "駅ページの「段差のない移動（エレベーター）」欄と出口カードで、地上とホームをエレベーターで結ぶ出口を確認できます。",
+    },
+    {
+      question: "コインロッカー（T-Locker）の料金と利用時間は？",
+      answer:
+        "T-Lockerの小型は平日3時間2,000ウォン（週末・祝日2,800ウォン）からで、05:00〜24:00の間に預け入れ・取り出しができます。駅ページで設置場所、改札の内外、おおよその収納数、有人のT-Luggageカウンターの有無を確認できます。",
+    },
+    {
+      question: "仁川空港からソウル駅まで地下鉄でどのくらいかかりますか？",
+      answer:
+        "空港鉄道（AREX）一般列車で、仁川空港第1ターミナルからソウル駅まで約59分（4,750ウォン）、第2ターミナルから約66分（5,350ウォン）です。直通列車は約43分で13,000ウォンです。",
+    },
+    {
+      question: "乗り換えが最も早い号車・ドア番号はどこで確認できますか？",
+      answer: "駅ページの乗り換え表で、路線ごとのおすすめ号車・ドア番号と改札内の徒歩時間を確認できます。",
+    },
+  ],
+  zh: [
+    {
+      question: "首尔地铁的洗手间在检票口内吗？",
+      answer:
+        "因车站而异。K-SUB 车站页面会标明洗手间位于检票口内还是检票口外、所在楼层以及靠近哪个出口，方便您找检票口内有洗手间的车站，换乘途中无需刷卡出站。",
+    },
+    {
+      question: "带行李箱或婴儿车时，在哪里查看电梯出口？",
+      answer: "可在车站页面的“无障碍通行（电梯）”栏目和出口卡片中查看连接地面与站台的电梯出口。",
+    },
+    {
+      question: "T-Locker 储物柜的价格和使用时间是什么？",
+      answer:
+        "T-Locker 小号柜平日 3 小时 2,000 韩元起（周末及公休日 2,800 韩元），可在 05:00～24:00 之间存取。车站页面会列出储物柜位置、在检票口内还是外、大致格数以及是否有人工 T-Luggage 柜台。",
+    },
+    {
+      question: "从仁川机场坐地铁到首尔站要多久？",
+      answer:
+        "乘机场铁路（AREX）普通列车，仁川机场第1航站楼到首尔站约 59 分钟（4,750 韩元），第2航站楼约 66 分钟（5,350 韩元）。直达列车约 43 分钟，票价 13,000 韩元。",
+    },
+    {
+      question: "怎样查看换乘最快的车厢和车门？",
+      answer: "车站页面的换乘表中列出了各线路换乘时推荐的车厢、车门以及检票口内的步行时间。",
+    },
+  ],
+};
 
 export const COPY = {
   homeTitle: {
