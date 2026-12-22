@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import GoogleSeoSchema from "../_components/GoogleSeoSchema";
 import HomeScreen from "../_components/HomeScreen";
+import HomeWebGuide, { ROOT_FAQ_KO } from "../_components/HomeWebGuide";
 import { HOME_KEYWORDS } from "../_lib/guideCopy";
 import {
   SITE_BRAND_DESCRIPTION,
@@ -30,11 +32,13 @@ export const metadata: Metadata = {
   },
 };
 
-export default function Home() {
+export default function Home(): ReactNode {
   return (
     <>
-      <GoogleSeoSchema url={`${SITE_URL}/`} inLanguage="ko" />
+      <GoogleSeoSchema url={`${SITE_URL}/`} inLanguage="ko" faq={ROOT_FAQ_KO} />
       <HomeScreen />
+      {/* Server-rendered, below-the-fold Korean guide content for web visitors and crawlers; hidden in the app shell. */}
+      <HomeWebGuide />
     </>
   );
 }

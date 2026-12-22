@@ -1,4 +1,8 @@
-/** Long-form AdSense/recovery guides (paired with the original four seed articles). */
+/**
+ * Extra deep guides paired with the seed articles. The repeated boilerplate that used to pad each
+ * section was removed; guides that no longer carry enough of their own text are gated out of the
+ * index by `guideIsIndexable` in `guideArticles.ts` until they are rewritten.
+ */
 export const GUIDE_ARTICLES_DEEP = [
   {
     slug: "late-night-last-train",
@@ -143,16 +147,10 @@ export const GUIDE_ARTICLES_DEEP = [
         },
         paragraphs: [
           {
-            ko: "같은 환승역이라도 칸·문에 따라 도보가 1~5분 차이 나요. K-SUB 역 페이지의 빠른 환승 칸/문과 도보 초를 출발 전에 메모하세요. 출퇴근 시간에는 그 차이가 두 배로 벌어져요. 이 가이드는 여행자가 현장에서 바로 판단할 수 있도록 출구·환승·시설 기준으로 작성했으며, 역별 상세는 K-SUB 역 페이지의 화장실·보관함·엘리베이터·환승 칸 정보와 함께 보시면 더 정확해요. 운영 시간·요금·막차는 시기에 따라 바뀔 수 있으니 출발 직전 공식 안내와 함께 확인하세요.",
-            en: "Even at the same station, car and door choice can change the walk by 1–5 minutes. Note K-SUB’s fastest car/door and walk seconds before you ride—rush hour doubles the gap. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            zh: "Even at the same station, car and door choice can change the walk by 1–5 minutes. Note K-SUB’s fastest car/door and walk seconds before you ride—rush hour doubles the gap. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            ja: "Even at the same station, car and door choice can change the walk by 1–5 minutes. Note K-SUB’s fastest car/door and walk seconds before you ride—rush hour doubles the gap. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go."
-          },
-          {
-            ko: "관련 역을 미리 북마크해 두면 지하에서 신호가 약할 때도 스크린샷으로 출구 번호와 개찰 안 시설을 확인할 수 있어요. 캐리어·유모차가 있다면 피크 시간을 피하고 엘리베이터 동선을 우선하세요. 문의나 오류 제보는 K-SUB 문의 페이지의 운영 이메일로 보내 주시면 데이터 개선에 반영합니다.",
-            en: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            zh: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            ja: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset."
+            ko: "같은 환승역이라도 칸·문에 따라 도보가 1~5분 차이 나요. K-SUB 역 페이지의 빠른 환승 칸/문과 도보 초를 출발 전에 메모하세요. 출퇴근 시간에는 그 차이가 두 배로 벌어져요.",
+            en: "Even at the same station, car and door choice can change the walk by 1–5 minutes. Note K-SUB’s fastest car/door and walk seconds before you ride—rush hour doubles the gap.",
+            zh: "Even at the same station, car and door choice can change the walk by 1–5 minutes. Note K-SUB’s fastest car/door and walk seconds before you ride—rush hour doubles the gap.",
+            ja: "Even at the same station, car and door choice can change the walk by 1–5 minutes. Note K-SUB’s fastest car/door and walk seconds before you ride—rush hour doubles the gap."
           }
         ]
       },
@@ -165,16 +163,10 @@ export const GUIDE_ARTICLES_DEEP = [
         },
         paragraphs: [
           {
-            ko: "대부분 환승은 개찰구 안에서 이뤄져요. 개찰을 나가면 환승 할인이 끊기고 다시 찍어야 해요. 화장실이 급하면 환승 전에 개찰 안 화장실 위치를 K-SUB에서 확인하세요. 이 가이드는 여행자가 현장에서 바로 판단할 수 있도록 출구·환승·시설 기준으로 작성했으며, 역별 상세는 K-SUB 역 페이지의 화장실·보관함·엘리베이터·환승 칸 정보와 함께 보시면 더 정확해요. 운영 시간·요금·막차는 시기에 따라 바뀔 수 있으니 출발 직전 공식 안내와 함께 확인하세요.",
-            en: "Most transfers stay inside the fare gates. Leaving the gates breaks the transfer discount. If you need a restroom, check K-SUB for inside-gate toilets before you change lines. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            zh: "Most transfers stay inside the fare gates. Leaving the gates breaks the transfer discount. If you need a restroom, check K-SUB for inside-gate toilets before you change lines. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            ja: "Most transfers stay inside the fare gates. Leaving the gates breaks the transfer discount. If you need a restroom, check K-SUB for inside-gate toilets before you change lines. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go."
-          },
-          {
-            ko: "관련 역을 미리 북마크해 두면 지하에서 신호가 약할 때도 스크린샷으로 출구 번호와 개찰 안 시설을 확인할 수 있어요. 캐리어·유모차가 있다면 피크 시간을 피하고 엘리베이터 동선을 우선하세요. 문의나 오류 제보는 K-SUB 문의 페이지의 운영 이메일로 보내 주시면 데이터 개선에 반영합니다.",
-            en: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            zh: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            ja: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset."
+            ko: "대부분 환승은 개찰구 안에서 이뤄져요. 개찰을 나가면 환승 할인이 끊기고 다시 찍어야 해요. 화장실이 급하면 환승 전에 개찰 안 화장실 위치를 K-SUB에서 확인하세요.",
+            en: "Most transfers stay inside the fare gates. Leaving the gates breaks the transfer discount. If you need a restroom, check K-SUB for inside-gate toilets before you change lines.",
+            zh: "Most transfers stay inside the fare gates. Leaving the gates breaks the transfer discount. If you need a restroom, check K-SUB for inside-gate toilets before you change lines.",
+            ja: "Most transfers stay inside the fare gates. Leaving the gates breaks the transfer discount. If you need a restroom, check K-SUB for inside-gate toilets before you change lines."
           }
         ]
       },
@@ -187,16 +179,10 @@ export const GUIDE_ARTICLES_DEEP = [
         },
         paragraphs: [
           {
-            ko: "환승 통로에 계단만 있는 구간이 있어요. 무장애 엘리베이터 동선이 표시된 역을 우선하고, 안 되면 한 정거장 옆에서 갈아타는 우회가 더 빠를 때도 있어요. 이 가이드는 여행자가 현장에서 바로 판단할 수 있도록 출구·환승·시설 기준으로 작성했으며, 역별 상세는 K-SUB 역 페이지의 화장실·보관함·엘리베이터·환승 칸 정보와 함께 보시면 더 정확해요. 운영 시간·요금·막차는 시기에 따라 바뀔 수 있으니 출발 직전 공식 안내와 함께 확인하세요.",
-            en: "Some transfer corridors are stairs-only. Prefer stations with verified elevator routes; sometimes transferring one stop away is faster than forcing a stairs corridor. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            zh: "Some transfer corridors are stairs-only. Prefer stations with verified elevator routes; sometimes transferring one stop away is faster than forcing a stairs corridor. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            ja: "Some transfer corridors are stairs-only. Prefer stations with verified elevator routes; sometimes transferring one stop away is faster than forcing a stairs corridor. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go."
-          },
-          {
-            ko: "관련 역을 미리 북마크해 두면 지하에서 신호가 약할 때도 스크린샷으로 출구 번호와 개찰 안 시설을 확인할 수 있어요. 캐리어·유모차가 있다면 피크 시간을 피하고 엘리베이터 동선을 우선하세요. 문의나 오류 제보는 K-SUB 문의 페이지의 운영 이메일로 보내 주시면 데이터 개선에 반영합니다.",
-            en: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            zh: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            ja: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset."
+            ko: "환승 통로에 계단만 있는 구간이 있어요. 무장애 엘리베이터 동선이 표시된 역을 우선하고, 안 되면 한 정거장 옆에서 갈아타는 우회가 더 빠를 때도 있어요.",
+            en: "Some transfer corridors are stairs-only. Prefer stations with verified elevator routes; sometimes transferring one stop away is faster than forcing a stairs corridor.",
+            zh: "Some transfer corridors are stairs-only. Prefer stations with verified elevator routes; sometimes transferring one stop away is faster than forcing a stairs corridor.",
+            ja: "Some transfer corridors are stairs-only. Prefer stations with verified elevator routes; sometimes transferring one stop away is faster than forcing a stairs corridor."
           }
         ]
       },
@@ -209,16 +195,10 @@ export const GUIDE_ARTICLES_DEEP = [
         },
         paragraphs: [
           {
-            ko: "종로3가·신도림·왕십리·고속터미널·공덕은 노선이 많아 표지판을 천천히 읽어야 해요. 첫 방문이면 여유 시간 10분을 더 잡고, K-SUB에서 행선 방면 문구를 미리 한국어로 저장해 두세요. 이 가이드는 여행자가 현장에서 바로 판단할 수 있도록 출구·환승·시설 기준으로 작성했으며, 역별 상세는 K-SUB 역 페이지의 화장실·보관함·엘리베이터·환승 칸 정보와 함께 보시면 더 정확해요. 운영 시간·요금·막차는 시기에 따라 바뀔 수 있으니 출발 직전 공식 안내와 함께 확인하세요.",
-            en: "Jongno 3-ga, Sindorim, Wangsimni, Express Bus Terminal and Gongdeok pack many lines—read signs slowly. Add 10 spare minutes on a first visit and save the Korean direction text from K-SUB. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            zh: "Jongno 3-ga, Sindorim, Wangsimni, Express Bus Terminal and Gongdeok pack many lines—read signs slowly. Add 10 spare minutes on a first visit and save the Korean direction text from K-SUB. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            ja: "Jongno 3-ga, Sindorim, Wangsimni, Express Bus Terminal and Gongdeok pack many lines—read signs slowly. Add 10 spare minutes on a first visit and save the Korean direction text from K-SUB. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go."
-          },
-          {
-            ko: "관련 역을 미리 북마크해 두면 지하에서 신호가 약할 때도 스크린샷으로 출구 번호와 개찰 안 시설을 확인할 수 있어요. 캐리어·유모차가 있다면 피크 시간을 피하고 엘리베이터 동선을 우선하세요. 문의나 오류 제보는 K-SUB 문의 페이지의 운영 이메일로 보내 주시면 데이터 개선에 반영합니다.",
-            en: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            zh: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            ja: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset."
+            ko: "종로3가·신도림·왕십리·고속터미널·공덕은 노선이 많아 표지판을 천천히 읽어야 해요. 첫 방문이면 여유 시간 10분을 더 잡고, K-SUB에서 행선 방면 문구를 미리 한국어로 저장해 두세요.",
+            en: "Jongno 3-ga, Sindorim, Wangsimni, Express Bus Terminal and Gongdeok pack many lines—read signs slowly. Add 10 spare minutes on a first visit and save the Korean direction text from K-SUB.",
+            zh: "Jongno 3-ga, Sindorim, Wangsimni, Express Bus Terminal and Gongdeok pack many lines—read signs slowly. Add 10 spare minutes on a first visit and save the Korean direction text from K-SUB.",
+            ja: "Jongno 3-ga, Sindorim, Wangsimni, Express Bus Terminal and Gongdeok pack many lines—read signs slowly. Add 10 spare minutes on a first visit and save the Korean direction text from K-SUB."
           }
         ]
       }
@@ -267,16 +247,10 @@ export const GUIDE_ARTICLES_DEEP = [
         },
         paragraphs: [
           {
-            ko: "명동은 출구가 많아 숙소·백화점 방면을 미리 정해야 해요. 캐리어면 엘리베이터 출구를 우선하고, 쇼핑 전에는 회현·명동 인근 보관함도 함께 보세요. 회현 러너지원공간은 5번 개찰구 안이라는 점도 기억하세요. 이 가이드는 여행자가 현장에서 바로 판단할 수 있도록 출구·환승·시설 기준으로 작성했으며, 역별 상세는 K-SUB 역 페이지의 화장실·보관함·엘리베이터·환승 칸 정보와 함께 보시면 더 정확해요. 운영 시간·요금·막차는 시기에 따라 바뀔 수 있으니 출발 직전 공식 안내와 함께 확인하세요.",
-            en: "Myeongdong has many exits—pick the hotel/department side first. With luggage, prefer elevator exits and check nearby lockers at Hoehyeon/Myeongdong. Hoehyeon’s runner space sits inside Gate 5. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            zh: "Myeongdong has many exits—pick the hotel/department side first. With luggage, prefer elevator exits and check nearby lockers at Hoehyeon/Myeongdong. Hoehyeon’s runner space sits inside Gate 5. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            ja: "Myeongdong has many exits—pick the hotel/department side first. With luggage, prefer elevator exits and check nearby lockers at Hoehyeon/Myeongdong. Hoehyeon’s runner space sits inside Gate 5. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go."
-          },
-          {
-            ko: "관련 역을 미리 북마크해 두면 지하에서 신호가 약할 때도 스크린샷으로 출구 번호와 개찰 안 시설을 확인할 수 있어요. 캐리어·유모차가 있다면 피크 시간을 피하고 엘리베이터 동선을 우선하세요. 문의나 오류 제보는 K-SUB 문의 페이지의 운영 이메일로 보내 주시면 데이터 개선에 반영합니다.",
-            en: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            zh: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            ja: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset."
+            ko: "명동은 출구가 많아 숙소·백화점 방면을 미리 정해야 해요. 캐리어면 엘리베이터 출구를 우선하고, 쇼핑 전에는 회현·명동 인근 보관함도 함께 보세요. 회현 러너지원공간은 5번 개찰구 안이라는 점도 기억하세요.",
+            en: "Myeongdong has many exits—pick the hotel/department side first. With luggage, prefer elevator exits and check nearby lockers at Hoehyeon/Myeongdong. Hoehyeon’s runner space sits inside Gate 5.",
+            zh: "Myeongdong has many exits—pick the hotel/department side first. With luggage, prefer elevator exits and check nearby lockers at Hoehyeon/Myeongdong. Hoehyeon’s runner space sits inside Gate 5.",
+            ja: "Myeongdong has many exits—pick the hotel/department side first. With luggage, prefer elevator exits and check nearby lockers at Hoehyeon/Myeongdong. Hoehyeon’s runner space sits inside Gate 5."
           }
         ]
       },
@@ -289,16 +263,10 @@ export const GUIDE_ARTICLES_DEEP = [
         },
         paragraphs: [
           {
-            ko: "공항철도·2·경의중앙이 만나 환승 거리가 길어요. 연남·메인스트리트·공항철도 방면 출구가 달라서, 숙소 주소를 기준으로 출구 번호를 고르세요. 밤에는 막차와 엘리베이터 줄을 함께 계산하세요. 이 가이드는 여행자가 현장에서 바로 판단할 수 있도록 출구·환승·시설 기준으로 작성했으며, 역별 상세는 K-SUB 역 페이지의 화장실·보관함·엘리베이터·환승 칸 정보와 함께 보시면 더 정확해요. 운영 시간·요금·막차는 시기에 따라 바뀔 수 있으니 출발 직전 공식 안내와 함께 확인하세요.",
-            en: "AREX, Line 2 and Gyeongui–Jungang meet with long walks. Exits differ for Yeonnam, the main street and AREX—match your hotel address. At night, budget both last trains and elevator queues. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            zh: "AREX, Line 2 and Gyeongui–Jungang meet with long walks. Exits differ for Yeonnam, the main street and AREX—match your hotel address. At night, budget both last trains and elevator queues. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            ja: "AREX, Line 2 and Gyeongui–Jungang meet with long walks. Exits differ for Yeonnam, the main street and AREX—match your hotel address. At night, budget both last trains and elevator queues. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go."
-          },
-          {
-            ko: "관련 역을 미리 북마크해 두면 지하에서 신호가 약할 때도 스크린샷으로 출구 번호와 개찰 안 시설을 확인할 수 있어요. 캐리어·유모차가 있다면 피크 시간을 피하고 엘리베이터 동선을 우선하세요. 문의나 오류 제보는 K-SUB 문의 페이지의 운영 이메일로 보내 주시면 데이터 개선에 반영합니다.",
-            en: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            zh: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            ja: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset."
+            ko: "공항철도·2·경의중앙이 만나 환승 거리가 길어요. 연남·메인스트리트·공항철도 방면 출구가 달라서, 숙소 주소를 기준으로 출구 번호를 고르세요. 밤에는 막차와 엘리베이터 줄을 함께 계산하세요.",
+            en: "AREX, Line 2 and Gyeongui–Jungang meet with long walks. Exits differ for Yeonnam, the main street and AREX—match your hotel address. At night, budget both last trains and elevator queues.",
+            zh: "AREX, Line 2 and Gyeongui–Jungang meet with long walks. Exits differ for Yeonnam, the main street and AREX—match your hotel address. At night, budget both last trains and elevator queues.",
+            ja: "AREX, Line 2 and Gyeongui–Jungang meet with long walks. Exits differ for Yeonnam, the main street and AREX—match your hotel address. At night, budget both last trains and elevator queues."
           }
         ]
       },
@@ -311,16 +279,10 @@ export const GUIDE_ARTICLES_DEEP = [
         },
         paragraphs: [
           {
-            ko: "강남역은 지하상가와 출구가 미로처럼 이어져요. 테헤란로·강남대로·신논현(9호선) 방향을 먼저 정하면 헤매는 시간이 줄어요. 출근 시간대는 에스컬레이터 정체가 심하니 엘리베이터 동선을 대안으로 두세요. 이 가이드는 여행자가 현장에서 바로 판단할 수 있도록 출구·환승·시설 기준으로 작성했으며, 역별 상세는 K-SUB 역 페이지의 화장실·보관함·엘리베이터·환승 칸 정보와 함께 보시면 더 정확해요. 운영 시간·요금·막차는 시기에 따라 바뀔 수 있으니 출발 직전 공식 안내와 함께 확인하세요.",
-            en: "Gangnam’s exits and underground malls form a maze. Decide Teheran-ro vs Gangnam-daero vs Sinnonhyeon (Line 9) first. Morning escalators jam—keep an elevator route as backup. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            zh: "Gangnam’s exits and underground malls form a maze. Decide Teheran-ro vs Gangnam-daero vs Sinnonhyeon (Line 9) first. Morning escalators jam—keep an elevator route as backup. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            ja: "Gangnam’s exits and underground malls form a maze. Decide Teheran-ro vs Gangnam-daero vs Sinnonhyeon (Line 9) first. Morning escalators jam—keep an elevator route as backup. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go."
-          },
-          {
-            ko: "관련 역을 미리 북마크해 두면 지하에서 신호가 약할 때도 스크린샷으로 출구 번호와 개찰 안 시설을 확인할 수 있어요. 캐리어·유모차가 있다면 피크 시간을 피하고 엘리베이터 동선을 우선하세요. 문의나 오류 제보는 K-SUB 문의 페이지의 운영 이메일로 보내 주시면 데이터 개선에 반영합니다.",
-            en: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            zh: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            ja: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset."
+            ko: "강남역은 지하상가와 출구가 미로처럼 이어져요. 테헤란로·강남대로·신논현(9호선) 방향을 먼저 정하면 헤매는 시간이 줄어요. 출근 시간대는 에스컬레이터 정체가 심하니 엘리베이터 동선을 대안으로 두세요.",
+            en: "Gangnam’s exits and underground malls form a maze. Decide Teheran-ro vs Gangnam-daero vs Sinnonhyeon (Line 9) first. Morning escalators jam—keep an elevator route as backup.",
+            zh: "Gangnam’s exits and underground malls form a maze. Decide Teheran-ro vs Gangnam-daero vs Sinnonhyeon (Line 9) first. Morning escalators jam—keep an elevator route as backup.",
+            ja: "Gangnam’s exits and underground malls form a maze. Decide Teheran-ro vs Gangnam-daero vs Sinnonhyeon (Line 9) first. Morning escalators jam—keep an elevator route as backup."
           }
         ]
       },
@@ -333,16 +295,10 @@ export const GUIDE_ARTICLES_DEEP = [
         },
         paragraphs: [
           {
-            ko: "출구 번호 → 엘리베이터 여부 → 개찰 안 화장실 → 보관함 순으로 보면 실패가 적어요. K-SUB 각 역 페이지에 이 순서가 이미 정리돼 있어요. 이 가이드는 여행자가 현장에서 바로 판단할 수 있도록 출구·환승·시설 기준으로 작성했으며, 역별 상세는 K-SUB 역 페이지의 화장실·보관함·엘리베이터·환승 칸 정보와 함께 보시면 더 정확해요. 운영 시간·요금·막차는 시기에 따라 바뀔 수 있으니 출발 직전 공식 안내와 함께 확인하세요.",
-            en: "Follow exit number → elevator → inside-gate restroom → lockers. K-SUB station pages already list that order. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            zh: "Follow exit number → elevator → inside-gate restroom → lockers. K-SUB station pages already list that order. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            ja: "Follow exit number → elevator → inside-gate restroom → lockers. K-SUB station pages already list that order. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go."
-          },
-          {
-            ko: "관련 역을 미리 북마크해 두면 지하에서 신호가 약할 때도 스크린샷으로 출구 번호와 개찰 안 시설을 확인할 수 있어요. 캐리어·유모차가 있다면 피크 시간을 피하고 엘리베이터 동선을 우선하세요. 문의나 오류 제보는 K-SUB 문의 페이지의 운영 이메일로 보내 주시면 데이터 개선에 반영합니다.",
-            en: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            zh: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            ja: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset."
+            ko: "출구 번호 → 엘리베이터 여부 → 개찰 안 화장실 → 보관함 순으로 보면 실패가 적어요. K-SUB 각 역 페이지에 이 순서가 이미 정리돼 있어요.",
+            en: "Follow exit number → elevator → inside-gate restroom → lockers. K-SUB station pages already list that order.",
+            zh: "Follow exit number → elevator → inside-gate restroom → lockers. K-SUB station pages already list that order.",
+            ja: "Follow exit number → elevator → inside-gate restroom → lockers. K-SUB station pages already list that order."
           }
         ]
       }
@@ -391,16 +347,10 @@ export const GUIDE_ARTICLES_DEEP = [
         },
         paragraphs: [
           {
-            ko: "모든 출구에 엘리베이터가 있는 것은 아니에요. K-SUB 역 페이지의 무장애/엘리베이터 항목에서 지상~승강장 연결 출구를 먼저 고르고, 그다음 숙소 방향을 맞추세요. 이 가이드는 여행자가 현장에서 바로 판단할 수 있도록 출구·환승·시설 기준으로 작성했으며, 역별 상세는 K-SUB 역 페이지의 화장실·보관함·엘리베이터·환승 칸 정보와 함께 보시면 더 정확해요. 운영 시간·요금·막차는 시기에 따라 바뀔 수 있으니 출발 직전 공식 안내와 함께 확인하세요.",
-            en: "Not every exit has an elevator. On K-SUB, pick a street-to-platform elevator exit first, then match your hotel direction. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            zh: "Not every exit has an elevator. On K-SUB, pick a street-to-platform elevator exit first, then match your hotel direction. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            ja: "Not every exit has an elevator. On K-SUB, pick a street-to-platform elevator exit first, then match your hotel direction. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go."
-          },
-          {
-            ko: "관련 역을 미리 북마크해 두면 지하에서 신호가 약할 때도 스크린샷으로 출구 번호와 개찰 안 시설을 확인할 수 있어요. 캐리어·유모차가 있다면 피크 시간을 피하고 엘리베이터 동선을 우선하세요. 문의나 오류 제보는 K-SUB 문의 페이지의 운영 이메일로 보내 주시면 데이터 개선에 반영합니다.",
-            en: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            zh: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            ja: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset."
+            ko: "모든 출구에 엘리베이터가 있는 것은 아니에요. K-SUB 역 페이지의 무장애/엘리베이터 항목에서 지상~승강장 연결 출구를 먼저 고르고, 그다음 숙소 방향을 맞추세요.",
+            en: "Not every exit has an elevator. On K-SUB, pick a street-to-platform elevator exit first, then match your hotel direction.",
+            zh: "Not every exit has an elevator. On K-SUB, pick a street-to-platform elevator exit first, then match your hotel direction.",
+            ja: "Not every exit has an elevator. On K-SUB, pick a street-to-platform elevator exit first, then match your hotel direction."
           }
         ]
       },
@@ -413,16 +363,10 @@ export const GUIDE_ARTICLES_DEEP = [
         },
         paragraphs: [
           {
-            ko: "환승만 계단·에스컬레이터인 역이 있어요. 그럴 때는 한 역 더 가서 엘리베이터 환승이 되는 역을 쓰거나, 지상으로 나와 버스를 섞는 편이 나을 수 있어요. 이 가이드는 여행자가 현장에서 바로 판단할 수 있도록 출구·환승·시설 기준으로 작성했으며, 역별 상세는 K-SUB 역 페이지의 화장실·보관함·엘리베이터·환승 칸 정보와 함께 보시면 더 정확해요. 운영 시간·요금·막차는 시기에 따라 바뀔 수 있으니 출발 직전 공식 안내와 함께 확인하세요.",
-            en: "Some transfers are stairs/escalator only. Riding one extra stop for an elevator transfer—or mixing a bus aboveground—can be kinder. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            zh: "Some transfers are stairs/escalator only. Riding one extra stop for an elevator transfer—or mixing a bus aboveground—can be kinder. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            ja: "Some transfers are stairs/escalator only. Riding one extra stop for an elevator transfer—or mixing a bus aboveground—can be kinder. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go."
-          },
-          {
-            ko: "관련 역을 미리 북마크해 두면 지하에서 신호가 약할 때도 스크린샷으로 출구 번호와 개찰 안 시설을 확인할 수 있어요. 캐리어·유모차가 있다면 피크 시간을 피하고 엘리베이터 동선을 우선하세요. 문의나 오류 제보는 K-SUB 문의 페이지의 운영 이메일로 보내 주시면 데이터 개선에 반영합니다.",
-            en: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            zh: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            ja: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset."
+            ko: "환승만 계단·에스컬레이터인 역이 있어요. 그럴 때는 한 역 더 가서 엘리베이터 환승이 되는 역을 쓰거나, 지상으로 나와 버스를 섞는 편이 나을 수 있어요.",
+            en: "Some transfers are stairs/escalator only. Riding one extra stop for an elevator transfer—or mixing a bus aboveground—can be kinder.",
+            zh: "Some transfers are stairs/escalator only. Riding one extra stop for an elevator transfer—or mixing a bus aboveground—can be kinder.",
+            ja: "Some transfers are stairs/escalator only. Riding one extra stop for an elevator transfer—or mixing a bus aboveground—can be kinder."
           }
         ]
       },
@@ -435,16 +379,10 @@ export const GUIDE_ARTICLES_DEEP = [
         },
         paragraphs: [
           {
-            ko: "출근·퇴근 시간에는 엘리베이터 앞이 가장 붐벼요. 가능하면 10–16시 이동을 권장하고, 유모차는 접을 수 있게 준비하세요. 이 가이드는 여행자가 현장에서 바로 판단할 수 있도록 출구·환승·시설 기준으로 작성했으며, 역별 상세는 K-SUB 역 페이지의 화장실·보관함·엘리베이터·환승 칸 정보와 함께 보시면 더 정확해요. 운영 시간·요금·막차는 시기에 따라 바뀔 수 있으니 출발 직전 공식 안내와 함께 확인하세요.",
-            en: "Elevators jam hardest at commute peaks. Travel 10:00–16:00 when you can, and be ready to fold a stroller. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            zh: "Elevators jam hardest at commute peaks. Travel 10:00–16:00 when you can, and be ready to fold a stroller. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            ja: "Elevators jam hardest at commute peaks. Travel 10:00–16:00 when you can, and be ready to fold a stroller. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go."
-          },
-          {
-            ko: "관련 역을 미리 북마크해 두면 지하에서 신호가 약할 때도 스크린샷으로 출구 번호와 개찰 안 시설을 확인할 수 있어요. 캐리어·유모차가 있다면 피크 시간을 피하고 엘리베이터 동선을 우선하세요. 문의나 오류 제보는 K-SUB 문의 페이지의 운영 이메일로 보내 주시면 데이터 개선에 반영합니다.",
-            en: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            zh: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            ja: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset."
+            ko: "출근·퇴근 시간에는 엘리베이터 앞이 가장 붐벼요. 가능하면 10–16시 이동을 권장하고, 유모차는 접을 수 있게 준비하세요.",
+            en: "Elevators jam hardest at commute peaks. Travel 10:00–16:00 when you can, and be ready to fold a stroller.",
+            zh: "Elevators jam hardest at commute peaks. Travel 10:00–16:00 when you can, and be ready to fold a stroller.",
+            ja: "Elevators jam hardest at commute peaks. Travel 10:00–16:00 when you can, and be ready to fold a stroller."
           }
         ]
       },
@@ -457,16 +395,10 @@ export const GUIDE_ARTICLES_DEEP = [
         },
         paragraphs: [
           {
-            ko: "휠체어·대형 유모차는 역무원 호출 버튼이나 안내센터를 활용하세요. 영어가 어려우면 스마트폰에 목적 역 한국어 이름을 보여 주는 것만으로도 충분할 때가 많아요. 이 가이드는 여행자가 현장에서 바로 판단할 수 있도록 출구·환승·시설 기준으로 작성했으며, 역별 상세는 K-SUB 역 페이지의 화장실·보관함·엘리베이터·환승 칸 정보와 함께 보시면 더 정확해요. 운영 시간·요금·막차는 시기에 따라 바뀔 수 있으니 출발 직전 공식 안내와 함께 확인하세요.",
-            en: "Use staff call buttons or information centers for wheelchairs and large strollers. Showing the Korean station name on your phone often works when English is limited. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            zh: "Use staff call buttons or information centers for wheelchairs and large strollers. Showing the Korean station name on your phone often works when English is limited. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            ja: "Use staff call buttons or information centers for wheelchairs and large strollers. Showing the Korean station name on your phone often works when English is limited. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go."
-          },
-          {
-            ko: "관련 역을 미리 북마크해 두면 지하에서 신호가 약할 때도 스크린샷으로 출구 번호와 개찰 안 시설을 확인할 수 있어요. 캐리어·유모차가 있다면 피크 시간을 피하고 엘리베이터 동선을 우선하세요. 문의나 오류 제보는 K-SUB 문의 페이지의 운영 이메일로 보내 주시면 데이터 개선에 반영합니다.",
-            en: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            zh: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            ja: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset."
+            ko: "휠체어·대형 유모차는 역무원 호출 버튼이나 안내센터를 활용하세요. 영어가 어려우면 스마트폰에 목적 역 한국어 이름을 보여 주는 것만으로도 충분할 때가 많아요.",
+            en: "Use staff call buttons or information centers for wheelchairs and large strollers. Showing the Korean station name on your phone often works when English is limited.",
+            zh: "Use staff call buttons or information centers for wheelchairs and large strollers. Showing the Korean station name on your phone often works when English is limited.",
+            ja: "Use staff call buttons or information centers for wheelchairs and large strollers. Showing the Korean station name on your phone often works when English is limited."
           }
         ]
       }
@@ -1273,16 +1205,10 @@ export const GUIDE_ARTICLES_DEEP = [
         },
         paragraphs: [
           {
-            ko: "가능한 한 개찰 안 환승으로 이동하면 우산 없이도 구간을 이을 수 있어요. 지상 버스 환승이 필요하면 역 출구의 처마·지하연결 여부를 K-SUB·지도로 확인하세요. 이 가이드는 여행자가 현장에서 바로 판단할 수 있도록 출구·환승·시설 기준으로 작성했으며, 역별 상세는 K-SUB 역 페이지의 화장실·보관함·엘리베이터·환승 칸 정보와 함께 보시면 더 정확해요. 운영 시간·요금·막차는 시기에 따라 바뀔 수 있으니 출발 직전 공식 안내와 함께 확인하세요.",
-            en: "Paid-area transfers keep you covered. If you must meet a bus, check whether the exit has a canopy or underground link. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            zh: "Paid-area transfers keep you covered. If you must meet a bus, check whether the exit has a canopy or underground link. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            ja: "Paid-area transfers keep you covered. If you must meet a bus, check whether the exit has a canopy or underground link. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go."
-          },
-          {
-            ko: "관련 역을 미리 북마크해 두면 지하에서 신호가 약할 때도 스크린샷으로 출구 번호와 개찰 안 시설을 확인할 수 있어요. 캐리어·유모차가 있다면 피크 시간을 피하고 엘리베이터 동선을 우선하세요. 문의나 오류 제보는 K-SUB 문의 페이지의 운영 이메일로 보내 주시면 데이터 개선에 반영합니다.",
-            en: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            zh: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            ja: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset."
+            ko: "가능한 한 개찰 안 환승으로 이동하면 우산 없이도 구간을 이을 수 있어요. 지상 버스 환승이 필요하면 역 출구의 처마·지하연결 여부를 K-SUB·지도로 확인하세요.",
+            en: "Paid-area transfers keep you covered. If you must meet a bus, check whether the exit has a canopy or underground link.",
+            zh: "Paid-area transfers keep you covered. If you must meet a bus, check whether the exit has a canopy or underground link.",
+            ja: "Paid-area transfers keep you covered. If you must meet a bus, check whether the exit has a canopy or underground link."
           }
         ]
       },
@@ -1295,16 +1221,10 @@ export const GUIDE_ARTICLES_DEEP = [
         },
         paragraphs: [
           {
-            ko: "강남·잠실·고속터미널 등은 지하상가가 길어 비를 피하며 이동하기 좋아요. 출구 번호만 보고 지상으로 바로 나가지 말고, 지하 안내도를 한 번 더 보세요. 이 가이드는 여행자가 현장에서 바로 판단할 수 있도록 출구·환승·시설 기준으로 작성했으며, 역별 상세는 K-SUB 역 페이지의 화장실·보관함·엘리베이터·환승 칸 정보와 함께 보시면 더 정확해요. 운영 시간·요금·막차는 시기에 따라 바뀔 수 있으니 출발 직전 공식 안내와 함께 확인하세요.",
-            en: "Gangnam, Jamsil and Express Bus Terminal have long underground malls. Don’t rush aboveground on the first exit number—read the underground map once more. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            zh: "Gangnam, Jamsil and Express Bus Terminal have long underground malls. Don’t rush aboveground on the first exit number—read the underground map once more. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            ja: "Gangnam, Jamsil and Express Bus Terminal have long underground malls. Don’t rush aboveground on the first exit number—read the underground map once more. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go."
-          },
-          {
-            ko: "관련 역을 미리 북마크해 두면 지하에서 신호가 약할 때도 스크린샷으로 출구 번호와 개찰 안 시설을 확인할 수 있어요. 캐리어·유모차가 있다면 피크 시간을 피하고 엘리베이터 동선을 우선하세요. 문의나 오류 제보는 K-SUB 문의 페이지의 운영 이메일로 보내 주시면 데이터 개선에 반영합니다.",
-            en: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            zh: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            ja: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset."
+            ko: "강남·잠실·고속터미널 등은 지하상가가 길어 비를 피하며 이동하기 좋아요. 출구 번호만 보고 지상으로 바로 나가지 말고, 지하 안내도를 한 번 더 보세요.",
+            en: "Gangnam, Jamsil and Express Bus Terminal have long underground malls. Don’t rush aboveground on the first exit number—read the underground map once more.",
+            zh: "Gangnam, Jamsil and Express Bus Terminal have long underground malls. Don’t rush aboveground on the first exit number—read the underground map once more.",
+            ja: "Gangnam, Jamsil and Express Bus Terminal have long underground malls. Don’t rush aboveground on the first exit number—read the underground map once more."
           }
         ]
       },
@@ -1317,16 +1237,10 @@ export const GUIDE_ARTICLES_DEEP = [
         },
         paragraphs: [
           {
-            ko: "비 오는 날 계단·에스컬레이터 입구가 미끄러워요. 캐리어는 엘리베이터를 우선하고, 급하게 뛰지 마세요. 이 가이드는 여행자가 현장에서 바로 판단할 수 있도록 출구·환승·시설 기준으로 작성했으며, 역별 상세는 K-SUB 역 페이지의 화장실·보관함·엘리베이터·환승 칸 정보와 함께 보시면 더 정확해요. 운영 시간·요금·막차는 시기에 따라 바뀔 수 있으니 출발 직전 공식 안내와 함께 확인하세요.",
-            en: "Stair landings get slick in rain. Prefer elevators with luggage and skip running. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            zh: "Stair landings get slick in rain. Prefer elevators with luggage and skip running. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            ja: "Stair landings get slick in rain. Prefer elevators with luggage and skip running. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go."
-          },
-          {
-            ko: "관련 역을 미리 북마크해 두면 지하에서 신호가 약할 때도 스크린샷으로 출구 번호와 개찰 안 시설을 확인할 수 있어요. 캐리어·유모차가 있다면 피크 시간을 피하고 엘리베이터 동선을 우선하세요. 문의나 오류 제보는 K-SUB 문의 페이지의 운영 이메일로 보내 주시면 데이터 개선에 반영합니다.",
-            en: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            zh: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            ja: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset."
+            ko: "비 오는 날 계단·에스컬레이터 입구가 미끄러워요. 캐리어는 엘리베이터를 우선하고, 급하게 뛰지 마세요.",
+            en: "Stair landings get slick in rain. Prefer elevators with luggage and skip running.",
+            zh: "Stair landings get slick in rain. Prefer elevators with luggage and skip running.",
+            ja: "Stair landings get slick in rain. Prefer elevators with luggage and skip running."
           }
         ]
       },
@@ -1339,16 +1253,10 @@ export const GUIDE_ARTICLES_DEEP = [
         },
         paragraphs: [
           {
-            ko: "우산 보관이 어려운 역이 많아요. 접이식 우산과 방수 가방 커버가 실용적이고, 젖은 우산은 객차 통로를 막지 않게 접어 주세요. 이 가이드는 여행자가 현장에서 바로 판단할 수 있도록 출구·환승·시설 기준으로 작성했으며, 역별 상세는 K-SUB 역 페이지의 화장실·보관함·엘리베이터·환승 칸 정보와 함께 보시면 더 정확해요. 운영 시간·요금·막차는 시기에 따라 바뀔 수 있으니 출발 직전 공식 안내와 함께 확인하세요.",
-            en: "Few stations store wet umbrellas. Pack a foldable umbrella and bag cover, and fold umbrellas so they don’t block aisles. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            zh: "Few stations store wet umbrellas. Pack a foldable umbrella and bag cover, and fold umbrellas so they don’t block aisles. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            ja: "Few stations store wet umbrellas. Pack a foldable umbrella and bag cover, and fold umbrellas so they don’t block aisles. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go."
-          },
-          {
-            ko: "관련 역을 미리 북마크해 두면 지하에서 신호가 약할 때도 스크린샷으로 출구 번호와 개찰 안 시설을 확인할 수 있어요. 캐리어·유모차가 있다면 피크 시간을 피하고 엘리베이터 동선을 우선하세요. 문의나 오류 제보는 K-SUB 문의 페이지의 운영 이메일로 보내 주시면 데이터 개선에 반영합니다.",
-            en: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            zh: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            ja: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset."
+            ko: "우산 보관이 어려운 역이 많아요. 접이식 우산과 방수 가방 커버가 실용적이고, 젖은 우산은 객차 통로를 막지 않게 접어 주세요.",
+            en: "Few stations store wet umbrellas. Pack a foldable umbrella and bag cover, and fold umbrellas so they don’t block aisles.",
+            zh: "Few stations store wet umbrellas. Pack a foldable umbrella and bag cover, and fold umbrellas so they don’t block aisles.",
+            ja: "Few stations store wet umbrellas. Pack a foldable umbrella and bag cover, and fold umbrellas so they don’t block aisles."
           }
         ]
       }
@@ -1396,16 +1304,10 @@ export const GUIDE_ARTICLES_DEEP = [
         },
         paragraphs: [
           {
-            ko: "잔액 부족, 잘못된 개찰 방향, 단체로 한 장 카드 쓰기 실수가 잦아요. 한 사람당 한 장, 들어가고 나오는 방향을 확인하고, 문짝이 닫히면 억지로 밀지 마세요. 이 가이드는 여행자가 현장에서 바로 판단할 수 있도록 출구·환승·시설 기준으로 작성했으며, 역별 상세는 K-SUB 역 페이지의 화장실·보관함·엘리베이터·환승 칸 정보와 함께 보시면 더 정확해요. 운영 시간·요금·막차는 시기에 따라 바뀔 수 있으니 출발 직전 공식 안내와 함께 확인하세요.",
-            en: "Low balance, wrong gate direction and sharing one card are common. One card per person, check in/out direction, and never force a closing flap. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            zh: "Low balance, wrong gate direction and sharing one card are common. One card per person, check in/out direction, and never force a closing flap. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            ja: "Low balance, wrong gate direction and sharing one card are common. One card per person, check in/out direction, and never force a closing flap. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go."
-          },
-          {
-            ko: "관련 역을 미리 북마크해 두면 지하에서 신호가 약할 때도 스크린샷으로 출구 번호와 개찰 안 시설을 확인할 수 있어요. 캐리어·유모차가 있다면 피크 시간을 피하고 엘리베이터 동선을 우선하세요. 문의나 오류 제보는 K-SUB 문의 페이지의 운영 이메일로 보내 주시면 데이터 개선에 반영합니다.",
-            en: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            zh: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            ja: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset."
+            ko: "잔액 부족, 잘못된 개찰 방향, 단체로 한 장 카드 쓰기 실수가 잦아요. 한 사람당 한 장, 들어가고 나오는 방향을 확인하고, 문짝이 닫히면 억지로 밀지 마세요.",
+            en: "Low balance, wrong gate direction and sharing one card are common. One card per person, check in/out direction, and never force a closing flap.",
+            zh: "Low balance, wrong gate direction and sharing one card are common. One card per person, check in/out direction, and never force a closing flap.",
+            ja: "Low balance, wrong gate direction and sharing one card are common. One card per person, check in/out direction, and never force a closing flap."
           }
         ]
       },
@@ -1418,16 +1320,10 @@ export const GUIDE_ARTICLES_DEEP = [
         },
         paragraphs: [
           {
-            ko: "유명한 역일수록 출구가 많아요. 지도 앱의 ‘출구 번호’와 K-SUB 출구 카드를 맞춰 본 뒤 지상으로 나가세요. 잘못된 출구는 큰길을 사이에 두고 10분 우회가 되기도 해요. 이 가이드는 여행자가 현장에서 바로 판단할 수 있도록 출구·환승·시설 기준으로 작성했으며, 역별 상세는 K-SUB 역 페이지의 화장실·보관함·엘리베이터·환승 칸 정보와 함께 보시면 더 정확해요. 운영 시간·요금·막차는 시기에 따라 바뀔 수 있으니 출발 직전 공식 안내와 함께 확인하세요.",
-            en: "Busy stations have many exits. Match map exit numbers with K-SUB exit cards before surfacing—wrong exits can add a 10-minute boulevard detour. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            zh: "Busy stations have many exits. Match map exit numbers with K-SUB exit cards before surfacing—wrong exits can add a 10-minute boulevard detour. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            ja: "Busy stations have many exits. Match map exit numbers with K-SUB exit cards before surfacing—wrong exits can add a 10-minute boulevard detour. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go."
-          },
-          {
-            ko: "관련 역을 미리 북마크해 두면 지하에서 신호가 약할 때도 스크린샷으로 출구 번호와 개찰 안 시설을 확인할 수 있어요. 캐리어·유모차가 있다면 피크 시간을 피하고 엘리베이터 동선을 우선하세요. 문의나 오류 제보는 K-SUB 문의 페이지의 운영 이메일로 보내 주시면 데이터 개선에 반영합니다.",
-            en: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            zh: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            ja: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset."
+            ko: "유명한 역일수록 출구가 많아요. 지도 앱의 ‘출구 번호’와 K-SUB 출구 카드를 맞춰 본 뒤 지상으로 나가세요. 잘못된 출구는 큰길을 사이에 두고 10분 우회가 되기도 해요.",
+            en: "Busy stations have many exits. Match map exit numbers with K-SUB exit cards before surfacing—wrong exits can add a 10-minute boulevard detour.",
+            zh: "Busy stations have many exits. Match map exit numbers with K-SUB exit cards before surfacing—wrong exits can add a 10-minute boulevard detour.",
+            ja: "Busy stations have many exits. Match map exit numbers with K-SUB exit cards before surfacing—wrong exits can add a 10-minute boulevard detour."
           }
         ]
       },
@@ -1440,16 +1336,10 @@ export const GUIDE_ARTICLES_DEEP = [
         },
         paragraphs: [
           {
-            ko: "환승 시간 5분으로 잡고 뛰면 실패하기 쉬워요. 첫날은 10–15분 여유, 빠른 칸 정보는 보너스로 보세요. 이 가이드는 여행자가 현장에서 바로 판단할 수 있도록 출구·환승·시설 기준으로 작성했으며, 역별 상세는 K-SUB 역 페이지의 화장실·보관함·엘리베이터·환승 칸 정보와 함께 보시면 더 정확해요. 운영 시간·요금·막차는 시기에 따라 바뀔 수 있으니 출발 직전 공식 안내와 함께 확인하세요.",
-            en: "Assuming a 5-minute transfer invites failure. Budget 10–15 minutes on day one; fast-car tips are a bonus. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            zh: "Assuming a 5-minute transfer invites failure. Budget 10–15 minutes on day one; fast-car tips are a bonus. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            ja: "Assuming a 5-minute transfer invites failure. Budget 10–15 minutes on day one; fast-car tips are a bonus. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go."
-          },
-          {
-            ko: "관련 역을 미리 북마크해 두면 지하에서 신호가 약할 때도 스크린샷으로 출구 번호와 개찰 안 시설을 확인할 수 있어요. 캐리어·유모차가 있다면 피크 시간을 피하고 엘리베이터 동선을 우선하세요. 문의나 오류 제보는 K-SUB 문의 페이지의 운영 이메일로 보내 주시면 데이터 개선에 반영합니다.",
-            en: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            zh: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            ja: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset."
+            ko: "환승 시간 5분으로 잡고 뛰면 실패하기 쉬워요. 첫날은 10–15분 여유, 빠른 칸 정보는 보너스로 보세요.",
+            en: "Assuming a 5-minute transfer invites failure. Budget 10–15 minutes on day one; fast-car tips are a bonus.",
+            zh: "Assuming a 5-minute transfer invites failure. Budget 10–15 minutes on day one; fast-car tips are a bonus.",
+            ja: "Assuming a 5-minute transfer invites failure. Budget 10–15 minutes on day one; fast-car tips are a bonus."
           }
         ]
       },
@@ -1462,16 +1352,10 @@ export const GUIDE_ARTICLES_DEEP = [
         },
         paragraphs: [
           {
-            ko: "출근·퇴근·금요일 밤을 피하면 경험치가 크게 좋아져요. 짐이 많으면 낮 이동이 정답에 가깝습니다. 이 가이드는 여행자가 현장에서 바로 판단할 수 있도록 출구·환승·시설 기준으로 작성했으며, 역별 상세는 K-SUB 역 페이지의 화장실·보관함·엘리베이터·환승 칸 정보와 함께 보시면 더 정확해요. 운영 시간·요금·막차는 시기에 따라 바뀔 수 있으니 출발 직전 공식 안내와 함께 확인하세요.",
-            en: "Avoid commute peaks and Friday nights when you can. Heavy luggage almost always belongs in daytime. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            zh: "Avoid commute peaks and Friday nights when you can. Heavy luggage almost always belongs in daytime. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            ja: "Avoid commute peaks and Friday nights when you can. Heavy luggage almost always belongs in daytime. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go."
-          },
-          {
-            ko: "관련 역을 미리 북마크해 두면 지하에서 신호가 약할 때도 스크린샷으로 출구 번호와 개찰 안 시설을 확인할 수 있어요. 캐리어·유모차가 있다면 피크 시간을 피하고 엘리베이터 동선을 우선하세요. 문의나 오류 제보는 K-SUB 문의 페이지의 운영 이메일로 보내 주시면 데이터 개선에 반영합니다.",
-            en: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            zh: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            ja: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset."
+            ko: "출근·퇴근·금요일 밤을 피하면 경험치가 크게 좋아져요. 짐이 많으면 낮 이동이 정답에 가깝습니다.",
+            en: "Avoid commute peaks and Friday nights when you can. Heavy luggage almost always belongs in daytime.",
+            zh: "Avoid commute peaks and Friday nights when you can. Heavy luggage almost always belongs in daytime.",
+            ja: "Avoid commute peaks and Friday nights when you can. Heavy luggage almost always belongs in daytime."
           }
         ]
       }
@@ -1519,16 +1403,10 @@ export const GUIDE_ARTICLES_DEEP = [
         },
         paragraphs: [
           {
-            ko: "아이와 이동은 10–16시가 가장 덜 힘들어요. 출퇴근 혼잡에서는 유모차 공간이 부족하고 엘리베이터 대기가 길어져요. 이 가이드는 여행자가 현장에서 바로 판단할 수 있도록 출구·환승·시설 기준으로 작성했으며, 역별 상세는 K-SUB 역 페이지의 화장실·보관함·엘리베이터·환승 칸 정보와 함께 보시면 더 정확해요. 운영 시간·요금·막차는 시기에 따라 바뀔 수 있으니 출발 직전 공식 안내와 함께 확인하세요.",
-            en: "Family trips feel easiest between 10:00 and 16:00. Peak hours shrink stroller space and stretch elevator waits. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            zh: "Family trips feel easiest between 10:00 and 16:00. Peak hours shrink stroller space and stretch elevator waits. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            ja: "Family trips feel easiest between 10:00 and 16:00. Peak hours shrink stroller space and stretch elevator waits. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go."
-          },
-          {
-            ko: "관련 역을 미리 북마크해 두면 지하에서 신호가 약할 때도 스크린샷으로 출구 번호와 개찰 안 시설을 확인할 수 있어요. 캐리어·유모차가 있다면 피크 시간을 피하고 엘리베이터 동선을 우선하세요. 문의나 오류 제보는 K-SUB 문의 페이지의 운영 이메일로 보내 주시면 데이터 개선에 반영합니다.",
-            en: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            zh: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            ja: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset."
+            ko: "아이와 이동은 10–16시가 가장 덜 힘들어요. 출퇴근 혼잡에서는 유모차 공간이 부족하고 엘리베이터 대기가 길어져요.",
+            en: "Family trips feel easiest between 10:00 and 16:00. Peak hours shrink stroller space and stretch elevator waits.",
+            zh: "Family trips feel easiest between 10:00 and 16:00. Peak hours shrink stroller space and stretch elevator waits.",
+            ja: "Family trips feel easiest between 10:00 and 16:00. Peak hours shrink stroller space and stretch elevator waits."
           }
         ]
       },
@@ -1541,16 +1419,10 @@ export const GUIDE_ARTICLES_DEEP = [
         },
         paragraphs: [
           {
-            ko: "개찰 안 화장실 → 엘리베이터 출구 → (필요 시) 보관함 순으로 보면 동선이 단순해져요. K-SUB에서 세 가지를 미리 열어 두세요. 이 가이드는 여행자가 현장에서 바로 판단할 수 있도록 출구·환승·시설 기준으로 작성했으며, 역별 상세는 K-SUB 역 페이지의 화장실·보관함·엘리베이터·환승 칸 정보와 함께 보시면 더 정확해요. 운영 시간·요금·막차는 시기에 따라 바뀔 수 있으니 출발 직전 공식 안내와 함께 확인하세요.",
-            en: "Inside-gate restroom → elevator exit → lockers if needed. Open those three blocks on K-SUB before you ride. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            zh: "Inside-gate restroom → elevator exit → lockers if needed. Open those three blocks on K-SUB before you ride. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            ja: "Inside-gate restroom → elevator exit → lockers if needed. Open those three blocks on K-SUB before you ride. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go."
-          },
-          {
-            ko: "관련 역을 미리 북마크해 두면 지하에서 신호가 약할 때도 스크린샷으로 출구 번호와 개찰 안 시설을 확인할 수 있어요. 캐리어·유모차가 있다면 피크 시간을 피하고 엘리베이터 동선을 우선하세요. 문의나 오류 제보는 K-SUB 문의 페이지의 운영 이메일로 보내 주시면 데이터 개선에 반영합니다.",
-            en: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            zh: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            ja: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset."
+            ko: "개찰 안 화장실 → 엘리베이터 출구 → (필요 시) 보관함 순으로 보면 동선이 단순해져요. K-SUB에서 세 가지를 미리 열어 두세요.",
+            en: "Inside-gate restroom → elevator exit → lockers if needed. Open those three blocks on K-SUB before you ride.",
+            zh: "Inside-gate restroom → elevator exit → lockers if needed. Open those three blocks on K-SUB before you ride.",
+            ja: "Inside-gate restroom → elevator exit → lockers if needed. Open those three blocks on K-SUB before you ride."
           }
         ]
       },
@@ -1563,16 +1435,10 @@ export const GUIDE_ARTICLES_DEEP = [
         },
         paragraphs: [
           {
-            ko: "휠체어·유모차 마크가 있는 칸이 상대적으로 공간이 넓어요. 문 앞 대기 시 아이 손을 잡고, 급정차에도 대비하세요. 이 가이드는 여행자가 현장에서 바로 판단할 수 있도록 출구·환승·시설 기준으로 작성했으며, 역별 상세는 K-SUB 역 페이지의 화장실·보관함·엘리베이터·환승 칸 정보와 함께 보시면 더 정확해요. 운영 시간·요금·막차는 시기에 따라 바뀔 수 있으니 출발 직전 공식 안내와 함께 확인하세요.",
-            en: "Cars marked for wheelchairs/strollers usually have more space. Hold small hands while waiting at the doors. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            zh: "Cars marked for wheelchairs/strollers usually have more space. Hold small hands while waiting at the doors. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            ja: "Cars marked for wheelchairs/strollers usually have more space. Hold small hands while waiting at the doors. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go."
-          },
-          {
-            ko: "관련 역을 미리 북마크해 두면 지하에서 신호가 약할 때도 스크린샷으로 출구 번호와 개찰 안 시설을 확인할 수 있어요. 캐리어·유모차가 있다면 피크 시간을 피하고 엘리베이터 동선을 우선하세요. 문의나 오류 제보는 K-SUB 문의 페이지의 운영 이메일로 보내 주시면 데이터 개선에 반영합니다.",
-            en: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            zh: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            ja: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset."
+            ko: "휠체어·유모차 마크가 있는 칸이 상대적으로 공간이 넓어요. 문 앞 대기 시 아이 손을 잡고, 급정차에도 대비하세요.",
+            en: "Cars marked for wheelchairs/strollers usually have more space. Hold small hands while waiting at the doors.",
+            zh: "Cars marked for wheelchairs/strollers usually have more space. Hold small hands while waiting at the doors.",
+            ja: "Cars marked for wheelchairs/strollers usually have more space. Hold small hands while waiting at the doors."
           }
         ]
       },
@@ -1585,16 +1451,10 @@ export const GUIDE_ARTICLES_DEEP = [
         },
         paragraphs: [
           {
-            ko: "박물관·공원 일정 사이에는 역 인근 벤치·지하상가 휴게 공간을 끼워 넣으세요. 무리한 환승보다 한 정거장 더 가는 편이 아이 기준으로는 나을 수 있어요. 이 가이드는 여행자가 현장에서 바로 판단할 수 있도록 출구·환승·시설 기준으로 작성했으며, 역별 상세는 K-SUB 역 페이지의 화장실·보관함·엘리베이터·환승 칸 정보와 함께 보시면 더 정확해요. 운영 시간·요금·막차는 시기에 따라 바뀔 수 있으니 출발 직전 공식 안내와 함께 확인하세요.",
-            en: "Insert benches or mall rest spots between museum/park legs. One extra stop can beat a brutal transfer with tired kids. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            zh: "Insert benches or mall rest spots between museum/park legs. One extra stop can beat a brutal transfer with tired kids. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            ja: "Insert benches or mall rest spots between museum/park legs. One extra stop can beat a brutal transfer with tired kids. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go."
-          },
-          {
-            ko: "관련 역을 미리 북마크해 두면 지하에서 신호가 약할 때도 스크린샷으로 출구 번호와 개찰 안 시설을 확인할 수 있어요. 캐리어·유모차가 있다면 피크 시간을 피하고 엘리베이터 동선을 우선하세요. 문의나 오류 제보는 K-SUB 문의 페이지의 운영 이메일로 보내 주시면 데이터 개선에 반영합니다.",
-            en: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            zh: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            ja: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset."
+            ko: "박물관·공원 일정 사이에는 역 인근 벤치·지하상가 휴게 공간을 끼워 넣으세요. 무리한 환승보다 한 정거장 더 가는 편이 아이 기준으로는 나을 수 있어요.",
+            en: "Insert benches or mall rest spots between museum/park legs. One extra stop can beat a brutal transfer with tired kids.",
+            zh: "Insert benches or mall rest spots between museum/park legs. One extra stop can beat a brutal transfer with tired kids.",
+            ja: "Insert benches or mall rest spots between museum/park legs. One extra stop can beat a brutal transfer with tired kids."
           }
         ]
       }
@@ -1642,16 +1502,10 @@ export const GUIDE_ARTICLES_DEEP = [
         },
         paragraphs: [
           {
-            ko: "9호선 급행은 주요 역만 정차해 김포공항~강남권 이동 시간을 줄여 줘요. 대신 일반만 서는 역은 급행을 타면 지나치니, 목적 역이 급행 정차인지 반드시 확인하세요. 이 가이드는 여행자가 현장에서 바로 판단할 수 있도록 출구·환승·시설 기준으로 작성했으며, 역별 상세는 K-SUB 역 페이지의 화장실·보관함·엘리베이터·환승 칸 정보와 함께 보시면 더 정확해요. 운영 시간·요금·막차는 시기에 따라 바뀔 수 있으니 출발 직전 공식 안내와 함께 확인하세요.",
-            en: "Line 9 express skips minor stops and shortens Gimpo–Gangnam travel. If your stop is local-only, an express train will pass it—verify first. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            zh: "Line 9 express skips minor stops and shortens Gimpo–Gangnam travel. If your stop is local-only, an express train will pass it—verify first. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            ja: "Line 9 express skips minor stops and shortens Gimpo–Gangnam travel. If your stop is local-only, an express train will pass it—verify first. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go."
-          },
-          {
-            ko: "관련 역을 미리 북마크해 두면 지하에서 신호가 약할 때도 스크린샷으로 출구 번호와 개찰 안 시설을 확인할 수 있어요. 캐리어·유모차가 있다면 피크 시간을 피하고 엘리베이터 동선을 우선하세요. 문의나 오류 제보는 K-SUB 문의 페이지의 운영 이메일로 보내 주시면 데이터 개선에 반영합니다.",
-            en: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            zh: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            ja: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset."
+            ko: "9호선 급행은 주요 역만 정차해 김포공항~강남권 이동 시간을 줄여 줘요. 대신 일반만 서는 역은 급행을 타면 지나치니, 목적 역이 급행 정차인지 반드시 확인하세요.",
+            en: "Line 9 express skips minor stops and shortens Gimpo–Gangnam travel. If your stop is local-only, an express train will pass it—verify first.",
+            zh: "Line 9 express skips minor stops and shortens Gimpo–Gangnam travel. If your stop is local-only, an express train will pass it—verify first.",
+            ja: "Line 9 express skips minor stops and shortens Gimpo–Gangnam travel. If your stop is local-only, an express train will pass it—verify first."
           }
         ]
       },
@@ -1664,16 +1518,10 @@ export const GUIDE_ARTICLES_DEEP = [
         },
         paragraphs: [
           {
-            ko: "행선 LED·안내방송·플랫폼 스크린에 급행/일반이 표시돼요. 영어 ‘Express’와 한국어 ‘급행’을 함께 보면 실수가 줄어요. 이 가이드는 여행자가 현장에서 바로 판단할 수 있도록 출구·환승·시설 기준으로 작성했으며, 역별 상세는 K-SUB 역 페이지의 화장실·보관함·엘리베이터·환승 칸 정보와 함께 보시면 더 정확해요. 운영 시간·요금·막차는 시기에 따라 바뀔 수 있으니 출발 직전 공식 안내와 함께 확인하세요.",
-            en: "LED boards, announcements and platform screens mark express vs local. Matching English “Express” with Korean “급행” prevents mix-ups. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            zh: "LED boards, announcements and platform screens mark express vs local. Matching English “Express” with Korean “급행” prevents mix-ups. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            ja: "LED boards, announcements and platform screens mark express vs local. Matching English “Express” with Korean “급행” prevents mix-ups. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go."
-          },
-          {
-            ko: "관련 역을 미리 북마크해 두면 지하에서 신호가 약할 때도 스크린샷으로 출구 번호와 개찰 안 시설을 확인할 수 있어요. 캐리어·유모차가 있다면 피크 시간을 피하고 엘리베이터 동선을 우선하세요. 문의나 오류 제보는 K-SUB 문의 페이지의 운영 이메일로 보내 주시면 데이터 개선에 반영합니다.",
-            en: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            zh: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            ja: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset."
+            ko: "행선 LED·안내방송·플랫폼 스크린에 급행/일반이 표시돼요. 영어 ‘Express’와 한국어 ‘급행’을 함께 보면 실수가 줄어요.",
+            en: "LED boards, announcements and platform screens mark express vs local. Matching English “Express” with Korean “급행” prevents mix-ups.",
+            zh: "LED boards, announcements and platform screens mark express vs local. Matching English “Express” with Korean “급행” prevents mix-ups.",
+            ja: "LED boards, announcements and platform screens mark express vs local. Matching English “Express” with Korean “급행” prevents mix-ups."
           }
         ]
       },
@@ -1686,16 +1534,10 @@ export const GUIDE_ARTICLES_DEEP = [
         },
         paragraphs: [
           {
-            ko: "출퇴근 때 급행은 더 붐빌 수 있어요. 짐이 많으면 일반으로 한 역 여유 있게 가거나, 엘리베이터 가까운 칸을 노리세요. 이 가이드는 여행자가 현장에서 바로 판단할 수 있도록 출구·환승·시설 기준으로 작성했으며, 역별 상세는 K-SUB 역 페이지의 화장실·보관함·엘리베이터·환승 칸 정보와 함께 보시면 더 정확해요. 운영 시간·요금·막차는 시기에 따라 바뀔 수 있으니 출발 직전 공식 안내와 함께 확인하세요.",
-            en: "Express trains can be denser at rush hour. With luggage, a local train—or a car nearer elevators—may feel calmer. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            zh: "Express trains can be denser at rush hour. With luggage, a local train—or a car nearer elevators—may feel calmer. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            ja: "Express trains can be denser at rush hour. With luggage, a local train—or a car nearer elevators—may feel calmer. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go."
-          },
-          {
-            ko: "관련 역을 미리 북마크해 두면 지하에서 신호가 약할 때도 스크린샷으로 출구 번호와 개찰 안 시설을 확인할 수 있어요. 캐리어·유모차가 있다면 피크 시간을 피하고 엘리베이터 동선을 우선하세요. 문의나 오류 제보는 K-SUB 문의 페이지의 운영 이메일로 보내 주시면 데이터 개선에 반영합니다.",
-            en: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            zh: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            ja: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset."
+            ko: "출퇴근 때 급행은 더 붐빌 수 있어요. 짐이 많으면 일반으로 한 역 여유 있게 가거나, 엘리베이터 가까운 칸을 노리세요.",
+            en: "Express trains can be denser at rush hour. With luggage, a local train—or a car nearer elevators—may feel calmer.",
+            zh: "Express trains can be denser at rush hour. With luggage, a local train—or a car nearer elevators—may feel calmer.",
+            ja: "Express trains can be denser at rush hour. With luggage, a local train—or a car nearer elevators—may feel calmer."
           }
         ]
       },
@@ -1708,16 +1550,10 @@ export const GUIDE_ARTICLES_DEEP = [
         },
         paragraphs: [
           {
-            ko: "신논현(강남)·고속터미널·노량진 등에서 다른 노선과 만나니, K-SUB에서 환승 칸 정보를 미리 보면 좋아요. 이 가이드는 여행자가 현장에서 바로 판단할 수 있도록 출구·환승·시설 기준으로 작성했으며, 역별 상세는 K-SUB 역 페이지의 화장실·보관함·엘리베이터·환승 칸 정보와 함께 보시면 더 정확해요. 운영 시간·요금·막차는 시기에 따라 바뀔 수 있으니 출발 직전 공식 안내와 함께 확인하세요.",
-            en: "Sinnonhyeon, Express Bus Terminal and Noryangjin connect to other lines—preload K-SUB transfer car tips. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            zh: "Sinnonhyeon, Express Bus Terminal and Noryangjin connect to other lines—preload K-SUB transfer car tips. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            ja: "Sinnonhyeon, Express Bus Terminal and Noryangjin connect to other lines—preload K-SUB transfer car tips. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go."
-          },
-          {
-            ko: "관련 역을 미리 북마크해 두면 지하에서 신호가 약할 때도 스크린샷으로 출구 번호와 개찰 안 시설을 확인할 수 있어요. 캐리어·유모차가 있다면 피크 시간을 피하고 엘리베이터 동선을 우선하세요. 문의나 오류 제보는 K-SUB 문의 페이지의 운영 이메일로 보내 주시면 데이터 개선에 반영합니다.",
-            en: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            zh: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            ja: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset."
+            ko: "신논현(강남)·고속터미널·노량진 등에서 다른 노선과 만나니, K-SUB에서 환승 칸 정보를 미리 보면 좋아요.",
+            en: "Sinnonhyeon, Express Bus Terminal and Noryangjin connect to other lines—preload K-SUB transfer car tips.",
+            zh: "Sinnonhyeon, Express Bus Terminal and Noryangjin connect to other lines—preload K-SUB transfer car tips.",
+            ja: "Sinnonhyeon, Express Bus Terminal and Noryangjin connect to other lines—preload K-SUB transfer car tips."
           }
         ]
       }
@@ -3007,16 +2843,10 @@ export const GUIDE_ARTICLES_DEEP = [
         },
         paragraphs: [
           {
-            ko: "환승 중에 급하면 개찰을 나가지 않고 쓸 수 있는 화장실이 필요해요. 나가면 시간·요금·짐 동선이 한 번에 꼬여요. K-SUB는 역마다 개찰 안/밖을 구분해 보여 줍니다. 이 가이드는 여행자가 현장에서 바로 판단할 수 있도록 출구·환승·시설 기준으로 작성했으며, 역별 상세는 K-SUB 역 페이지의 화장실·보관함·엘리베이터·환승 칸 정보와 함께 보시면 더 정확해요. 운영 시간·요금·막차는 시기에 따라 바뀔 수 있으니 출발 직전 공식 안내와 함께 확인하세요.",
-            en: "Mid-transfer urgency needs an inside-gate restroom. Leaving the gates snarls time, fare and bags. K-SUB labels inside vs outside per station. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            zh: "Mid-transfer urgency needs an inside-gate restroom. Leaving the gates snarls time, fare and bags. K-SUB labels inside vs outside per station. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            ja: "Mid-transfer urgency needs an inside-gate restroom. Leaving the gates snarls time, fare and bags. K-SUB labels inside vs outside per station. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go."
-          },
-          {
-            ko: "관련 역을 미리 북마크해 두면 지하에서 신호가 약할 때도 스크린샷으로 출구 번호와 개찰 안 시설을 확인할 수 있어요. 캐리어·유모차가 있다면 피크 시간을 피하고 엘리베이터 동선을 우선하세요. 문의나 오류 제보는 K-SUB 문의 페이지의 운영 이메일로 보내 주시면 데이터 개선에 반영합니다.",
-            en: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            zh: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            ja: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset."
+            ko: "환승 중에 급하면 개찰을 나가지 않고 쓸 수 있는 화장실이 필요해요. 나가면 시간·요금·짐 동선이 한 번에 꼬여요. K-SUB는 역마다 개찰 안/밖을 구분해 보여 줍니다.",
+            en: "Mid-transfer urgency needs an inside-gate restroom. Leaving the gates snarls time, fare and bags. K-SUB labels inside vs outside per station.",
+            zh: "Mid-transfer urgency needs an inside-gate restroom. Leaving the gates snarls time, fare and bags. K-SUB labels inside vs outside per station.",
+            ja: "Mid-transfer urgency needs an inside-gate restroom. Leaving the gates snarls time, fare and bags. K-SUB labels inside vs outside per station."
           }
         ]
       },
@@ -3029,16 +2859,10 @@ export const GUIDE_ARTICLES_DEEP = [
         },
         paragraphs: [
           {
-            ko: "화장실 픽토그램과 함께 층·방면 화살표를 보세요. 큰 환승역은 화장실까지도 걸어가야 하니, 승강장에서 내리자마자 표지를 찾는 습관이 좋아요. 이 가이드는 여행자가 현장에서 바로 판단할 수 있도록 출구·환승·시설 기준으로 작성했으며, 역별 상세는 K-SUB 역 페이지의 화장실·보관함·엘리베이터·환승 칸 정보와 함께 보시면 더 정확해요. 운영 시간·요금·막차는 시기에 따라 바뀔 수 있으니 출발 직전 공식 안내와 함께 확인하세요.",
-            en: "Follow restroom pictograms plus floor/direction arrows. Big hubs still require a walk—spot signs as soon as you alight. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            zh: "Follow restroom pictograms plus floor/direction arrows. Big hubs still require a walk—spot signs as soon as you alight. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            ja: "Follow restroom pictograms plus floor/direction arrows. Big hubs still require a walk—spot signs as soon as you alight. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go."
-          },
-          {
-            ko: "관련 역을 미리 북마크해 두면 지하에서 신호가 약할 때도 스크린샷으로 출구 번호와 개찰 안 시설을 확인할 수 있어요. 캐리어·유모차가 있다면 피크 시간을 피하고 엘리베이터 동선을 우선하세요. 문의나 오류 제보는 K-SUB 문의 페이지의 운영 이메일로 보내 주시면 데이터 개선에 반영합니다.",
-            en: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            zh: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            ja: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset."
+            ko: "화장실 픽토그램과 함께 층·방면 화살표를 보세요. 큰 환승역은 화장실까지도 걸어가야 하니, 승강장에서 내리자마자 표지를 찾는 습관이 좋아요.",
+            en: "Follow restroom pictograms plus floor/direction arrows. Big hubs still require a walk—spot signs as soon as you alight.",
+            zh: "Follow restroom pictograms plus floor/direction arrows. Big hubs still require a walk—spot signs as soon as you alight.",
+            ja: "Follow restroom pictograms plus floor/direction arrows. Big hubs still require a walk—spot signs as soon as you alight."
           }
         ]
       },
@@ -3051,16 +2875,10 @@ export const GUIDE_ARTICLES_DEEP = [
         },
         paragraphs: [
           {
-            ko: "개찰 밖 화장실만 있는 역도 있어요. 동행이 있으면 출발 전에 K-SUB에서 ‘안’ 표시가 있는 역인지 확인하고, 없으면 한 정거장 계획을 바꾸세요. 이 가이드는 여행자가 현장에서 바로 판단할 수 있도록 출구·환승·시설 기준으로 작성했으며, 역별 상세는 K-SUB 역 페이지의 화장실·보관함·엘리베이터·환승 칸 정보와 함께 보시면 더 정확해요. 운영 시간·요금·막차는 시기에 따라 바뀔 수 있으니 출발 직전 공식 안내와 함께 확인하세요.",
-            en: "Some stations only list outside-gate toilets. Check K-SUB for an inside mark before you ride; otherwise adjust by one stop. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            zh: "Some stations only list outside-gate toilets. Check K-SUB for an inside mark before you ride; otherwise adjust by one stop. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            ja: "Some stations only list outside-gate toilets. Check K-SUB for an inside mark before you ride; otherwise adjust by one stop. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go."
-          },
-          {
-            ko: "관련 역을 미리 북마크해 두면 지하에서 신호가 약할 때도 스크린샷으로 출구 번호와 개찰 안 시설을 확인할 수 있어요. 캐리어·유모차가 있다면 피크 시간을 피하고 엘리베이터 동선을 우선하세요. 문의나 오류 제보는 K-SUB 문의 페이지의 운영 이메일로 보내 주시면 데이터 개선에 반영합니다.",
-            en: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            zh: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            ja: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset."
+            ko: "개찰 밖 화장실만 있는 역도 있어요. 동행이 있으면 출발 전에 K-SUB에서 ‘안’ 표시가 있는 역인지 확인하고, 없으면 한 정거장 계획을 바꾸세요.",
+            en: "Some stations only list outside-gate toilets. Check K-SUB for an inside mark before you ride; otherwise adjust by one stop.",
+            zh: "Some stations only list outside-gate toilets. Check K-SUB for an inside mark before you ride; otherwise adjust by one stop.",
+            ja: "Some stations only list outside-gate toilets. Check K-SUB for an inside mark before you ride; otherwise adjust by one stop."
           }
         ]
       },
@@ -3073,16 +2891,10 @@ export const GUIDE_ARTICLES_DEEP = [
         },
         paragraphs: [
           {
-            ko: "피크 시간에는 줄이 길어요. 가능하면 출발역에서 해결하고, 손소독제·티슈를 작은 파우치에 두면 편해요. 이 가이드는 여행자가 현장에서 바로 판단할 수 있도록 출구·환승·시설 기준으로 작성했으며, 역별 상세는 K-SUB 역 페이지의 화장실·보관함·엘리베이터·환승 칸 정보와 함께 보시면 더 정확해요. 운영 시간·요금·막차는 시기에 따라 바뀔 수 있으니 출발 직전 공식 안내와 함께 확인하세요.",
-            en: "Queues grow at peaks. Use the origin station when you can, and keep sanitizer/tissues in a small pouch. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            zh: "Queues grow at peaks. Use the origin station when you can, and keep sanitizer/tissues in a small pouch. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            ja: "Queues grow at peaks. Use the origin station when you can, and keep sanitizer/tissues in a small pouch. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go."
-          },
-          {
-            ko: "관련 역을 미리 북마크해 두면 지하에서 신호가 약할 때도 스크린샷으로 출구 번호와 개찰 안 시설을 확인할 수 있어요. 캐리어·유모차가 있다면 피크 시간을 피하고 엘리베이터 동선을 우선하세요. 문의나 오류 제보는 K-SUB 문의 페이지의 운영 이메일로 보내 주시면 데이터 개선에 반영합니다.",
-            en: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            zh: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            ja: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset."
+            ko: "피크 시간에는 줄이 길어요. 가능하면 출발역에서 해결하고, 손소독제·티슈를 작은 파우치에 두면 편해요.",
+            en: "Queues grow at peaks. Use the origin station when you can, and keep sanitizer/tissues in a small pouch.",
+            zh: "Queues grow at peaks. Use the origin station when you can, and keep sanitizer/tissues in a small pouch.",
+            ja: "Queues grow at peaks. Use the origin station when you can, and keep sanitizer/tissues in a small pouch."
           }
         ]
       }
@@ -3131,16 +2943,10 @@ export const GUIDE_ARTICLES_DEEP = [
         },
         paragraphs: [
           {
-            ko: "평일 아침·저녁이 가장 붐비고, 금요일 저녁·행사일은 더 길어질 수 있어요. 관광 일정이 유연하면 피크를 피해 이동하세요. 이 가이드는 여행자가 현장에서 바로 판단할 수 있도록 출구·환승·시설 기준으로 작성했으며, 역별 상세는 K-SUB 역 페이지의 화장실·보관함·엘리베이터·환승 칸 정보와 함께 보시면 더 정확해요. 운영 시간·요금·막차는 시기에 따라 바뀔 수 있으니 출발 직전 공식 안내와 함께 확인하세요.",
-            en: "Weekday mornings and evenings are densest; Friday evenings and event days stretch longer. Shift tourist legs off-peak when flexible. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            zh: "Weekday mornings and evenings are densest; Friday evenings and event days stretch longer. Shift tourist legs off-peak when flexible. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            ja: "Weekday mornings and evenings are densest; Friday evenings and event days stretch longer. Shift tourist legs off-peak when flexible. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go."
-          },
-          {
-            ko: "관련 역을 미리 북마크해 두면 지하에서 신호가 약할 때도 스크린샷으로 출구 번호와 개찰 안 시설을 확인할 수 있어요. 캐리어·유모차가 있다면 피크 시간을 피하고 엘리베이터 동선을 우선하세요. 문의나 오류 제보는 K-SUB 문의 페이지의 운영 이메일로 보내 주시면 데이터 개선에 반영합니다.",
-            en: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            zh: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            ja: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset."
+            ko: "평일 아침·저녁이 가장 붐비고, 금요일 저녁·행사일은 더 길어질 수 있어요. 관광 일정이 유연하면 피크를 피해 이동하세요.",
+            en: "Weekday mornings and evenings are densest; Friday evenings and event days stretch longer. Shift tourist legs off-peak when flexible.",
+            zh: "Weekday mornings and evenings are densest; Friday evenings and event days stretch longer. Shift tourist legs off-peak when flexible.",
+            ja: "Weekday mornings and evenings are densest; Friday evenings and event days stretch longer. Shift tourist legs off-peak when flexible."
           }
         ]
       },
@@ -3153,16 +2959,10 @@ export const GUIDE_ARTICLES_DEEP = [
         },
         paragraphs: [
           {
-            ko: "엘리베이터·환승 계단 근처 칸은 더 붐비는 경우가 많아요. 반대로 빠른 환승이 필요하면 그 칸을 목표로 하되, 캐리어는 문 쪽 공간을 확보하세요. 이 가이드는 여행자가 현장에서 바로 판단할 수 있도록 출구·환승·시설 기준으로 작성했으며, 역별 상세는 K-SUB 역 페이지의 화장실·보관함·엘리베이터·환승 칸 정보와 함께 보시면 더 정확해요. 운영 시간·요금·막차는 시기에 따라 바뀔 수 있으니 출발 직전 공식 안내와 함께 확인하세요.",
-            en: "Cars by elevators/transfer stairs often pack denser. Aim there for fast transfers, but claim door-adjacent floor space for suitcases. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            zh: "Cars by elevators/transfer stairs often pack denser. Aim there for fast transfers, but claim door-adjacent floor space for suitcases. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            ja: "Cars by elevators/transfer stairs often pack denser. Aim there for fast transfers, but claim door-adjacent floor space for suitcases. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go."
-          },
-          {
-            ko: "관련 역을 미리 북마크해 두면 지하에서 신호가 약할 때도 스크린샷으로 출구 번호와 개찰 안 시설을 확인할 수 있어요. 캐리어·유모차가 있다면 피크 시간을 피하고 엘리베이터 동선을 우선하세요. 문의나 오류 제보는 K-SUB 문의 페이지의 운영 이메일로 보내 주시면 데이터 개선에 반영합니다.",
-            en: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            zh: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            ja: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset."
+            ko: "엘리베이터·환승 계단 근처 칸은 더 붐비는 경우가 많아요. 반대로 빠른 환승이 필요하면 그 칸을 목표로 하되, 캐리어는 문 쪽 공간을 확보하세요.",
+            en: "Cars by elevators/transfer stairs often pack denser. Aim there for fast transfers, but claim door-adjacent floor space for suitcases.",
+            zh: "Cars by elevators/transfer stairs often pack denser. Aim there for fast transfers, but claim door-adjacent floor space for suitcases.",
+            ja: "Cars by elevators/transfer stairs often pack denser. Aim there for fast transfers, but claim door-adjacent floor space for suitcases."
           }
         ]
       },
@@ -3175,16 +2975,10 @@ export const GUIDE_ARTICLES_DEEP = [
         },
         paragraphs: [
           {
-            ko: "피크에 대형 캐리어는 모두에게 힘들어요. 보관함에 맡기거나 낮 이동으로 바꾸세요. 백팩은 앞에 메면 충돌이 줄어요. 이 가이드는 여행자가 현장에서 바로 판단할 수 있도록 출구·환승·시설 기준으로 작성했으며, 역별 상세는 K-SUB 역 페이지의 화장실·보관함·엘리베이터·환승 칸 정보와 함께 보시면 더 정확해요. 운영 시간·요금·막차는 시기에 따라 바뀔 수 있으니 출발 직전 공식 안내와 함께 확인하세요.",
-            en: "Peak hours plus large suitcases strain everyone—use lockers or move by day. Wear backpacks on your front to reduce bumps. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            zh: "Peak hours plus large suitcases strain everyone—use lockers or move by day. Wear backpacks on your front to reduce bumps. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            ja: "Peak hours plus large suitcases strain everyone—use lockers or move by day. Wear backpacks on your front to reduce bumps. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go."
-          },
-          {
-            ko: "관련 역을 미리 북마크해 두면 지하에서 신호가 약할 때도 스크린샷으로 출구 번호와 개찰 안 시설을 확인할 수 있어요. 캐리어·유모차가 있다면 피크 시간을 피하고 엘리베이터 동선을 우선하세요. 문의나 오류 제보는 K-SUB 문의 페이지의 운영 이메일로 보내 주시면 데이터 개선에 반영합니다.",
-            en: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            zh: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            ja: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset."
+            ko: "피크에 대형 캐리어는 모두에게 힘들어요. 보관함에 맡기거나 낮 이동으로 바꾸세요. 백팩은 앞에 메면 충돌이 줄어요.",
+            en: "Peak hours plus large suitcases strain everyone—use lockers or move by day. Wear backpacks on your front to reduce bumps.",
+            zh: "Peak hours plus large suitcases strain everyone—use lockers or move by day. Wear backpacks on your front to reduce bumps.",
+            ja: "Peak hours plus large suitcases strain everyone—use lockers or move by day. Wear backpacks on your front to reduce bumps."
           }
         ]
       },
@@ -3197,16 +2991,10 @@ export const GUIDE_ARTICLES_DEEP = [
         },
         paragraphs: [
           {
-            ko: "한 정거장 전에 출구 쪽으로 이동해 두세요. 문이 열리고 급하게 밀리면 위험해요. 이 가이드는 여행자가 현장에서 바로 판단할 수 있도록 출구·환승·시설 기준으로 작성했으며, 역별 상세는 K-SUB 역 페이지의 화장실·보관함·엘리베이터·환승 칸 정보와 함께 보시면 더 정확해요. 운영 시간·요금·막차는 시기에 따라 바뀔 수 있으니 출발 직전 공식 안내와 함께 확인하세요.",
-            en: "Shift toward the door one station early. Surging when doors open is unsafe. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            zh: "Shift toward the door one station early. Surging when doors open is unsafe. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            ja: "Shift toward the door one station early. Surging when doors open is unsafe. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go."
-          },
-          {
-            ko: "관련 역을 미리 북마크해 두면 지하에서 신호가 약할 때도 스크린샷으로 출구 번호와 개찰 안 시설을 확인할 수 있어요. 캐리어·유모차가 있다면 피크 시간을 피하고 엘리베이터 동선을 우선하세요. 문의나 오류 제보는 K-SUB 문의 페이지의 운영 이메일로 보내 주시면 데이터 개선에 반영합니다.",
-            en: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            zh: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            ja: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset."
+            ko: "한 정거장 전에 출구 쪽으로 이동해 두세요. 문이 열리고 급하게 밀리면 위험해요.",
+            en: "Shift toward the door one station early. Surging when doors open is unsafe.",
+            zh: "Shift toward the door one station early. Surging when doors open is unsafe.",
+            ja: "Shift toward the door one station early. Surging when doors open is unsafe."
           }
         ]
       }
@@ -3255,16 +3043,10 @@ export const GUIDE_ARTICLES_DEEP = [
         },
         paragraphs: [
           {
-            ko: "영어 역명은 로마자 표기를 쓰고, Line 2처럼 호선 번호가 병기돼요. 같은 발음이라도 표기가 헷갈릴 수 있어 K-SUB에 보이는 영어명과 한국어명을 함께 저장하세요. 이 가이드는 여행자가 현장에서 바로 판단할 수 있도록 출구·환승·시설 기준으로 작성했으며, 역별 상세는 K-SUB 역 페이지의 화장실·보관함·엘리베이터·환승 칸 정보와 함께 보시면 더 정확해요. 운영 시간·요금·막차는 시기에 따라 바뀔 수 있으니 출발 직전 공식 안내와 함께 확인하세요.",
-            en: "English names use romanization with line numbers like Line 2. Spellings can confuse—save both the English and Korean labels shown on K-SUB. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            zh: "English names use romanization with line numbers like Line 2. Spellings can confuse—save both the English and Korean labels shown on K-SUB. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            ja: "English names use romanization with line numbers like Line 2. Spellings can confuse—save both the English and Korean labels shown on K-SUB. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go."
-          },
-          {
-            ko: "관련 역을 미리 북마크해 두면 지하에서 신호가 약할 때도 스크린샷으로 출구 번호와 개찰 안 시설을 확인할 수 있어요. 캐리어·유모차가 있다면 피크 시간을 피하고 엘리베이터 동선을 우선하세요. 문의나 오류 제보는 K-SUB 문의 페이지의 운영 이메일로 보내 주시면 데이터 개선에 반영합니다.",
-            en: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            zh: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            ja: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset."
+            ko: "영어 역명은 로마자 표기를 쓰고, Line 2처럼 호선 번호가 병기돼요. 같은 발음이라도 표기가 헷갈릴 수 있어 K-SUB에 보이는 영어명과 한국어명을 함께 저장하세요.",
+            en: "English names use romanization with line numbers like Line 2. Spellings can confuse—save both the English and Korean labels shown on K-SUB.",
+            zh: "English names use romanization with line numbers like Line 2. Spellings can confuse—save both the English and Korean labels shown on K-SUB.",
+            ja: "English names use romanization with line numbers like Line 2. Spellings can confuse—save both the English and Korean labels shown on K-SUB."
           }
         ]
       },
@@ -3277,16 +3059,10 @@ export const GUIDE_ARTICLES_DEEP = [
         },
         paragraphs: [
           {
-            ko: "호선 색띠를 먼저 보고, 그다음 행선 방면 문구를 읽으면 속도가 나요. 색만 보고 타면 반대 방향을 탈 수 있으니 방면 문구는 필수예요. 이 가이드는 여행자가 현장에서 바로 판단할 수 있도록 출구·환승·시설 기준으로 작성했으며, 역별 상세는 K-SUB 역 페이지의 화장실·보관함·엘리베이터·환승 칸 정보와 함께 보시면 더 정확해요. 운영 시간·요금·막차는 시기에 따라 바뀔 수 있으니 출발 직전 공식 안내와 함께 확인하세요.",
-            en: "Read the line color first, then the destination text. Color alone can send you the wrong way. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            zh: "Read the line color first, then the destination text. Color alone can send you the wrong way. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            ja: "Read the line color first, then the destination text. Color alone can send you the wrong way. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go."
-          },
-          {
-            ko: "관련 역을 미리 북마크해 두면 지하에서 신호가 약할 때도 스크린샷으로 출구 번호와 개찰 안 시설을 확인할 수 있어요. 캐리어·유모차가 있다면 피크 시간을 피하고 엘리베이터 동선을 우선하세요. 문의나 오류 제보는 K-SUB 문의 페이지의 운영 이메일로 보내 주시면 데이터 개선에 반영합니다.",
-            en: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            zh: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            ja: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset."
+            ko: "호선 색띠를 먼저 보고, 그다음 행선 방면 문구를 읽으면 속도가 나요. 색만 보고 타면 반대 방향을 탈 수 있으니 방면 문구는 필수예요.",
+            en: "Read the line color first, then the destination text. Color alone can send you the wrong way.",
+            zh: "Read the line color first, then the destination text. Color alone can send you the wrong way.",
+            ja: "Read the line color first, then the destination text. Color alone can send you the wrong way."
           }
         ]
       },
@@ -3299,16 +3075,10 @@ export const GUIDE_ARTICLES_DEEP = [
         },
         paragraphs: [
           {
-            ko: "K-SUB로 출구·화장실·보관함을 정한 뒤, 지도 앱으로 지상 도보를 이어가면 역할이 나뉘어 헷갈림이 줄어요. 이 가이드는 여행자가 현장에서 바로 판단할 수 있도록 출구·환승·시설 기준으로 작성했으며, 역별 상세는 K-SUB 역 페이지의 화장실·보관함·엘리베이터·환승 칸 정보와 함께 보시면 더 정확해요. 운영 시간·요금·막차는 시기에 따라 바뀔 수 있으니 출발 직전 공식 안내와 함께 확인하세요.",
-            en: "Use K-SUB for exits/restrooms/lockers, then a maps app for the aboveground walk—split jobs, fewer mistakes. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            zh: "Use K-SUB for exits/restrooms/lockers, then a maps app for the aboveground walk—split jobs, fewer mistakes. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            ja: "Use K-SUB for exits/restrooms/lockers, then a maps app for the aboveground walk—split jobs, fewer mistakes. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go."
-          },
-          {
-            ko: "관련 역을 미리 북마크해 두면 지하에서 신호가 약할 때도 스크린샷으로 출구 번호와 개찰 안 시설을 확인할 수 있어요. 캐리어·유모차가 있다면 피크 시간을 피하고 엘리베이터 동선을 우선하세요. 문의나 오류 제보는 K-SUB 문의 페이지의 운영 이메일로 보내 주시면 데이터 개선에 반영합니다.",
-            en: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            zh: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            ja: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset."
+            ko: "K-SUB로 출구·화장실·보관함을 정한 뒤, 지도 앱으로 지상 도보를 이어가면 역할이 나뉘어 헷갈림이 줄어요.",
+            en: "Use K-SUB for exits/restrooms/lockers, then a maps app for the aboveground walk—split jobs, fewer mistakes.",
+            zh: "Use K-SUB for exits/restrooms/lockers, then a maps app for the aboveground walk—split jobs, fewer mistakes.",
+            ja: "Use K-SUB for exits/restrooms/lockers, then a maps app for the aboveground walk—split jobs, fewer mistakes."
           }
         ]
       },
@@ -3321,16 +3091,10 @@ export const GUIDE_ARTICLES_DEEP = [
         },
         paragraphs: [
           {
-            ko: "지하에서는 신호가 약할 수 있어요. 핵심 역 페이지를 미리 열어 두거나 스크린샷을 저장해 두세요. 이 가이드는 여행자가 현장에서 바로 판단할 수 있도록 출구·환승·시설 기준으로 작성했으며, 역별 상세는 K-SUB 역 페이지의 화장실·보관함·엘리베이터·환승 칸 정보와 함께 보시면 더 정확해요. 운영 시간·요금·막차는 시기에 따라 바뀔 수 있으니 출발 직전 공식 안내와 함께 확인하세요.",
-            en: "Signal drops underground. Prefetch key station pages or save screenshots. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            zh: "Signal drops underground. Prefetch key station pages or save screenshots. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            ja: "Signal drops underground. Prefetch key station pages or save screenshots. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go."
-          },
-          {
-            ko: "관련 역을 미리 북마크해 두면 지하에서 신호가 약할 때도 스크린샷으로 출구 번호와 개찰 안 시설을 확인할 수 있어요. 캐리어·유모차가 있다면 피크 시간을 피하고 엘리베이터 동선을 우선하세요. 문의나 오류 제보는 K-SUB 문의 페이지의 운영 이메일로 보내 주시면 데이터 개선에 반영합니다.",
-            en: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            zh: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            ja: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset."
+            ko: "지하에서는 신호가 약할 수 있어요. 핵심 역 페이지를 미리 열어 두거나 스크린샷을 저장해 두세요.",
+            en: "Signal drops underground. Prefetch key station pages or save screenshots.",
+            zh: "Signal drops underground. Prefetch key station pages or save screenshots.",
+            ja: "Signal drops underground. Prefetch key station pages or save screenshots."
           }
         ]
       }
@@ -3378,16 +3142,10 @@ export const GUIDE_ARTICLES_DEEP = [
         },
         paragraphs: [
           {
-            ko: "대부분의 여행자에게 기본값이에요. 버스·전철 환승에 유리하고 편의점에서 충전하기 쉬워요. 카드는 기념으로 가져가도 되고, 잔액 환불 규정은 판매처마다 다를 수 있어요. 이 가이드는 여행자가 현장에서 바로 판단할 수 있도록 출구·환승·시설 기준으로 작성했으며, 역별 상세는 K-SUB 역 페이지의 화장실·보관함·엘리베이터·환승 칸 정보와 함께 보시면 더 정확해요. 운영 시간·요금·막차는 시기에 따라 바뀔 수 있으니 출발 직전 공식 안내와 함께 확인하세요.",
-            en: "The default for most visitors: easy bus/metro transfers and convenience-store top-ups. Keep it as a souvenir; refund rules vary by seller. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            zh: "The default for most visitors: easy bus/metro transfers and convenience-store top-ups. Keep it as a souvenir; refund rules vary by seller. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            ja: "The default for most visitors: easy bus/metro transfers and convenience-store top-ups. Keep it as a souvenir; refund rules vary by seller. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go."
-          },
-          {
-            ko: "관련 역을 미리 북마크해 두면 지하에서 신호가 약할 때도 스크린샷으로 출구 번호와 개찰 안 시설을 확인할 수 있어요. 캐리어·유모차가 있다면 피크 시간을 피하고 엘리베이터 동선을 우선하세요. 문의나 오류 제보는 K-SUB 문의 페이지의 운영 이메일로 보내 주시면 데이터 개선에 반영합니다.",
-            en: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            zh: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            ja: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset."
+            ko: "대부분의 여행자에게 기본값이에요. 버스·전철 환승에 유리하고 편의점에서 충전하기 쉬워요. 카드는 기념으로 가져가도 되고, 잔액 환불 규정은 판매처마다 다를 수 있어요.",
+            en: "The default for most visitors: easy bus/metro transfers and convenience-store top-ups. Keep it as a souvenir; refund rules vary by seller.",
+            zh: "The default for most visitors: easy bus/metro transfers and convenience-store top-ups. Keep it as a souvenir; refund rules vary by seller.",
+            ja: "The default for most visitors: easy bus/metro transfers and convenience-store top-ups. Keep it as a souvenir; refund rules vary by seller."
           }
         ]
       },
@@ -3400,16 +3158,10 @@ export const GUIDE_ARTICLES_DEEP = [
         },
         paragraphs: [
           {
-            ko: "하루 동안 이동이 매우 많을 때 검토할 만해요. 다만 공항철도 직통·일부 별도 요금 구간은 제외될 수 있으니 조건을 읽으세요. 이 가이드는 여행자가 현장에서 바로 판단할 수 있도록 출구·환승·시설 기준으로 작성했으며, 역별 상세는 K-SUB 역 페이지의 화장실·보관함·엘리베이터·환승 칸 정보와 함께 보시면 더 정확해요. 운영 시간·요금·막차는 시기에 따라 바뀔 수 있으니 출발 직전 공식 안내와 함께 확인하세요.",
-            en: "Consider them only if you ride a lot in one day. AREX express and some special fares may be excluded—read the fine print. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            zh: "Consider them only if you ride a lot in one day. AREX express and some special fares may be excluded—read the fine print. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            ja: "Consider them only if you ride a lot in one day. AREX express and some special fares may be excluded—read the fine print. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go."
-          },
-          {
-            ko: "관련 역을 미리 북마크해 두면 지하에서 신호가 약할 때도 스크린샷으로 출구 번호와 개찰 안 시설을 확인할 수 있어요. 캐리어·유모차가 있다면 피크 시간을 피하고 엘리베이터 동선을 우선하세요. 문의나 오류 제보는 K-SUB 문의 페이지의 운영 이메일로 보내 주시면 데이터 개선에 반영합니다.",
-            en: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            zh: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            ja: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset."
+            ko: "하루 동안 이동이 매우 많을 때 검토할 만해요. 다만 공항철도 직통·일부 별도 요금 구간은 제외될 수 있으니 조건을 읽으세요.",
+            en: "Consider them only if you ride a lot in one day. AREX express and some special fares may be excluded—read the fine print.",
+            zh: "Consider them only if you ride a lot in one day. AREX express and some special fares may be excluded—read the fine print.",
+            ja: "Consider them only if you ride a lot in one day. AREX express and some special fares may be excluded—read the fine print."
           }
         ]
       },
@@ -3422,16 +3174,10 @@ export const GUIDE_ARTICLES_DEEP = [
         },
         paragraphs: [
           {
-            ko: "2–3일이면 교통카드 충전이 단순하고, 장기 체류·재방문이면 카드를 재사용하는 편이 편해요. 일정이 지하철 위주인지 버스 혼합인지 먼저 보세요. 이 가이드는 여행자가 현장에서 바로 판단할 수 있도록 출구·환승·시설 기준으로 작성했으며, 역별 상세는 K-SUB 역 페이지의 화장실·보관함·엘리베이터·환승 칸 정보와 함께 보시면 더 정확해요. 운영 시간·요금·막차는 시기에 따라 바뀔 수 있으니 출발 직전 공식 안내와 함께 확인하세요.",
-            en: "For 2–3 days, simple card top-ups win; longer or return trips favor reusing a card. Decide metro-only vs bus mix first. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            zh: "For 2–3 days, simple card top-ups win; longer or return trips favor reusing a card. Decide metro-only vs bus mix first. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            ja: "For 2–3 days, simple card top-ups win; longer or return trips favor reusing a card. Decide metro-only vs bus mix first. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go."
-          },
-          {
-            ko: "관련 역을 미리 북마크해 두면 지하에서 신호가 약할 때도 스크린샷으로 출구 번호와 개찰 안 시설을 확인할 수 있어요. 캐리어·유모차가 있다면 피크 시간을 피하고 엘리베이터 동선을 우선하세요. 문의나 오류 제보는 K-SUB 문의 페이지의 운영 이메일로 보내 주시면 데이터 개선에 반영합니다.",
-            en: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            zh: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            ja: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset."
+            ko: "2–3일이면 교통카드 충전이 단순하고, 장기 체류·재방문이면 카드를 재사용하는 편이 편해요. 일정이 지하철 위주인지 버스 혼합인지 먼저 보세요.",
+            en: "For 2–3 days, simple card top-ups win; longer or return trips favor reusing a card. Decide metro-only vs bus mix first.",
+            zh: "For 2–3 days, simple card top-ups win; longer or return trips favor reusing a card. Decide metro-only vs bus mix first.",
+            ja: "For 2–3 days, simple card top-ups win; longer or return trips favor reusing a card. Decide metro-only vs bus mix first."
           }
         ]
       },
@@ -3444,16 +3190,10 @@ export const GUIDE_ARTICLES_DEEP = [
         },
         paragraphs: [
           {
-            ko: "친구와 카드 공유, 잔액 0으로 개찰 시도, 패스 적용 구간 오해가 대표적 실패예요. 출발 전 잔액·적용 범위를 확인하세요. 이 가이드는 여행자가 현장에서 바로 판단할 수 있도록 출구·환승·시설 기준으로 작성했으며, 역별 상세는 K-SUB 역 페이지의 화장실·보관함·엘리베이터·환승 칸 정보와 함께 보시면 더 정확해요. 운영 시간·요금·막차는 시기에 따라 바뀔 수 있으니 출발 직전 공식 안내와 함께 확인하세요.",
-            en: "Sharing cards, tapping with zero balance and misunderstanding pass coverage are classic failures—verify balance and coverage before you go. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            zh: "Sharing cards, tapping with zero balance and misunderstanding pass coverage are classic failures—verify balance and coverage before you go. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go.",
-            ja: "Sharing cards, tapping with zero balance and misunderstanding pass coverage are classic failures—verify balance and coverage before you go. This guide is written around exits, transfers and facilities so travelers can decide on the spot. Pair it with each station’s restroom, locker, elevator and transfer-car notes on K-SUB for precision. Hours, fares and last trains change—confirm with official notices right before you go."
-          },
-          {
-            ko: "관련 역을 미리 북마크해 두면 지하에서 신호가 약할 때도 스크린샷으로 출구 번호와 개찰 안 시설을 확인할 수 있어요. 캐리어·유모차가 있다면 피크 시간을 피하고 엘리베이터 동선을 우선하세요. 문의나 오류 제보는 K-SUB 문의 페이지의 운영 이메일로 보내 주시면 데이터 개선에 반영합니다.",
-            en: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            zh: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset.",
-            ja: "Bookmark related stations so you can still check exit numbers and inside-gate facilities from screenshots when signal drops underground. With luggage or strollers, avoid peak hours and prioritize elevator routes. Send questions or corrections via the K-SUB contact email so we can improve the dataset."
+            ko: "친구와 카드 공유, 잔액 0으로 개찰 시도, 패스 적용 구간 오해가 대표적 실패예요. 출발 전 잔액·적용 범위를 확인하세요.",
+            en: "Sharing cards, tapping with zero balance and misunderstanding pass coverage are classic failures—verify balance and coverage before you go.",
+            zh: "Sharing cards, tapping with zero balance and misunderstanding pass coverage are classic failures—verify balance and coverage before you go.",
+            ja: "Sharing cards, tapping with zero balance and misunderstanding pass coverage are classic failures—verify balance and coverage before you go."
           }
         ]
       }

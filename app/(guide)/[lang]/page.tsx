@@ -4,8 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ALL_LINES, GUIDE_STATIONS, POPULAR_GUIDES } from "../../_lib/guide";
 import GoogleSeoSchema from "../../_components/GoogleSeoSchema";
-import { COPY, gt, HOME_FAQ_EN, HOME_KEYWORDS, homeMetaTitle, tc } from "../../_lib/guideCopy";
-import { GUIDE_LANGUAGES, isGuideLocale } from "../../_lib/guideLocale";
+import { COPY, gt, HOME_FAQ, HOME_KEYWORDS, homeMetaTitle, tc } from "../../_lib/guideCopy";
+import { contentLocale, GUIDE_LANGUAGES, isGuideLocale } from "../../_lib/guideLocale";
 import { pt } from "../../_lib/plannerText";
 import { top15Stations } from "../../_lib/seoHubs";
 import { guideAlternates, OG_LOCALES, SITE_BRAND_DISPLAY, SITE_URL } from "../../_lib/site";
@@ -54,7 +54,7 @@ export default async function GuideHome({ params }: PageProps<"/[lang]">) {
   cacheLife("max");
   const { lang } = await params;
   if (!isGuideLocale(lang)) notFound();
-  const faq = lang === "en" ? HOME_FAQ_EN : [];
+  const faq = HOME_FAQ[contentLocale(lang)];
   /** One row per line for the crawlable station hub table: how many guides it has and where to start. */
   const lineRows = ALL_LINES.map((line) => {
     const stations = GUIDE_STATIONS.filter((station) => station.lines.includes(line));

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { cacheLife } from "next/cache";
-import { GUIDE_ARTICLES, guideHasLocale } from "./_lib/guideArticles";
+import { GUIDE_ARTICLES, guideIsIndexable } from "./_lib/guideArticles";
 import { GUIDE_HREFLANGS } from "./_lib/guideLocale";
 import { stationSitemapPriority } from "./_lib/seoHubs";
 import { GUIDE_UPDATED, SITE_URL } from "./_lib/site";
@@ -62,6 +62,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     ...guideEntries("", 0.95),
     ...guideEntries("/guides", 0.95),
+    ...guideEntries("/stations", 0.85),
+    ...guideEntries("/map", 0.8),
+    ...guideEntries("/planner", 0.75),
     ...guideEntries("/about", 0.7),
     ...guideEntries("/privacy", 0.7),
     ...guideEntries("/terms", 0.7),
@@ -71,7 +74,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       guideEntries(
         `/guides/${article.slug}`,
         0.9,
-        SITEMAP_ARTICLE_LOCALES.filter((locale) => guideHasLocale(article, locale)),
+        SITEMAP_ARTICLE_LOCALES.filter((locale) => guideIsIndexable(article, locale)),
       ),
     ),
     ...sitemapCoreStations().flatMap((station) =>
