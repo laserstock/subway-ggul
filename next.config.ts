@@ -36,14 +36,12 @@ const nextConfig: NextConfig = {
    */
   async redirects() {
     return [
-      // Legacy Vercel aliases: 308 the bare production hosts to the canonical custom domain so
-      // Google indexes one host. Preview hosts (subway-ggul-*.vercel.app) do not match these exact hosts.
-      {
-        source: "/:path*",
-        has: [{ type: "host", value: "subway-ggul.vercel.app" }],
-        destination: "https://www.k-sub.com/:path*",
-        permanent: true,
-      },
+      // Legacy Vercel alias: 308 k-sub.vercel.app to the canonical custom domain so Google indexes one host.
+      // Preview hosts (subway-ggul-*.vercel.app) do not match this exact host.
+      // Do NOT redirect subway-ggul.vercel.app: Capacitor server.url uses it for the Play app.
+      // A redirect to another host makes Capacitor open Chrome, which cuts the native bridge (arrival
+      // alerts / background location) and loses html[data-platform="app"]. It is excluded from search
+      // with X-Robots-Tag instead (see headers() below).
       {
         source: "/:path*",
         has: [{ type: "host", value: "k-sub.vercel.app" }],
@@ -71,6 +69,13 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      // The Android app shell loads subway-ggul.vercel.app in its WebView (capacitor.config.ts server.url).
+      // Keep it reachable (no redirect) and stop Google from indexing this duplicate host.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "subway-ggul.vercel.app" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
       {
         source: "/sw.js",
         headers: [
