@@ -1,4 +1,5 @@
 import type { Localized } from "./stations";
+import { STEP_FREE_NOTE_LOCALES, STEP_FREE_TOILET_LOCALES } from "./stepFreeNoteLocales";
 
 export type LevelKind = "street" | "concourse" | "platform" | "passage";
 
@@ -48,11 +49,14 @@ export const STREET_LIFT_EXIT: Localized = {
 };
 
 export function note(icon: string, ko: string, en: string): StepFreeNote {
-  return { icon, text: { ko, en } };
+  return { icon, text: { ko, en, ...(STEP_FREE_NOTE_LOCALES[ko] ?? {}) } };
 }
 
 export function toilet(ko: string, en: string): StepFreeNote {
-  return note("🚻", `화장실: ${ko}`, `Toilets: ${en}`);
+  return {
+    icon: "🚻",
+    text: { ko: `화장실: ${ko}`, en: `Toilets: ${en}`, ...(STEP_FREE_TOILET_LOCALES[ko] ?? {}) },
+  };
 }
 
 export const STREET: StepFreeLevel = { floor: "1F", kind: "street" };

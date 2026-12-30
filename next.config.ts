@@ -65,6 +65,13 @@ const nextConfig: NextConfig = {
         destination: "/:lang/guides/:slug",
         permanent: true,
       },
+      // The earlier lost-and-found guide slug used in links and notes is now published as
+      // lost-and-found-centers; send the old four-locale URLs there instead of a 404.
+      {
+        source: "/:lang(en|ko|ja|zh|zh-tw)/guides/lost-and-found",
+        destination: "/:lang/guides/lost-and-found-centers",
+        permanent: true,
+      },
     ];
   },
   async headers() {
