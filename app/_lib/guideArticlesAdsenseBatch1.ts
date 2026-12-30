@@ -338,6 +338,28 @@ export const GUIDE_ARTICLES_ADSENSE_BATCH1 = [
           },
         },
       },
+      {
+        heading: {
+          ko: "큰 짐이 있을 때 공항리무진(공항버스) 이용하기",
+          en: "Using the Airport Limousine Bus with Heavy Bags",
+          zh: "行李多时乘坐机场大巴（豪华巴士）",
+          ja: "荷物が多いときに空港リムジンバスを利用する",
+        },
+        paragraphs: [
+          {
+            ko: "큰 캐리어나 유모차가 있어 엘리베이터 동선이 부담스럽다면 공항리무진(공항버스)도 좋은 선택지예요. 인천공항에서 서울 시내로 가는 공항리무진은 성인 17,000원(어린이 12,000원), 김포공항 경유 노선은 16,000원이고 보통 60~80분 걸려요. 제1터미널(T1)에서는 1층 도착층 밖 버스 정류장(서울행 노선은 주로 3~7번 출입구 앞)에서 타고, 1층 4·6·9·11번 출입구 안쪽 매표소나 24시간 무인발권기에서 표를 살 수 있어요. 제2터미널(T2)은 교통센터 지하 1층(B1) 버스터미널에서 타며, 매표소는 04:00~24:00, 무인발권기는 24시간 운영해요.",
+            en: "If a big suitcase or stroller makes elevator routes a worry, an airport limousine bus is a good alternative. From Incheon Airport into Seoul, Airport Limousine fares are ₩17,000 for adults (₩12,000 for children), or ₩16,000 on routes via Gimpo Airport, with a ride of about 60–80 minutes. At Terminal 1, board at the bus stops outside on the 1F arrivals level (Seoul-bound routes mostly by Exits 3–7), and buy a ticket at the 1F indoor ticket offices by Exits 4, 6, 9 and 11 or at a 24-hour kiosk. At Terminal 2, board at the Transportation Center bus terminal on B1; its ticket office is open 04:00–24:00 and kiosks run 24 hours.",
+            zh: "如果大件行李箱或婴儿车让电梯路线费心，机场大巴（豪华巴士）也是不错的选择。从仁川机场到首尔市区的机场豪华巴士成人票价17,000韩元（儿童12,000韩元），经金浦机场的线路16,000韩元，车程约60~80分钟。第1航站楼（T1）在1层到达层外的巴士站乘车（首尔方向线路主要在3~7号出口前），可在1层4·6·9·11号出口内侧售票处或24小时自动售票机购票。第2航站楼（T2）在交通中心地下1层（B1）巴士客运站乘车，售票处04:00~24:00，自动售票机24小时运行。",
+            ja: "大きなスーツケースやベビーカーがあるとエレベーター動線が負担になりますが、空港リムジンバス（空港バス）もよい選択です。仁川空港からソウル市内への空港リムジンバスは大人17,000ウォン（子ども12,000ウォン）、金浦空港経由の路線は16,000ウォンで、所要時間はおよそ60～80分です。第1ターミナル（T1）は1階到着ロビーの外にあるバス停留所（ソウル行きは主に3～7番出口前）から乗り、1階4・6・9・11番出口内側の窓口か24時間券売機で乗車券を購入できます。第2ターミナル（T2）は交通センター地下1階（B1）のバスターミナルから乗り、窓口は04:00～24:00、券売機は24時間営業です。",
+          },
+          {
+            ko: "2026년 3월 5일 첫차부터 T2에서는 공항리무진 모든 노선에서 승차권을 먼저 사야 해요. T1에서도 현금·T-money로 바로 탈 수 있는 건 6001·6002·6015 세 노선뿐이고, 그 외 노선은 승차권 소지자 우선이며 출발 직전 빈자리가 있을 때만 받아요. 차내에서는 일반 신용·체크카드가 되지 않고 기후동행카드·디스커버서울패스도 쓸 수 없어요. 수하물은 1인 2개(1개 28인치·20kg·세 변 합 158cm 이하)까지 무료이고, 초과 1개당 8,000원이에요. 노선·정류장 번호·운행 시간은 바뀔 수 있으니 공항과 운수사 공식 안내를 확인하세요.",
+            en: "Since the first bus on 5 March 2026, every Airport Limousine route at T2 requires a ticket bought in advance. At T1, only routes 6001, 6002 and 6015 accept cash or T-money at the door; other routes give priority to ticket holders and take cards or cash only for empty seats just before departure. Regular credit and debit cards are not accepted on board, and neither the Climate Card nor Discover Seoul Pass works. Luggage up to two pieces per person (each under 28 inches, 20 kg and 158 cm in total dimensions) is free; each extra piece is ₩8,000. Routes, stop numbers and times can change, so check the airport and operator official notices.",
+            zh: "自2026年3月5日首班车起，在T2乘坐机场豪华巴士的所有线路都必须先买票。在T1也只有6001、6002、6015三条线路可以直接用现金或T-money上车，其余线路优先持票者，仅在发车前有空位时才接受交通卡或现金。车内不能使用普通信用卡或借记卡，气候同行卡、Discover Seoul Pass也不可用。行李每人免费2件（每件28英寸以下、20公斤以下、三边之和158厘米以下），超出每件8,000韩元。线路、停靠站编号和运行时间可能变动，请查看机场和运营商的官方公告。",
+            ja: "2026年3月5日の始発から、T2では空港リムジンの全路線で乗車券を先に購入する必要があります。T1でも現金・T-moneyのまま直接乗れるのは6001・6002・6015の3路線だけで、それ以外は乗車券所持者優先、出発直前に空席がある場合のみ交通カード・現金で乗れます。車内では一般のクレジット・デビットカードは使えず、気候同行カードやDiscover Seoul Passも利用できません。荷物は1人2個まで無料（1個28インチ未満・20kg未満・3辺合計158cm以下）、超過は1個8,000ウォンです。路線・停留所番号・運行時間は変わる場合があるので、空港と運行会社の公式案内を確認してください。",
+          },
+        ],
+      },
     ],
     faq: [
       {

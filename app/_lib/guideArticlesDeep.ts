@@ -326,82 +326,154 @@ export const GUIDE_ARTICLES_DEEP = [
     slug: "step-free-family",
     icon: "train",
     title: {
-      ko: "유모차·휠체어로 서울 지하철 타는 법",
-      en: "Step-free Seoul subway for strollers and wheelchairs",
-      zh: "Step-free Seoul subway for strollers and wheelchairs",
-      ja: "Step-free Seoul subway for strollers and wheelchairs"
+      ko: "유모차·휠체어·큰 캐리어로 서울 지하철 타는 법: 엘리베이터 출구와 계단 없는 환승",
+      en: "Step-Free Seoul Subway for Strollers, Wheelchairs and Big Suitcases: Elevator Exits and Stair-Free Transfers",
+      zh: "推婴儿车、坐轮椅、拖大行李箱怎么坐首尔地铁：电梯出口与无楼梯换乘",
+      ja: "ベビーカー・車いす・大きなスーツケースでソウル地下鉄に乗る方法：エレベーター出口と階段なしの乗り換え",
     },
     description: {
-      ko: "지상~승강장 엘리베이터 동선, 환승 계단 우회, 가족 동선 팁.",
-      en: "Street-to-platform elevators, stairs-free transfer workarounds, and family flow tips.",
-      zh: "Street-to-platform elevators, stairs-free transfer workarounds, and family flow tips.",
-      ja: "Street-to-platform elevators, stairs-free transfer workarounds, and family flow tips."
+      ko: "지상~승강장 엘리베이터 출구 고르는 법, 계단만 있는 환승 통로 피하는 법, 출퇴근 시간대와 역무원 도움 요청, 유모차·캐리어 실전 팁까지 한 번에 정리했어요.",
+      en: "How to pick the exit with a street-to-platform elevator, avoid transfers that are stairs only, time your ride around rush hour, ask staff for help, and move with a stroller or suitcase.",
+      zh: "如何挑选从地面到站台全程有电梯的出口，避开只有楼梯的换乘通道，错开上下班高峰，向站务员求助，以及推婴儿车、拖行李箱的实用技巧。",
+      ja: "地上からホームまでエレベーターでつながる出口の選び方、階段だけの乗り換え通路の避け方、ラッシュ時の時間調整、駅員への頼り方、ベビーカーやキャリーの実践のコツまでまとめました。",
     },
+    answers: [
+      {
+        ko: "모든 출구에 엘리베이터가 있는 건 아니에요. K-SUB 역 페이지의 '계단 없이 / 엘리베이터' 항목에서 지상~승강장을 엘리베이터로 잇는 출구를 먼저 고르세요.",
+        en: "Not every exit has an elevator. On the K-SUB station page, open the Step-free access (elevators) section and pick the exit that links the street and the platform by elevator.",
+        zh: "并非每个出口都有电梯。请在K-SUB车站页面的“无障碍通道（电梯）”一栏，先选出可以从地面乘电梯直达站台的出口。",
+        ja: "すべての出口にエレベーターがあるわけではありません。K-SUBの駅ページで「階段なし／エレベーター」欄を開き、地上とホームをエレベーターでつなぐ出口を先に選びましょう。",
+      },
+      {
+        ko: "환승 통로가 계단·에스컬레이터뿐인 역도 있어요. 환승 전에 K-SUB 역 페이지에서 환승 동선과 엘리베이터 위치를 확인하세요.",
+        en: "Some transfer passages have only stairs or escalators. Before you transfer, check the transfer route and elevator positions on the K-SUB station page.",
+        zh: "有些换乘通道只有楼梯或扶梯。换乘前请先在K-SUB车站页面确认换乘路线和电梯位置。",
+        ja: "乗り換え通路が階段・エスカレーターだけの駅もあります。乗り換え前にK-SUBの駅ページで乗換動線とエレベーターの位置を確認しましょう。",
+      },
+      {
+        ko: "출퇴근 시간에는 엘리베이터가 가장 붐벼요. 가능하면 10~16시에 이동하고, 유모차는 접을 수 있게 준비하세요.",
+        en: "Elevators are busiest during commute peaks. Travel between 10:00 and 16:00 when you can, and be ready to fold a stroller.",
+        zh: "上下班时段电梯最拥挤。尽量在10~16点之间移动，并把婴儿车准备好可以折叠。",
+        ja: "ラッシュ時間帯はエレベーターが最も混みます。できるだけ10～16時に移動し、ベビーカーは折りたためるようにしておきましょう。",
+      },
+    ],
     sections: [
       {
         heading: {
           ko: "엘리베이터 출구부터 고른다",
-          en: "Start with elevator exits",
-          zh: "Start with elevator exits",
-          ja: "Start with elevator exits"
+          en: "Start with the elevator exit",
+          zh: "先从电梯出口选起",
+          ja: "まずエレベーター出口を選ぶ",
         },
         paragraphs: [
           {
-            ko: "모든 출구에 엘리베이터가 있는 것은 아니에요. K-SUB 역 페이지의 무장애/엘리베이터 항목에서 지상~승강장 연결 출구를 먼저 고르고, 그다음 숙소 방향을 맞추세요.",
-            en: "Not every exit has an elevator. On K-SUB, pick a street-to-platform elevator exit first, then match your hotel direction.",
-            zh: "Not every exit has an elevator. On K-SUB, pick a street-to-platform elevator exit first, then match your hotel direction.",
-            ja: "Not every exit has an elevator. On K-SUB, pick a street-to-platform elevator exit first, then match your hotel direction."
-          }
-        ]
+            ko: "서울 지하철은 모든 출구에 엘리베이터가 있는 게 아니에요. 같은 역이라도 어느 출구로 나가느냐에 따라 엘리베이터로 지상까지 나갈 수 있기도 하고, 계단만 있어 캐리어를 들고 올라가야 하기도 해요. K-SUB 역 페이지의 '계단 없이 / 엘리베이터' 항목은 서울교통공사 역 안내도를 바탕으로 지상~승강장을 엘리베이터로 이어 주는 출구와, 승강장 몇 층에서 대합실 몇 층까지 한 번에 오르는지, 반대편 승강장은 연결통로로 건너가야 하는지까지 정리해 두었어요. 출구 번호를 먼저 정하고 숙소 방향을 맞추면 헛걸음이 줄어요.",
+            en: "Not every exit on the Seoul subway has an elevator. At the same station, one exit may take you from the street to the platform entirely by lift, while another has only stairs. The Step-free access (elevators) section on each K-SUB station page, built from Seoul Metro station maps, lists the exit that connects the street and the platform by elevator, which floors the lift runs between (for example B3 platform to B1 concourse), and whether the opposite platform is reached through a connecting passage. Pick the elevator exit first, then match it to the direction of your hotel.",
+            zh: "首尔地铁并不是每个出口都有电梯。同一个车站，从某个出口可以全程乘电梯往返地面和站台，另一个出口可能只有楼梯。K-SUB车站页面的“无障碍通道（电梯）”一栏根据首尔交通公社的站内导览图，列出了哪些出口能用电梯连接地面与站台、电梯从几层站台直通几层站厅，以及对面站台是否需要经过连接通道。先确定出口编号，再对照住处方向，就能少走冤枉路。",
+            ja: "ソウル地下鉄は、すべての出口にエレベーターがあるわけではありません。同じ駅でも、ある出口は地上からホームまでエレベーターだけで行けますが、別の出口は階段しかないことがあります。K-SUBの駅ページにある「階段なし／エレベーター」欄は、ソウル交通公社の駅案内図をもとに、地上とホームをエレベーターでつなぐ出口、ホームの何階からコンコースの何階まで一度に上がれるか（例：B3ホームからB1コンコース）、反対側のホームへは連絡通路を渡る必要があるかまでまとめています。先に出口番号を決めてから宿の方向に合わせると、無駄な移動が減ります。",
+          },
+          {
+            ko: "실제 예를 들어 보면, 잠실역 2호선은 1번 출구와 4·5번 출구 쪽에 지상 엘리베이터가 있어요. 디지털미디어시티역 6호선은 증산 방면 엘리베이터로 승강장(B2)에서 1F 대합실(1·5번 출구)까지 바로 올라갈 수 있고, 여의도역은 신길 방면 1·2·6번 출구 쪽과 여의나루 방면 3·4·5번 출구 쪽 양쪽에 지상 엘리베이터가 있어요. 이처럼 역마다 엘리베이터가 있는 출구가 다르니, 지도 앱의 '가까운 출구'보다 엘리베이터 출구를 기준으로 동선을 짜는 편이 유모차와 큰 짐에는 훨씬 편해요.",
+            en: "Some concrete examples: at Jamsil Station on Line 2, street lifts serve Exit 1 and the Exit 4·5 side. At Digital Media City Station on Line 6, the lift at the Jeungsan end goes straight from the B2 platform up to the 1F concourse by Exits 1·5. At Yeouido Station there are street lifts on both sides — near Exits 1, 2 and 6 toward Singil, and near Exits 3, 4 and 5 toward Yeouinaru. Because the elevator exit differs from station to station, planning around the elevator exit rather than the nearest exit on a map app makes a stroller or heavy bags much easier.",
+            zh: "举几个实际例子：蚕室站2号线在1号出口以及4·5号出口一侧设有地面电梯；数码媒体城站6号线可在缯山方向的电梯从B2站台直达1F站厅（1·5号出口）；汝矣岛站在新吉方向的1·2·6号出口一侧和汝矣渡口方向的3·4·5号出口一侧都有地面电梯。可见每个站有电梯的出口都不同，推婴儿车或带大件行李时，与其看地图软件上的“最近出口”，不如以电梯出口为准来规划路线，会轻松得多。",
+            ja: "実際の例を見ると、蚕室駅の2号線は1番出口と4・5番出口側に地上エレベーターがあります。デジタルメディアシティ駅の6号線は、繒山方面のエレベーターでホーム(B2)から1Fコンコース（1・5番出口）まで直接上がれます。汝矣島駅は新吉方面の1・2・6番出口側と、汝矣ナル方面の3・4・5番出口側の両方に地上エレベーターがあります。このように駅ごとにエレベーターのある出口は違うので、地図アプリの「一番近い出口」より、エレベーター出口を基準に動線を組むほうが、ベビーカーや大きな荷物ではずっと楽です。",
+          },
+        ],
       },
       {
         heading: {
-          ko: "환승 통로의 함정",
-          en: "Transfer corridor traps",
-          zh: "Transfer corridor traps",
-          ja: "Transfer corridor traps"
+          ko: "환승역에서 계단 없는 동선 찾기",
+          en: "Finding a stair-free route at interchange stations",
+          zh: "在换乘站找一条没有楼梯的路线",
+          ja: "乗換駅で階段のない動線を探す",
         },
         paragraphs: [
           {
-            ko: "환승만 계단·에스컬레이터인 역이 있어요. 그럴 때는 한 역 더 가서 엘리베이터 환승이 되는 역을 쓰거나, 지상으로 나와 버스를 섞는 편이 나을 수 있어요.",
-            en: "Some transfers are stairs/escalator only. Riding one extra stop for an elevator transfer—or mixing a bus aboveground—can be kinder.",
-            zh: "Some transfers are stairs/escalator only. Riding one extra stop for an elevator transfer—or mixing a bus aboveground—can be kinder.",
-            ja: "Some transfers are stairs/escalator only. Riding one extra stop for an elevator transfer—or mixing a bus aboveground—can be kinder."
-          }
-        ]
+            ko: "환승이 모두 계단 없는 것은 아니에요. 같은 역 안에서도 노선마다 깊이가 달라 엘리베이터를 갈아타야 하거나, 경사형 엘리베이터를 타거나, 다른 노선 대합실 쪽 엘리베이터까지 한참 걸어가야 하는 경우가 있어요. 예를 들어 고속터미널역은 3·7·9호선이 얽힌 깊은 역으로, 7호선 구역에는 지상 엘리베이터가 없어 승강장 엘리베이터로 B2에 올라간 뒤 반포 방면 3호선·9호선 대합실 쪽 엘리베이터를 이용해야 해요. 잠실역 8호선은 몽촌토성 방면 엘리베이터로 승강장(B3)에서 B1까지 올라간 뒤 9번 출구 쪽 지상 엘리베이터를 타요.",
+            en: "Not every transfer is stair-free. Lines at the same station sit at different depths, so you may need to change lifts, use an inclined lift, or walk a long way to the lifts by another line's concourse. Express Bus Terminal, for example, is a deep interchange of Lines 3, 7 and 9: the Line 7 area has no street lift, so you take the platform lift up to B2 and then walk toward Banpo to the lifts in the Line 3 and Line 9 concourses. At Jamsil on Line 8, the lift at the Mongchontoseong end runs from the B3 platform to B1, and from there you use the street lift by Exit 9.",
+            zh: "并非所有换乘都是无障碍的。同一个车站里各条线路埋深不同，可能需要换乘电梯、乘坐斜行电梯，或者沿着站厅走很长一段路到另一条线路的电梯。例如高速客运站是3·7·9号线交汇的深层站，7号线区域没有地面电梯，需要先乘站台电梯上到B2，再走到盘浦方向3号线·9号线站厅一侧的电梯。蚕室站8号线则乘梦村土城方向的电梯从B3站台到B1，再使用9号出口一侧的地面电梯。",
+            ja: "乗り換えがすべて階段なしというわけではありません。同じ駅でも路線ごとに深さが違うため、エレベーターを乗り継いだり、傾斜型エレベーターを使ったり、別路線のコンコース側のエレベーターまでかなり歩いたりすることがあります。たとえば高速ターミナル駅は3・7・9号線が入り組む深い駅で、7号線エリアには地上エレベーターがありません。ホームエレベーターでB2に上がり、盤浦方面の3号線・9号線コンコース側のエレベーターを利用します。蚕室駅の8号線は、夢村土城方面のエレベーターでホーム(B3)からB1へ上がり、9番出口側の地上エレベーターに乗ります。",
+          },
+          {
+            ko: "종로3가·공덕·사당처럼 세 노선 이상이 겹치는 역은 엘리베이터 연결이 복잡해요. 원본 역 안내도와 현장 안내를 꼭 확인하고, 짐이 많다면 환승 한 번을 줄이는 노선을 고르거나 한 정거장 옆의 엘리베이터 환승이 편한 역을 이용하는 것도 방법이에요. K-SUB 역 페이지의 '최단 환승' 정보는 환승 칸 위치를 알려 주니, 엘리베이터를 타기로 한 출구와 함께 미리 확인해 두면 좋아요. 승강장에 도착한 뒤에 엘리베이터를 찾느라 왕복하지 않도록, 내리기 전에 연결통로와 엘리베이터 방향을 정해 두세요.",
+            en: "At interchanges where three or more lines overlap, such as Jongno 3-ga, Gongdeok and Sadang, lift connections are complicated. Always check the original station map and on-site signs; with heavy luggage, it can be simpler to choose a route with one fewer transfer, or to ride one stop to a neighboring station whose lift transfer is easier. The fast-transfer information on K-SUB station pages shows which car is closest to the transfer point, so check it together with the exit you plan to take the elevator from. Decide the connecting passage and lift direction before you get off, so you do not have to backtrack searching for a lift after reaching the platform.",
+            zh: "钟路三街、孔德、舍堂这类三条以上线路交会的车站，电梯衔接比较复杂。请务必查看原始站内导览图和现场标识；行李多时，也可以选择少换乘一次的路线，或到隔壁一站换乘更轻松的车站。K-SUB车站页面的“最快换乘”会说明哪节车厢离换乘处最近，建议和计划乘电梯的出口一起提前确认。下车前先确定连接通道和电梯方向，到站台后就不用为了找电梯来回折返。",
+            ja: "鐘路3街・孔徳・舎堂のように3路線以上が重なる駅は、エレベーターのつながりが複雑です。元の駅案内図と現地の表示を必ず確認し、荷物が多いなら乗り換えを1回減らす路線を選ぶか、隣の1駅でエレベーター乗り換えが楽な駅を使うのも手です。K-SUBの駅ページにある「最短乗換」情報は乗換車両の位置を示してくれるので、エレベーターで出る予定の出口とあわせて先に確認しておきましょう。ホームに着いてからエレベーターを探して往復しないように、降りる前に連絡通路とエレベーターの方向を決めておいてください。",
+          },
+        ],
       },
       {
         heading: {
-          ko: "출퇴근 시간 피하기",
-          en: "Avoid peak crush",
-          zh: "Avoid peak crush",
-          ja: "Avoid peak crush"
+          ko: "출퇴근 시간을 피하고 유모차는 접을 준비",
+          en: "Avoid rush hour and be ready to fold a stroller",
+          zh: "避开上下班高峰，婴儿车准备好折叠",
+          ja: "ラッシュを避け、ベビーカーは折りたたむ準備を",
         },
         paragraphs: [
           {
-            ko: "출근·퇴근 시간에는 엘리베이터 앞이 가장 붐벼요. 가능하면 10–16시 이동을 권장하고, 유모차는 접을 수 있게 준비하세요.",
-            en: "Elevators jam hardest at commute peaks. Travel 10:00–16:00 when you can, and be ready to fold a stroller.",
-            zh: "Elevators jam hardest at commute peaks. Travel 10:00–16:00 when you can, and be ready to fold a stroller.",
-            ja: "Elevators jam hardest at commute peaks. Travel 10:00–16:00 when you can, and be ready to fold a stroller."
-          }
-        ]
+            ko: "출근·퇴근 시간에는 엘리베이터 앞이 가장 붐벼요. 유모차나 큰 캐리어를 끌고 여러 번 못 타고 기다리는 일이 생기니, 가능하면 10~16시 사이에 이동하는 편이 좋아요. 어쩔 수 없이 붐비는 시간에 움직여야 한다면 유모차는 접을 수 있게 준비하고, 큰 캐리어는 한 대에 몰아 잡아 엘리베이터 안 공간을 비워 주세요. 열차에서는 휠체어·유모차 표시가 있는 칸을 이용하면 출입구 공간이 넓어요.",
+            en: "Elevator lobbies are most crowded during the morning and evening commute. With a stroller or a large suitcase you may have to let several lifts pass, so travel between 10:00 and 16:00 when you can. If you must move at peak times, be ready to fold the stroller and hold bags together so the lift cabin keeps space free. On the train, the cars marked with wheelchair and stroller symbols have more room by the doors.",
+            zh: "早晚高峰时电梯口最拥挤，推婴儿车或拖大行李箱可能要等好几趟，所以尽量在10~16点之间移动。实在必须在高峰出行时，请把婴儿车准备好可以折叠，行李集中在一处抓稳，给电梯轿厢留出空间。上车时选择贴有轮椅、婴儿车标志的车厢，门口空间更宽敞。",
+            ja: "出勤・退勤の時間帯はエレベーター前が最も混みます。ベビーカーや大きなキャリーでは何台か見送ることになるので、できるだけ10～16時の間に移動するのがおすすめです。どうしてもラッシュ時に動く場合は、ベビーカーを折りたためるようにしておき、荷物をまとめて持ってエレベーターのかごに余裕を残しましょう。列車では車いす・ベビーカーのマークがある車両だと、ドア付近のスペースが広めです。",
+          },
+          {
+            ko: "환승이나 출구가 많은 큰 역에서는 엘리베이터를 기다리지 않고 에스컬레이터·계단으로 가는 사람이 많아요. 무리해서 같은 줄에 서기보다 한 대 기다려 여유 있게 타는 편이 안전해요. K-SUB 역 페이지의 무장애 안내도에는 승강장에서 엘리베이터까지의 상대 위치와 칸·문 위치 기준이 함께 있으니, 내리는 문 쪽에서 미리 방향을 잡아 두면 역 안에서 헤매는 시간을 줄일 수 있어요.",
+            en: "At big interchanges and stations with many exits, plenty of people take escalators or stairs instead of waiting for the lift. It is safer to wait one more lift than to squeeze into the same queue. The step-free schematic on each K-SUB station page shows where the lift sits along the platform relative to the car and door positions, so working out the direction from the door you step out of cuts down on wandering inside the station.",
+            zh: "在换乘多、出口多的大站，很多人不坐电梯而走扶梯或楼梯。与其硬挤同一条队伍，不如多等一趟从容上车更安全。K-SUB车站页面的无障碍示意图会标出站台上电梯相对车厢和车门位置的方向，下车前根据车门位置预先判断方向，就能少在站内绕路。",
+            ja: "乗り換えや出口が多い大きな駅では、エレベーターを待たずにエスカレーターや階段を使う人が多くいます。無理に同じ列に並ぶより、1台待ってゆっくり乗るほうが安全です。K-SUBの駅ページにあるバリアフリー案内図には、ホーム上でエレベーターがどのあたりにあるかが車両・ドア位置の基準で示されているので、降りたドアの側から方向を決めておくと、駅内で迷う時間を減らせます。",
+          },
+        ],
       },
       {
         heading: {
-          ko: "역무원 도움",
-          en: "Ask staff",
-          zh: "Ask staff",
-          ja: "Ask staff"
+          ko: "역무원 도움과 고객안전실",
+          en: "Asking station staff and the customer safety office",
+          zh: "向站务员和客户安全室求助",
+          ja: "駅員とお客様安全室に頼る",
         },
         paragraphs: [
           {
-            ko: "휠체어·대형 유모차는 역무원 호출 버튼이나 안내센터를 활용하세요. 영어가 어려우면 스마트폰에 목적 역 한국어 이름을 보여 주는 것만으로도 충분할 때가 많아요.",
-            en: "Use staff call buttons or information centers for wheelchairs and large strollers. Showing the Korean station name on your phone often works when English is limited.",
-            zh: "Use staff call buttons or information centers for wheelchairs and large strollers. Showing the Korean station name on your phone often works when English is limited.",
-            ja: "Use staff call buttons or information centers for wheelchairs and large strollers. Showing the Korean station name on your phone often works when English is limited."
-          }
-        ]
-      }
+            ko: "휠체어·대형 유모차·무거운 짐이 있으면 역무원 호출 버튼이나 안내센터, 고객안전실을 이용하세요. 일부 역은 승강장과 대합실 사이에 엘리베이터가 없고 계단용 휠체어 리프트만 있는 경우가 있어요. 이런 역에서는 안내도에 별도 표시가 없더라도 역무원이 리프트나 다른 경로를 안내해 줄 수 있으니, 혼자 해결하려 하지 말고 바로 요청하세요. 영어·일본어·중국어가 어려우면 스마트폰에 목적 역 한국어 이름을 보여 주는 것만으로도 소통이 되는 경우가 많아요.",
+            en: "With a wheelchair, a large stroller or heavy luggage, use the staff call button, information center or customer safety office. At some stations there is no lift between the platform and the concourse, only a stair wheelchair lift. Even where the map does not flag it, staff can operate the lift or point you to another route, so ask right away rather than trying to manage alone. If English or Korean is difficult, showing the Korean name of your destination station on your phone often solves the conversation.",
+            zh: "有轮椅、大型婴儿车或沉重行李时，请使用站务员呼叫按钮、问询处或客户安全室。部分车站站台与站厅之间没有电梯，只有楼梯轮椅升降机。导览图上即使没有特别标注，站务员也能帮你操作升降机或指引其他路线，不要一个人硬扛，直接求助即可。不会韩语或英语时，只要把目的站名的韩文给站务员看，往往就能沟通。",
+            ja: "車いす・大きなベビーカー・重い荷物があるときは、駅員呼び出しボタンや案内センター、お客様安全室を利用しましょう。駅によってはホームとコンコースの間にエレベーターがなく、階段用の車いすリフトだけの場合があります。案内図に特に表示がなくても、駅員がリフトを操作したり別の経路を案内したりできますので、一人で何とかしようとせず、すぐに声をかけてください。英語や韓国語が難しければ、スマートフォンに目的地の駅名を韓国語で表示して見せるだけで伝わることが多いです。",
+          },
+          {
+            ko: "엘리베이터는 점검·고장으로 멈춰 있을 수도 있어요. 특히 막차 시간대에는 운행이 끝난 뒤 엘리베이터 이용이 제한될 수 있으니, 늦은 밤 도착한다면 출발 전에 운행 시간을 확인하고 가능하면 22시 이전에 이동하세요. 엘리베이터가 멈춰 있으면 역무원에게 대체 경로나 인근 버스·택시를 물어보세요. K-SUB 역 페이지의 '엘리베이터' 항목에는 살아 있는 역만 안내도 기반 정보가 들어가고, 아직 데이터가 없는 역은 솔직하게 '데이터 준비 중'으로 표시해요.",
+            en: "A lift can be out of service for maintenance or a fault. Late at night, lifts may also be restricted after the last trains, so if you arrive late, check operating hours before you travel and aim to move before 22:00. If a lift is stopped, ask station staff about an alternative route or a nearby bus or taxi. The elevator section on K-SUB station pages carries map-based guidance only for stations we have verified, and stations without data yet are honestly marked as still being prepared.",
+            zh: "电梯也可能因检修或故障停运。末班车后电梯的使用可能受限，如果深夜到达，请提前确认运行时间，尽量在22点前移动。遇到电梯停运时，请向站务员询问替代路线或附近的公交、出租车。K-SUB车站页面的“电梯”一栏只列出已有导览图依据的车站，暂时没有数据的车站会如实标注为“数据准备中”。",
+            ja: "エレベーターは点検や故障で止まっていることもあります。特に終電の時間帯は、運行終了後にエレベーターの利用が制限される場合があるので、夜遅く到着するなら出発前に運行時間を確認し、できれば22時より前に移動しましょう。エレベーターが止まっているときは、駅員に別ルートや近くのバス・タクシーを聞いてください。K-SUBの駅ページの「エレベーター」欄には、案内図に基づく情報がある確認済みの駅だけを載せ、まだデータがない駅は正直に「データ準備中」と表示しています。",
+          },
+        ],
+      },
+      {
+        heading: {
+          ko: "공항·터미널에서 큰 짐으로 이동할 때",
+          en: "Travelling with big bags from the airport or bus terminals",
+          zh: "带大件行李从机场、客运站出发时",
+          ja: "空港・ターミナルから大きな荷物で移動するとき",
+        },
+        paragraphs: [
+          {
+            ko: "공항에서 큰 캐리어로 서울 시내로 들어올 때는 환승이 적은 노선을 고르는 게 첫 번째예요. 인천공항은 공항철도가 서울역까지 직결되고, 홍대입구·공덕 같은 환승역에서 내리면 출구 엘리베이터를 미리 확인할 수 있어요. 김포공항은 공항철도·5호선·9호선이 만나니 숙소 방향에 맞는 노선을 고르고, 서울역처럼 공항철도 승강장이 깊은 환승역에서는 짐이 많으면 숙소 가까운 환승역에서 내리는 편이 나아요.",
+            en: "When you come in from the airport with a big suitcase, the first rule is to choose a route with fewer transfers. From Incheon Airport, AREX runs directly to Seoul Station, and alighting at a transfer station such as Hongik University or Gongdeok lets you check the exit lift in advance. At Gimpo Airport, AREX, Line 5 and Line 9 meet, so pick the line toward your hotel; at deep interchanges like Seoul Station, with heavy bags it can be easier to alight earlier at the transfer station nearest your hotel.",
+            zh: "从机场拖大行李箱进入首尔市区时，第一条原则是选换乘少的路线。仁川机场的机场铁路直达首尔站，在弘大入口、孔德等换乘站下车可以提前确认出口电梯。金浦机场有机场铁路、5号线、9号线交会，按住处方向选线路即可；像首尔站这样机场铁路站台较深的换乘站，行李多时在离住处更近的换乘站下车会更轻松。",
+            ja: "空港から大きなキャリーでソウル市内へ入るときは、まず乗り換えの少ない路線を選ぶことです。仁川空港は空港鉄道がソウル駅まで直結し、弘大入口・孔徳などの乗換駅で降りれば出口のエレベーターを事前に確認できます。金浦空港は空港鉄道・5号線・9号線が集まるので、宿の方向に合う路線を選びましょう。ソウル駅のように空港鉄道のホームが深い乗換駅では、荷物が多いほど宿に近い乗換駅で降りるほうが楽です。",
+          },
+          {
+            ko: "짐이 아주 많거나 유모차·휠체어가 있으면 지하철 대신 공항버스(리무진)나 택시의 마지막 구간을 섞는 방법도 있어요. 공항버스는 숙소 근처 정류장까지 한 번에 가지만, 짐 개수와 정류장 위치는 노선마다 다르니 타기 전에 확인하세요. K-SUB의 공항 가이드와 '공항에서 계단 없이 짐 옮기는 동선' 가이드에 공항철도·공항버스 요금과 승차 위치를 정리해 두었어요. 마지막으로, 큰 역에서는 출구 번호와 숙소 방향을 먼저 정하고, 엘리베이터 출구를 기준으로 동선을 짜면 유모차·캐리어 이동이 한결 수월해져요.",
+            en: "With very heavy bags, a stroller or a wheelchair, you can also mix in an airport limousine bus or a taxi for the last leg instead of the subway. Airport buses take you to a stop near your hotel in one ride, but luggage limits and stop locations differ by route, so check before boarding. K-SUB's airport guides and the step-free airport luggage guide set out AREX and airport limousine fares and boarding locations. Finally, at large stations decide your exit number and hotel direction first, then plan around the elevator exit — moving with a stroller or suitcase becomes much easier.",
+            zh: "行李特别多或带着婴儿车、轮椅时，也可以把机场大巴（豪华巴士）或出租车作为最后一段，不必全程坐地铁。机场大巴可一次坐到住处附近的站点，但行李件数和停靠位置因线路而异，上车前请确认。K-SUB的机场指南和“从机场免爬楼梯搬运行李的路线”指南整理了机场铁路与机场大巴的票价和乘车位置。最后，在大站先定好出口编号和住处方向，再以电梯出口为准规划路线，推婴儿车、拖行李箱就会轻松许多。",
+            ja: "荷物がとても多い、またはベビーカー・車いすがある場合は、地下鉄の代わりに空港リムジンバスやタクシーを最後の区間に組み合わせる方法もあります。空港バスは宿の近くの停留所まで一度に行けますが、荷物の個数や停留所の位置は路線ごとに違うので、乗る前に確認しましょう。K-SUBの空港ガイドと「空港から階段なしで荷物を運ぶ動線」ガイドには、空港鉄道・空港リムジンバスの運賃と乗り場をまとめてあります。最後に、大きな駅では出口番号と宿の方向を先に決め、エレベーター出口を基準に動線を組むと、ベビーカーやキャリーの移動がぐっと楽になります。",
+          },
+        ],
+      },
+    ],
+    related: [
+      "elevator-stroller-wheelchair",
+      "airport-step-free-luggage",
+      "luggage-lockers-elevators",
+      "fast-transfer-cars"
     ],
     stations: [
       "서울역",
@@ -1129,6 +1201,28 @@ export const GUIDE_ARTICLES_DEEP = [
             "en": "Airport bus and taxi stops differ between the domestic and international terminals, so check the stop number before you ride.",
             "zh": "机场大巴和出租车的国内线、国际线停靠位置不同，乘车前请确认站台编号。",
             "ja": "空港バスやタクシーは国内線・国際線で停留所の位置が違うので、乗る前にのりば番号を確認してください。"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "ko": "김포공항 공항리무진(공항버스) 이용하기",
+          "en": "Airport Limousine Bus at Gimpo Airport",
+          "zh": "在金浦机场乘坐机场大巴（豪华巴士）",
+          "ja": "金浦空港で空港リムジンバスを利用する"
+        },
+        "paragraphs": [
+          {
+            "ko": "김포공항에는 공항리무진(공항버스) 정류장이 국내선·국제선 1층 도착층 밖에 각각 있어요. 인천공항으로 가는 6003·6014번은 김포공항 국제선 1층 7번·국내선 7번 정류장에서 타고, 서울 시내(대림·목동·광명 방면)로 가는 같은 노선은 국제선 1층 6번·국내선 4번 정류장에서 타요. 김포공항 구간 요금은 6003·6014번 모두 성인 8,000원(어린이 6,000원), 김포공항↔인천공항은 성인 16,000원(어린이 12,000원)이에요. 정류장 번호는 노선과 방향마다 다르니 타기 전에 차량 앞 행선지와 정류장 번호를 함께 확인하세요.",
+            "en": "Gimpo Airport has Airport Limousine bus stops outside the 1F arrivals level of both the domestic and international terminals. Routes 6003 and 6014 to Incheon Airport leave from stop 7 at the international terminal 1F and stop 7 at the domestic terminal; the same routes toward Seoul city (Daelim, Mokdong, Gwangmyeong) leave from stop 6 (international) and stop 4 (domestic). The Gimpo Airport section fare on routes 6003 and 6014 is ₩8,000 for adults (₩6,000 for children), and between Gimpo Airport and Incheon Airport it is ₩16,000 (₩12,000 for children). Stop numbers differ by route and direction, so check the destination on the front of the bus as well as the stop number.",
+            "zh": "金浦机场在国内线、国际线1层到达层外各设有机场豪华巴士（机场大巴）停靠站。开往仁川机场的6003、6014号线在金浦机场国际线1层7号、国内线7号站台乘车；反方向开往首尔市区（大林、木洞、光明方向）的同一线路在国际线1层6号、国内线4号站台乘车。金浦机场区间6003、6014号线票价均为成人8,000韩元（儿童6,000韩元），金浦机场↔仁川机场成人16,000韩元（儿童12,000韩元）。停靠站编号因线路和方向而异，上车前请同时确认车头方向和站台编号。",
+            "ja": "金浦空港には空港リムジンバス（空港バス）の停留所が、国内線・国際線の1階到着ロビーの外にそれぞれあります。仁川空港へ行く6003・6014号は金浦空港国際線1階7番・国内線7番のりばから乗り、ソウル市内（大林・木洞・光明方面）へ行く同じ路線は国際線1階6番・国内線4番のりばから乗ります。金浦空港区間の運賃は6003・6014号とも大人8,000ウォン（子ども6,000ウォン）、金浦空港↔仁川空港は大人16,000ウォン（子ども12,000ウォン）です。のりば番号は路線と方向ごとに違うので、乗る前に車両前面の行先とのりば番号をあわせて確認してください。"
+          },
+          {
+            "ko": "공항리무진은 사전 예약 없이 선착순으로 타며, 서울 시내 방향은 현금이나 T-money 등 교통카드로 낼 수 있어요. 일반 신용·체크카드는 버스 단말기에 직접 결제할 수 없고 기후동행카드·디스커버서울패스도 쓸 수 없어요. 인천공항으로 가는 방향은 인천공항에서 탈 때 승차권을 먼저 사야 하는 경우가 있으니 공항 도착 후 안내를 확인하세요. 수하물은 승차권 1매당 28인치 캐리어 2개까지 무료예요. 노선·정류장 번호·운행 시간은 바뀔 수 있으니 김포공항과 운수사 공식 안내를 확인하세요.",
+            "en": "Airport Limousine buses take passengers first-come, first-served with no reservation, and toward Seoul city you can pay in cash or with a transit card such as T-money. Regular credit and debit cards cannot be used on the bus card reader, and neither the Climate Card nor Discover Seoul Pass is valid. Toward Incheon Airport, a ticket may need to be bought first on the Incheon side, so check the notice after arriving at the airport. Luggage is free up to two 28-inch suitcases per ticket. Routes, stop numbers and times can change, so check Gimpo Airport and the operator's official notices.",
+            "zh": "机场豪华巴士无需预约，按先到先上乘车；开往首尔市区方向可以用现金或T-money等交通卡支付。普通信用卡、借记卡不能在车载读卡器上直接刷卡，气候同行卡、Discover Seoul Pass也不可用。开往仁川机场方向，在仁川机场上车时可能需要先购票，抵达机场后请留意公告。行李每张车票可免费携带2个28英寸以内行李箱。线路、停靠站编号和运行时间可能变动，请查看金浦机场和运营商的官方公告。",
+            "ja": "空港リムジンバスは予約不要の先着順で、ソウル市内方面は現金やT-moneyなどの交通カードで支払えます。一般のクレジット・デビットカードは車内の読み取り機で直接払えず、気候同行カードやDiscover Seoul Passも利用できません。仁川空港方面は、仁川空港から乗る際に乗車券を先に買う必要がある場合があるので、空港到着後に案内を確認してください。荷物は乗車券1枚につき28インチのスーツケース2個まで無料です。路線・のりば番号・運行時間は変わる場合があるので、金浦空港と運行会社の公式案内を確認してください。"
           }
         ]
       },
